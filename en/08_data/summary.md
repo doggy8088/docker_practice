@@ -26,4 +26,4 @@ This chapter covered three ways to manage data in Docker: volumes, bind mounts, 
 - [Data Management in Compose](../11_compose/11.5_compose_file.md) covers mount configuration in Compose.
 ---
 
-> To report an error or suggest an improvement, [open an issue](https://github.com/yeasy/docker_practice/issues) or [submit a pull request](https://github.com/yeasy/docker_practice/pulls).
+> To report an error or suggest an improvement, [open an issue](https://github.com/doggy8088/docker_practice/issues) or [submit a pull request](https://github.com/doggy8088/docker_practice/pulls).

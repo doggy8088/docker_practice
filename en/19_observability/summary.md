@@ -50,4 +50,4 @@ Use this checklist to see whether your setup meets the minimum requirements for 
 * Observability components are not directly exposed to the public internet. Access requires authentication or is restricted to an internal network.
 ---
 
-> 📝 **Found an error or have a suggestion?** Submit an [Issue](https://github.com/yeasy/docker_practice/issues) or [PR](https://github.com/yeasy/docker_practice/pulls).
+> 📝 **Found an error or have a suggestion?** Submit an [Issue](https://github.com/doggy8088/docker_practice/issues) or [PR](https://github.com/doggy8088/docker_practice/pulls).

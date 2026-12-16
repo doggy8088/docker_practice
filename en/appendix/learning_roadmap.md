@@ -116,7 +116,7 @@ Docker Compose
 **Learning resources:**
 
 - Chapters 4–6 in the introductory part of this book (images, containers, and repositories) and Chapters 7–11 in the intermediate part
-- [Docker’s official best practices](https://docs.docker.com/build/building/best-practices/)
+- [Docker」s official best practices](https://docs.docker.com/build/building/best-practices/)
 - [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)
 
 **Time commitment:**
@@ -476,7 +476,7 @@ Preparation tips:
 # 1. Study Chapters 1–11 of this book (beginner through intermediate)
 # 2. Complete 20+ hands-on projects
 # 3. Consult the official study guide
-# See Docker’s official learning resources at https://www.docker.com/resources/
+# See Docker」s official learning resources at https://www.docker.com/resources/
 
 # 4. Take practice exams
 - Linux Academy DCA practice questions
@@ -615,7 +615,7 @@ A (key points):
 A (key points):
 ```text
 CMD:
-- Defines the container’s default command
+- Defines the container」s default command
 - Can be overridden at runtime: docker run image_name custom_cmd
 - A Dockerfile can contain multiple CMD instructions, but only the last takes effect
 
@@ -644,7 +644,7 @@ Bridge (default):
 - Provides good isolation and moderate performance
 
 Host:
-- Uses the host’s network stack
+- Uses the host」s network stack
 - Offers the best performance and the least isolation
 - Maps container ports directly to the host
 

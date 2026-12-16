@@ -1,6 +1,6 @@
 # Chapter 4. Working with Images
 
-An image is one of Docker’s three core components.
+An image is one of Docker」s three core components.
 
 To start a container, Docker needs a local copy of its image. If the image is missing, Docker downloads it from a registry.
 

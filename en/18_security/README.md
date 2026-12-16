@@ -1,6 +1,6 @@
 # Chapter 18 Security
 
-Container security is a central concern in production deployments. This chapter covers Docker’s security mechanisms and best practices.
+Container security is a central concern in production deployments. This chapter covers Docker」s security mechanisms and best practices.
 
 ## The Fundamentals of Container Security
 

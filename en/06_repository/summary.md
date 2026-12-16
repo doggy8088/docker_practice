@@ -15,4 +15,4 @@ This chapter covered using Docker Hub, setting up a private registry, and workin
 - [Registry Mirrors](../03_install/3.9_mirror.md): Speed up downloads
 ---
 
-> To report an error or suggest an improvement, [open an issue](https://github.com/yeasy/docker_practice/issues) or [submit a pull request](https://github.com/yeasy/docker_practice/pulls).
+> To report an error or suggest an improvement, [open an issue](https://github.com/doggy8088/docker_practice/issues) or [submit a pull request](https://github.com/doggy8088/docker_practice/pulls).

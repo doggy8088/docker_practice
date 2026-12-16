@@ -2,7 +2,7 @@
 
 Start with a single container, deploy a multi-service application with Compose, and learn how Kubernetes orchestrates containers.
 
-**[Read online](https://baohua.ai/books/docker_practice/en/)** · [Chinese edition](https://baohua.ai/books/docker_practice/) · [GitBook (Chinese)](https://yeasy.gitbook.io/docker_practice) · [Contents](https://github.com/yeasy/docker_practice/blob/master/en/SUMMARY.md) · [English PDF preview](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice-en.pdf) · [Chinese PDF preview](https://github.com/yeasy/docker_practice/releases/download/preview-pdf/docker_practice.pdf) · [Further reading](#further-reading)
+**[Read online](https://baohua.ai/books/docker_practice/en/)** · [Chinese edition](https://baohua.ai/books/docker_practice/) · [GitBook (Chinese)](https://yeasy.gitbook.io/docker_practice) · [Contents](https://github.com/doggy8088/docker_practice/blob/master/en/SUMMARY.md) · [English PDF preview](https://github.com/doggy8088/docker_practice/releases/download/preview-pdf/docker_practice-en.pdf) · [Chinese PDF preview](https://github.com/doggy8088/docker_practice/releases/download/preview-pdf/docker_practice.pdf) · [Further reading](#further-reading)
 
 ## Where to Start
 
@@ -67,9 +67,9 @@ The published Chinese edition covers selected topics in more depth.
 
 ## Feedback and Contributions
 
-To report an error or suggest an improvement, [open an issue](https://github.com/yeasy/docker_practice/issues/new/choose). To help maintain the book, see [Contributing](CONTRIBUTING.md).
+To report an error or suggest an improvement, [open an issue](https://github.com/doggy8088/docker_practice/issues/new/choose). To help maintain the book, see [Contributing](CONTRIBUTING.md).
 
-[Revision history](CHANGELOG.md) · [Contributors](https://github.com/yeasy/docker_practice/graphs/contributors)
+[Revision history](CHANGELOG.md) · [Contributors](https://github.com/doggy8088/docker_practice/graphs/contributors)
 
 <details>
 
@@ -90,7 +90,7 @@ brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-Both PDF previews track the default branch. For the latest stable edition, see [Releases](https://github.com/yeasy/docker_practice/releases/latest).
+Both PDF previews track the default branch. For the latest stable edition, see [Releases](https://github.com/doggy8088/docker_practice/releases/latest/download/docker_practice-zh-tw.pdf).
 
 </details>
 
@@ -111,8 +111,8 @@ To support the project, scan the code below.
 <summary>Star history</summary>
 
 <p align="center">
-  <a href="https://star-history.com/#yeasy/docker_practice&Date">
-    <img src="https://api.star-history.com/svg?repos=yeasy/docker_practice&type=Date" alt="GitHub stars over time">
+  <a href="https://star-history.com/#doggy8088/docker_practice&Date">
+    <img src="https://api.star-history.com/svg?repos=doggy8088/docker_practice&type=Date" alt="GitHub stars over time">
   </a>
 </p>
 

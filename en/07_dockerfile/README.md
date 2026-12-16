@@ -15,7 +15,7 @@ Building images with a Dockerfile offers several advantages:
 
 ## Designing Image Layers
 
-**A Dockerfile describes how to build an image.** Each file system change has a lasting effect on the image’s contents and size.
+**A Dockerfile describes how to build an image.** Each file system change has a lasting effect on the image」s contents and size.
 
 A Bash script specifies a sequence of commands. A Dockerfile also determines which changes belong in each layer.
 
@@ -27,7 +27,7 @@ A Bash script specifies a sequence of commands. A Dockerfile also determines whi
 
 A typical Dockerfile identifies the base image, provides maintainer metadata, describes file system changes, and specifies how to start the container.
 
-The repository contains a [complete sample Dockerfile](https://github.com/yeasy/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile) that you can validate with `docker buildx build --check`, along with its companion `index.html` file. The example uses `scratch`, so the structural check does not need to resolve remote base image metadata. Tests ensure that the code block below matches the file.
+The repository contains a [complete sample Dockerfile](https://github.com/doggy8088/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile) that you can validate with `docker buildx build --check`, along with its companion `index.html` file. The example uses `scratch`, so the structural check does not need to resolve remote base image metadata. Tests ensure that the code block below matches the file.
 
 <!-- canonical-example: dockerfile -->
 ```dockerfile
@@ -80,7 +80,7 @@ docker build -t my-image:1.0 .
 
 ### Best Practices for Version Numbers
 
-The base image tags in this chapter’s Dockerfile examples follow these guidelines:
+The base image tags in this chapter」s Dockerfile examples follow these guidelines:
 
 - **Example tags**. The examples use familiar references such as `ubuntu:24.04`, `alpine`, and `nginx` as written.
 - **Base images**. A major or minor version tag such as `node:22` or `python:3.12` lets rebuilds pick up new patches, including security fixes, when Docker pulls the updated base image.

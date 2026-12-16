@@ -8,7 +8,7 @@ Docker is one of several options in the container ecosystem. Understanding the a
 | **Podman** | Container management engine | Daemonless operation, Docker CLI compatibility, rootless mode, native Pod support |
 | **Buildah** | Image build tool | Daemonless operation, flexible scripted builds |
 | **Skopeo** | Image registry management | Remote image inspection without pulling images, seamless transfers across registries and formats |
-| **containerd** | Core low-level runtime | Stable, efficient, CRI-compliant, and one of Docker’s foundations |
+| **containerd** | Core low-level runtime | Stable, efficient, CRI-compliant, and one of Docker」s foundations |
 | **Secure containers** | Sandboxed execution with strong isolation | Very high security through lightweight VMs (Kata) or a user-space kernel (gVisor) that prevent container escapes |
 | **Wasm** | Emerging workload type | A new approach to back-end architecture with tiny packages, extremely fast cold starts, cross-platform portability, and fine-grained sandboxing |
 
@@ -30,4 +30,4 @@ The main differences between the two are:
 - [Security](../18_security/README.md): Container security practices
 ---
 
-> 📝 **Found an error or have a suggestion?** Please open an [Issue](https://github.com/yeasy/docker_practice/issues) or submit a [PR](https://github.com/yeasy/docker_practice/pulls).
+> 📝 **Found an error or have a suggestion?** Please open an [Issue](https://github.com/doggy8088/docker_practice/issues) or submit a [PR](https://github.com/doggy8088/docker_practice/pulls).
