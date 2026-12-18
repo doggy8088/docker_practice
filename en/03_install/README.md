@@ -18,13 +18,13 @@ Choose an installation method based on where Docker will run.
 
 **Development environments** (local development machines, test servers)
 
-- **Configure Docker’s official package repositories** and install Docker with your package manager.
+- **Configure Docker」s official package repositories** and install Docker with your package manager.
 - For a quick, automated installation in a disposable test environment, use the official script (`get.docker.com`).
 - In mainland China, choose a nearby package mirror to avoid delays during installation.
 
 ### Faster Downloads in Mainland China
 
-If access to Docker’s official repositories is slow, use a mirror for the relevant type of download.
+If access to Docker」s official repositories is slow, use a mirror for the relevant type of download.
 
 - **During installation**, use a local package mirror such as Alibaba Cloud or Tencent Cloud.
 - **After installation**, configure a [registry mirror](3.9_mirror.md) to speed up routine image pulls during development.

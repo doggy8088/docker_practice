@@ -7,7 +7,7 @@ This chapter introduces Docker through a small web application.
 ## In This Chapter
 
 * [Quick Start](1.1_quickstart.md) walks through building an image and running a container.
-* [What Is Docker?](1.2_what.md) traces Docker’s development, explains how it changed software delivery, and introduces namespaces, cgroups, union file systems, and `containerd`.
+* [What Is Docker?](1.2_what.md) traces Docker」s development, explains how it changed software delivery, and introduces namespaces, cgroups, union file systems, and `containerd`.
 * [Why Use Docker?](1.3_why.md) compares containers with virtual machines in terms of startup time, resource use, and deployment. It also examines the role of containers in DevOps and microservices.
 
 ## Learning Objectives

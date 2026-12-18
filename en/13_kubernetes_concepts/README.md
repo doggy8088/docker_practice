@@ -4,7 +4,7 @@ Kubernetes is an open-source system for orchestrating containers across a cluste
 
 The smallest unit Kubernetes schedules is a **Pod**. A Pod contains one or more containers that share a network namespace and an IP address. They can also share storage volumes.
 
-For a web application, a `docker-compose.yml` file might describe both the application and the ports it exposes. In Kubernetes, a `Deployment` manages replicas of the application’s Pods. A `Service` gives clients a stable way to reach those Pods, and an `Ingress` can route external HTTP traffic to a Service.
+For a web application, a `docker-compose.yml` file might describe both the application and the ports it exposes. In Kubernetes, a `Deployment` manages replicas of the application」s Pods. A `Service` gives clients a stable way to reach those Pods, and an `Ingress` can route external HTTP traffic to a Service.
 
 This chapter covers five topics.
 

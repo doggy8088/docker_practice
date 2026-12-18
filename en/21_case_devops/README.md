@@ -12,11 +12,11 @@ The examples in this chapter follow these versioning guidelines.
 
 ## Introduction to DevOps
 
-DevOps is a culture of software development and operations that emphasizes collaboration between development and operations teams and the use of automation. It aims to speed up software delivery while improving system stability and reliability through automation and process improvements. Docker, a leading containerization technology, has become an essential tool in modern DevOps workflows. By containerizing applications, development teams can “build once, run anywhere,” eliminating differences among development, test, and production environments and greatly simplifying deployment.
+DevOps is a culture of software development and operations that emphasizes collaboration between development and operations teams and the use of automation. It aims to speed up software delivery while improving system stability and reliability through automation and process improvements. Docker, a leading containerization technology, has become an essential tool in modern DevOps workflows. By containerizing applications, development teams can 『build once, run anywhere,』 eliminating differences among development, test, and production environments and greatly simplifying deployment.
 
-## Docker’s Role in DevOps
+## Docker」s Role in DevOps
 
-Docker serves several key functions in DevOps workflows. First, it standardizes application development and deployment environments. Team members work in identical Docker containers, avoiding the “it works on my machine” problem. Second, Docker integrates with CI/CD pipelines to automate image builds, testing, and deployment, shortening iteration cycles. Docker also supports microservice architectures and container orchestration, giving teams more flexibility in scaling applications and managing infrastructure.
+Docker serves several key functions in DevOps workflows. First, it standardizes application development and deployment environments. Team members work in identical Docker containers, avoiding the 『it works on my machine』 problem. Second, Docker integrates with CI/CD pipelines to automate image builds, testing, and deployment, shortening iteration cycles. Docker also supports microservice architectures and container orchestration, giving teams more flexibility in scaling applications and managing infrastructure.
 
 ## Why CI/CD Pipelines Matter
 

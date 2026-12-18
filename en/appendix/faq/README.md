@@ -29,7 +29,7 @@ Answer: Give each image a clear purpose and keep its contents to a minimum. Foll
 
 For more information, see [Dockerfile Best Practices](../best_practices.md).
 
-### Why can’t I pull images even after setting http\_proxy on the command line?
+### Why can」t I pull images even after setting http\_proxy on the command line?
 
 Answer: First, determine which component needs the proxy. For image pulls by the Docker daemon, configure the proxy in the `proxies` field of `daemon.json` or set `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` in a systemd drop-in. Then restart the Docker service. Configure proxies separately for the Docker CLI, builds, and applications running in containers using `~/.docker/config.json`, `--build-arg`, and `docker run --env`, respectively. Do not put `export http_proxy=...` in `daemon.json`.
 
@@ -47,7 +47,7 @@ Answer: Use `docker stop $(docker container ls -q)`.
 
 Answer: Use `docker container prune`.
 
-### How do I find a container’s PID?
+### How do I find a container」s PID?
 
 Answer: Run the following command:
 
@@ -55,7 +55,7 @@ Answer: Run the following command:
 docker inspect --format '{{ .State.Pid }}' <CONTAINER ID or NAME>
 ```
 
-### How do I find a container’s IP address?
+### How do I find a container」s IP address?
 
 Answer: Run the following command:
 
@@ -63,7 +63,7 @@ Answer: Run the following command:
 docker inspect --format '{{ .NetworkSettings.IPAddress }}' <CONTAINER ID or NAME>
 ```
 
-### How do I assign a container a fixed IP address so it doesn’t change every time the container restarts?
+### How do I assign a container a fixed IP address so it doesn」t change every time the container restarts?
 
 Answer: Use the following commands to start a container with a fixed IP address:
 
@@ -75,11 +75,11 @@ $ docker run --network=my-net --ip=172.25.3.3 -itd --name=my-container busybox
 
 This fixed IP address is primarily for communication between containers managed by the same Docker daemon. On Docker Desktop, do not rely on the host being able to reach Linux container IP addresses directly. To access container services from the host, use port mappings or mechanisms such as `host.docker.internal`.
 
-### How do I temporarily detach from an interactive container’s terminal without stopping the container?
+### How do I temporarily detach from an interactive container」s terminal without stopping the container?
 
 Answer: Press `Ctrl-p Ctrl-q`. Pressing `Ctrl-c` often terminates the application process inside the container, which in turn stops the container.
 
-### Why does `docker port` report “Error：No public port ‘80’ published for xxx” when I try to map a container port?
+### Why does `docker port` report 『Error：No public port 「80」 published for xxx』 when I try to map a container port?
 
 Answer:
 
@@ -91,7 +91,7 @@ Answer:
 
 Answer: Running multiple application processes in the same container is generally discouraged. If you need to do so, you can use a process manager such as `supervisord` to manage them. See the [official Docker documentation](https://docs.docker.com/engine/containers/multi-service_container/).
 
-### How do I control a container’s share of system resources such as CPU and memory?
+### How do I control a container」s share of system resources such as CPU and memory?
 
 Answer: When you create a container with `docker create` or create and start one with `docker run`, use -c|--cpu-shares\[=0] to set its relative CPU weight and -m|--memory\[=MEMORY] to set its memory limit.
 
@@ -109,9 +109,9 @@ A registry stores the image files themselves. A registry index manages user acco
 
 Answer: On systems that use `systemd`, such as Ubuntu 22.04+, Debian 12+, and Rocky/Alma/CentOS Stream 9+, edit `/etc/docker/daemon.json`.
 
-### How do I change Docker’s default storage location?
+### How do I change Docker」s default storage location?
 
-Answer: On Linux, run `docker info --format '{{.DockerRootDir}}'` to see Docker’s data directory. Set `data-root` in `/etc/docker/daemon.json` to specify a new location. If you use a standalone containerd image store, you must also configure containerd’s `root` separately. Back up the original data before configuring the new path. Changing the path alone does not move existing data. See [Configure the Docker data directory location](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location).
+Answer: On Linux, run `docker info --format '{{.DockerRootDir}}'` to see Docker」s data directory. Set `data-root` in `/etc/docker/daemon.json` to specify a new location. If you use a standalone containerd image store, you must also configure containerd」s `root` separately. Back up the original data before configuring the new path. Changing the path alone does not move existing data. See [Configure the Docker data directory location](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location).
 
 ### Why do I get a kernel support warning when starting a container with memory and swap limits?
 
@@ -129,7 +129,7 @@ Answer: LXC uses Linux technologies to implement containers. Docker improves on 
 
 * Portability: Docker abstracts container configuration so you can move containers from one platform to another.
 * Image system: The OverlayFS-based image system simplifies container distribution and uses storage efficiently by keeping only one copy of each shared image layer.
-* Version management: Docker uses a versioning model similar to Git’s, making images easier to create and manage.
+* Version management: Docker uses a versioning model similar to Git」s, making images easier to create and manage.
 * Repository system: Repositories significantly reduce the cost of distributing and managing images.
 * Ecosystem: Support for Docker in existing tools and platforms, such as configuration management tools and cloud platforms, along with Docker-based PaaS and CI systems, makes Docker easier to use in a wider range of applications.
 
@@ -151,9 +151,9 @@ Answer: Yes. For installation instructions, see [Installing Docker](../../03_ins
 
 Answer: Recreate the services on the new host using the original deployment configuration, pull the images again, and back up and restore application data in volumes and bind mounts. For running databases, create a consistent backup first. Copying only `/var/lib/docker` leaves out data in bind mounts and in a separate containerd data directory.
 
-### How do I enter a Docker container’s network namespace?
+### How do I enter a Docker container」s network namespace?
 
-Answer: On a Linux host running Docker Engine, you can locate a container’s network namespace using the PID of its main process. The following example assigns the namespace a temporary name, lists its network interfaces, and then removes the name. First, set `container_id` to the name or ID of a running container.
+Answer: On a Linux host running Docker Engine, you can locate a container」s network namespace using the PID of its main process. The following example assigns the namespace a temporary name, lists its network interfaces, and then removes the name. First, set `container_id` to the name or ID of a running container.
 
 ```bash
 $ pid=$(docker inspect --format='{{.State.Pid}}' "$container_id")

@@ -17,4 +17,4 @@ etcd is the core storage component of Kubernetes. It provides reliable key-value
 - [Deploying Kubernetes](../14_kubernetes_setup/README.md): Deploying etcd in a cluster
 ---
 
-> 📝 **Found an error or have a suggestion?** Please open an [issue](https://github.com/yeasy/docker_practice/issues) or submit a [pull request](https://github.com/yeasy/docker_practice/pulls).
+> 📝 **Found an error or have a suggestion?** Please open an [issue](https://github.com/doggy8088/docker_practice/issues) or submit a [pull request](https://github.com/doggy8088/docker_practice/pulls).

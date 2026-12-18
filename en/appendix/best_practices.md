@@ -6,7 +6,7 @@ This appendix presents the author's interpretation and translation of [Building 
 
 #### Keep Containers Ephemeral
 
-Containers launched from images built with a `Dockerfile` should be as short-lived as possible. “Ephemeral” means you can stop and destroy a container, then create and configure a replacement with minimal effort.
+Containers launched from images built with a `Dockerfile` should be as short-lived as possible. 『Ephemeral』 means you can stop and destroy a container, then create and configure a replacement with minimal effort.
 
 #### Use a `.dockerignore` File
 

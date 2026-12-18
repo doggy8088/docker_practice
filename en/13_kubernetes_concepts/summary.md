@@ -22,4 +22,4 @@ Kubernetes is currently the most widely used container orchestration platform. I
 - [Under the Hood](../12_implementation/README.md) — How container technology works
 ---
 
-> 📝 **Found an error or have a suggestion?** Please open an [issue](https://github.com/yeasy/docker_practice/issues) or submit a [PR](https://github.com/yeasy/docker_practice/pulls).
+> 📝 **Found an error or have a suggestion?** Please open an [issue](https://github.com/doggy8088/docker_practice/issues) or submit a [PR](https://github.com/doggy8088/docker_practice/pulls).
