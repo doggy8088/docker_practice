@@ -1,8 +1,8 @@
-## 如何贡献
+## 如何貢獻
 
-选择一个已有的 [Issue](https://github.com/yeasy/docker_practice/issues)，或创建新的 Issue 说明要修改的内容，并留言告知你准备处理，以免重复工作。
+選擇一個已有的 [Issue](https://github.com/doggy8088/docker_practice/issues)，或建立新的 Issue 說明要修改的內容，並留言告知你準備處理，以免重複工作。
 
-在 GitHub 上将项目 [`fork`](https://github.com/yeasy/docker_practice/fork) 到自己的账户下，然后 `clone` 到本地，并设置 Git 用户信息。以下命令以账户名 `docker_user` 为例。
+在 GitHub 上將項目 [`fork`](https://github.com/doggy8088/docker_practice/fork) 到自己的帳戶下，然後 `clone` 到本地，並設定 Git 使用者資訊。以下命令以帳戶名 `docker_user` 為例。
 
 ```bash
 $ git clone git@github.com:docker_user/docker_practice.git
@@ -10,24 +10,24 @@ $ git clone git@github.com:docker_user/docker_practice.git
 $ cd docker_practice
 ```
 
-修改内容后提交，并推送到自己的仓库。提交消息应包含对应的 Issue 号和修改说明。
+修改內容後提交，並推送到自己的倉庫。提交訊息應包含對應的 Issue 號和修改說明。
 
 ```bash
-# 修改内容
+# 修改內容
 
 $ git commit -a -s
 
-# 提交消息示例：Fix issue #235: correct the installation path
+# 提交訊息範例：Fix issue #235: correct the installation path
 
 $ git push
 ```
 
-在 GitHub 上[提交 Pull Request](https://github.com/yeasy/docker_practice/pulls)，等待维护者审阅。
+在 GitHub 上[提交 Pull Request](https://github.com/doggy8088/docker_practice/pulls)，等待維護者審閱。
 
-定期将上游仓库的更新同步到自己的仓库，其中添加 `upstream` 的命令只需执行一次。变基后需要强制推送，推送前应确认不会覆盖他人的提交。
+定期將上游倉庫的更新同步到自己的倉庫，其中新增 `upstream` 的命令只需執行一次。變基後需要強制推送，推送前應確認不會覆蓋他人的提交。
 
 ```bash
-$ git remote add upstream https://github.com/yeasy/docker_practice
+$ git remote add upstream https://github.com/doggy8088/docker_practice
 
 $ git fetch upstream
 
@@ -36,6 +36,6 @@ $ git rebase upstream/master
 $ git push --force-with-lease origin master
 ```
 
-## 排版规范
+## 排版規範
 
-本书遵循[中文文案排版指北](https://github.com/mzlogin/chinese-copywriting-guidelines)。
+本書遵循[中文文案排版指北](https://github.com/mzlogin/chinese-copywriting-guidelines)。

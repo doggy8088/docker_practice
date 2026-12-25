@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290" id="container-layers" role="img" aria-labelledby="container-layers-title container-layers-desc">
-  <title id="container-layers-title">容器存储层与镜像层</title>
-  <desc id="container-layers-desc">容器 A 和容器 B 由同一个镜像创建，共用镜像的只读层。每个容器在最上面各有一个可写层，记录自己的文件变化，随容器删除。</desc>
+  <title id="container-layers-title">容器儲存層與鏡像層</title>
+  <desc id="container-layers-desc">容器 A 和容器 B 由同一個鏡像建立，共用鏡像的唯讀層。每個容器在最上面各有一個可寫層，記錄自己的檔案變化，隨容器刪除。</desc>
   <style>
     #container-layers { max-width: 100%; height: auto }
     #container-layers text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,28 +31,28 @@
   </defs>
   <rect width="720" height="290" fill="#FFFFFF"/>
   <rect class="b" x="8" y="16" width="204" height="60" rx="5"/>
-  <text class="c t" x="110" y="41.5">容器 A 的可写层</text>
-  <text class="c g" x="110" y="60.5">记录容器 A 的文件变化</text>
+  <text class="c t" x="110" y="41.5">容器 A 的可寫層</text>
+  <text class="c g" x="110" y="60.5">記錄容器 A 的檔案變化</text>
   <path class="e" d="M110 76L110 106" marker-end="url(#container-layers-a)"/>
   <rect class="b" x="224" y="16" width="204" height="60" rx="5"/>
-  <text class="c t" x="326" y="41.5">容器 B 的可写层</text>
-  <text class="c g" x="326" y="60.5">记录容器 B 的文件变化</text>
+  <text class="c t" x="326" y="41.5">容器 B 的可寫層</text>
+  <text class="c g" x="326" y="60.5">記錄容器 B 的檔案變化</text>
   <path class="e" d="M326 76L326 106" marker-end="url(#container-layers-a)"/>
   <rect class="p" x="8" y="108" width="420" height="174" rx="6"/>
-  <text class="c t" x="218" y="130">镜像（只读）</text>
+  <text class="c t" x="218" y="130">鏡像（唯讀）</text>
   <rect class="n" x="22" y="142" width="392" height="28" rx="4"/>
-  <text class="c" x="218" y="161">第 N 层</text>
+  <text class="c" x="218" y="161">第 N 層</text>
   <rect class="n" x="22" y="176" width="392" height="28" rx="4"/>
-  <text class="c" x="218" y="195">第 N-1 层</text>
+  <text class="c" x="218" y="195">第 N-1 層</text>
   <text class="c" x="218" y="219">⋯</text>
   <rect class="n" x="22" y="232" width="392" height="36" rx="4"/>
-  <text class="c" x="218" y="255">第 1 层：基础镜像层</text>
+  <text class="c" x="218" y="255">第 1 層：基礎鏡像層</text>
   <path class="e e d" d="M444 46L470 46"/>
   <path class="e e d" d="M444 195L470 195"/>
-  <text class="t" x="480" y="34">每个容器各有一层</text>
-  <text class="s" x="480" y="56">创建容器时添加，</text>
-  <text class="s" x="480" y="74">删除容器时一并删除</text>
+  <text class="t" x="480" y="34">每個容器各有一層</text>
+  <text class="s" x="480" y="56">建立容器時新增，</text>
+  <text class="s" x="480" y="74">刪除容器時一併刪除</text>
   <text class="t" x="480" y="176">所有容器共用</text>
-  <text class="s" x="480" y="198">内容不会改变，</text>
-  <text class="s" x="480" y="216">删除容器不影响镜像</text>
+  <text class="s" x="480" y="198">內容不會改變，</text>
+  <text class="s" x="480" y="216">刪除容器不影響鏡像</text>
 </svg>

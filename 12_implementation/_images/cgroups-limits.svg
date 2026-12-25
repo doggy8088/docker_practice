@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="f-cgroups-limits" role="img" aria-labelledby="f-cgroups-limits-title f-cgroups-limits-desc">
-  <title id="f-cgroups-limits-title">没有上限与设置上限时的资源分配</title>
-  <desc id="f-cgroups-limits-desc">没有限制时，容器 A 可以占用全部空闲 CPU，争用时与 B、C 平分；内存则可能被 A 占满，使 B 和 C 得不到内存。设置上限后，A 最多使用 2 核和 1GB，B 和 C 各最多使用 1 核和 1GB，任何一个容器都不能耗尽宿主机资源。</desc>
+  <title id="f-cgroups-limits-title">沒有上限與設定上限時的資源分配</title>
+  <desc id="f-cgroups-limits-desc">沒有限制時，容器 A 可以佔用全部空閒 CPU，爭用時與 B、C 平分；記憶體則可能被 A 佔滿，使 B 和 C 得不到記憶體。設定上限後，A 最多使用 2 核和 1GB，B 和 C 各最多使用 1 核和 1GB，任何一個容器都不能耗盡宿主機資源。</desc>
   <style>
     #f-cgroups-limits { max-width: 100%; height: auto }
     #f-cgroups-limits text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,19 +32,19 @@
   </defs>
   <rect width="720" height="306" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="692" height="130" rx="7"/>
-  <text class="t" x="28" y="37">没有限制（默认）</text>
-  <text class="r g" x="692" y="37">条形表示宿主机的全部资源</text>
+  <text class="t" x="28" y="37">沒有限制（預設）</text>
+  <text class="r g" x="692" y="37">條形表示宿主機的全部資源</text>
   <text class="s" x="28" y="75">CPU</text>
-  <text class="s" x="28" y="115">内存</text>
+  <text class="s" x="28" y="115">記憶體</text>
   <rect class="p" x="14" y="164" width="692" height="130" rx="7"/>
-  <text class="t" x="28" y="189">用 cgroups 设置上限</text>
-  <text class="r g" x="692" y="189">条形表示宿主机的全部资源</text>
+  <text class="t" x="28" y="189">用 cgroups 設定上限</text>
+  <text class="r g" x="692" y="189">條形表示宿主機的全部資源</text>
   <text class="s" x="28" y="227">CPU</text>
-  <text class="s" x="28" y="267">内存</text>
+  <text class="s" x="28" y="267">記憶體</text>
   <rect class="n" x="92" y="54" width="600" height="30" rx="4"/>
-  <text class="c s" x="392" y="74">A 可占用全部空闲 CPU，争用时与 B、C 平分</text>
+  <text class="c s" x="392" y="74">A 可佔用全部空閒 CPU，爭用時與 B、C 平分</text>
   <rect class="x" x="92" y="94" width="600" height="30" rx="4"/>
-  <text class="c rd" x="392" y="114">容器 A 占满，B、C 得不到资源</text>
+  <text class="c rd" x="392" y="114">容器 A 佔滿，B、C 得不到資源</text>
   <rect class="b" x="92" y="206" width="236" height="30" rx="4"/>
   <text class="c s" x="210" y="226">A：2 核</text>
   <rect class="b" x="332" y="206" width="116" height="30" rx="4"/>
@@ -52,7 +52,7 @@
   <rect class="b" x="452" y="206" width="116" height="30" rx="4"/>
   <text class="c s" x="510" y="226">C：1 核</text>
   <rect class="n d" x="572" y="206" width="120" height="30" rx="4"/>
-  <text class="c g" x="632" y="226">余量</text>
+  <text class="c g" x="632" y="226">餘量</text>
   <rect class="b" x="92" y="246" width="156" height="30" rx="4"/>
   <text class="c s" x="170" y="266">A：1GB</text>
   <rect class="b" x="252" y="246" width="156" height="30" rx="4"/>
@@ -60,5 +60,5 @@
   <rect class="b" x="412" y="246" width="156" height="30" rx="4"/>
   <text class="c s" x="490" y="266">C：1GB</text>
   <rect class="n d" x="572" y="246" width="120" height="30" rx="4"/>
-  <text class="c g" x="632" y="266">余量</text>
+  <text class="c g" x="632" y="266">餘量</text>
 </svg>

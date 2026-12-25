@@ -1,20 +1,20 @@
 ## WordPress
 
-### 基本信息
+### 基本資訊
 
-[WordPress](https://en.wikipedia.org/wiki/WordPress) 是开源的博客和内容管理系统，基于 PHP 和 MySQL。
+[WordPress](https://en.wikipedia.org/wiki/WordPress) 是開源的部落格和內容管理系統，基於 PHP 和 MySQL。
 
-该仓库位于 [Docker Hub 的 WordPress 官方镜像页](https://hub.docker.com/_/wordpress/)。具体可用版本以 Docker Hub 上的 tags 列表为准。
+該倉庫位於 [Docker Hub 的 WordPress 官方鏡像頁](https://hub.docker.com/_/wordpress/)。具體可用版本以 Docker Hub 上的 tags 列表為準。
 
 ### 使用方法
 
-WordPress 需要连接 MySQL 数据库，容器内的 Web 服务监听 `80` 端口。
+WordPress 需要連線 MySQL 資料庫，容器內的 Web 服務監聽 `80` 連接埠。
 
-首先创建网络：
+首先建立網路：
 ```bash
 $ docker network create my-wordpress-net
 ```
-启动 MySQL 容器，同时创建 WordPress 使用的数据库和用户：
+啟動 MySQL 容器，同時建立 WordPress 使用的資料庫和使用者：
 ```bash
 $ docker run --name some-mysql -d --network my-wordpress-net \
     -v wordpress-db:/var/lib/mysql \
@@ -24,7 +24,7 @@ $ docker run --name some-mysql -d --network my-wordpress-net \
     -e MYSQL_PASSWORD=mysecretpassword \
     mysql:8.4
 ```
-启动 WordPress 容器，数据库名、用户名和密码必须与上面一致：
+啟動 WordPress 容器，資料庫名、使用者名和密碼必須與上面一致：
 ```bash
 $ docker run --name some-wordpress -d --network my-wordpress-net \
     -p 8080:80 \
@@ -35,17 +35,17 @@ $ docker run --name some-wordpress -d --network my-wordpress-net \
     -e WORDPRESS_DB_NAME=wordpress \
     wordpress:7
 ```
-待 MySQL 初始化完成后，访问 `http://localhost:8080` 进入安装页面。
+待 MySQL 初始化完成後，訪問 `http://localhost:8080` 進入安裝頁面。
 
-示例中的环境变量含义如下：
+範例中的環境變數含義如下：
 
-* `WORDPRESS_DB_HOST`：MySQL 服务的主机名
-* `WORDPRESS_DB_USER`：MySQL 数据库的用户名
-* `WORDPRESS_DB_PASSWORD`：MySQL 数据库的密码
-* `WORDPRESS_DB_NAME`：WordPress 要使用的数据库名，该数据库必须已经存在，WordPress 容器不会创建它
+* `WORDPRESS_DB_HOST`：MySQL 服務的主機名
+* `WORDPRESS_DB_USER`：MySQL 資料庫的使用者名
+* `WORDPRESS_DB_PASSWORD`：MySQL 資料庫的密碼
+* `WORDPRESS_DB_NAME`：WordPress 要使用的資料庫名，該資料庫必須已經存在，WordPress 容器不會建立它
 
-使用 Compose 部署的方法见[实战 WordPress](../../11_compose/11.8_wordpress.md)。
+使用 Compose 部署的方法見[實戰 WordPress](../../11_compose/11.8_wordpress.md)。
 
 ### Dockerfile
 
-请到 [WordPress 官方镜像文档目录](https://github.com/docker-library/docs/tree/master/wordpress) 查看。
+請到 [WordPress 官方鏡像文件目錄](https://github.com/docker-library/docs/tree/master/wordpress) 查看。

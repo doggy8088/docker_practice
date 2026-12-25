@@ -1,40 +1,40 @@
 ## Redis
 
-### 基本信息
+### 基本資訊
 
-[Redis](https://en.wikipedia.org/wiki/Redis) 是内存键值数据库。从 8.0 版起，使用者可以在 RSALv2、SSPLv1 和 AGPLv3 三种[许可证](https://redis.io/legal/licenses/)中任选其一。
+[Redis](https://en.wikipedia.org/wiki/Redis) 是記憶體鍵值資料庫。從 8.0 版起，使用者可以在 RSALv2、SSPLv1 和 AGPLv3 三種[許可證](https://redis.io/legal/licenses/)中任選其一。
 
-该仓库位于 [Docker Hub 的 Redis 官方镜像页](https://hub.docker.com/_/redis/)。具体可用版本以 Docker Hub 上的 tags 列表为准。
+該倉庫位於 [Docker Hub 的 Redis 官方鏡像頁](https://hub.docker.com/_/redis/)。具體可用版本以 Docker Hub 上的 tags 列表為準。
 
 ### 使用方法
 
-数据库监听 `6379` 端口。
+資料庫監聽 `6379` 連接埠。
 
-以下示例任选一种。[Redis 官方镜像](https://hub.docker.com/_/redis)默认允许无密码连接，因此前两个示例只绑定宿主机回环地址。
+以下範例任選一種。[Redis 官方鏡像](https://hub.docker.com/_/redis)預設允許無密碼連線，因此前兩個範例只綁定宿主機迴環地址。
 
 ```bash
 $ docker run --name some-redis -d -p 127.0.0.1:6379:6379 redis:8-alpine
 ```
-需要[持久存储](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)时，启用 AOF，并把数据目录 `/data` 挂载到命名卷：
+需要[持久儲存](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)時，啟用 AOF，並把資料目錄 `/data` 掛載到命名卷：
 
 ```bash
 $ docker run --name some-redis -d -p 127.0.0.1:6379:6379 \
     -v redis-data:/data \
     redis:8-alpine redis-server --appendonly yes
 ```
-供其他容器连接时，无须映射端口。首先创建网络：
+供其他容器連線時，無須對應連接埠。首先建立網路：
 ```bash
 $ docker network create my-redis-net
 ```
-然后启动 Redis 容器：
+然後啟動 Redis 容器：
 ```bash
 $ docker run --name some-redis -d --network my-redis-net redis:8-alpine
 ```
-最后启动应用容器，应用以 `some-redis` 为主机名连接数据库：
+最後啟動應用容器，應用以 `some-redis` 為主機名連線資料庫：
 ```bash
 $ docker run --name some-app -d --network my-redis-net application-that-uses-redis
 ```
-也可以用 `redis-cli` 连接：
+也可以用 `redis-cli` 連線：
 
 ```bash
 $ docker run -it --rm \
@@ -45,4 +45,4 @@ $ docker run -it --rm \
 
 ### Dockerfile
 
-请到 [Redis 官方镜像文档目录](https://github.com/docker-library/docs/tree/master/redis) 查看。
+請到 [Redis 官方鏡像文件目錄](https://github.com/docker-library/docs/tree/master/redis) 查看。

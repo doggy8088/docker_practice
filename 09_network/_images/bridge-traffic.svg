@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" id="f-bridge-traffic" role="img" aria-labelledby="f-bridge-traffic-title f-bridge-traffic-desc">
-  <title id="f-bridge-traffic-title">默认 bridge 网络中的三种流量</title>
-  <desc id="f-bridge-traffic-desc">容器间通信只经过 docker0，地址不变。容器访问外网时，宿主机把源地址改为自己的地址后从 eth0 发出。外部访问容器时，需发布端口，宿主机把目标地址改为容器地址后经 docker0 送达。</desc>
+  <title id="f-bridge-traffic-title">預設 bridge 網路中的三種流量</title>
+  <desc id="f-bridge-traffic-desc">容器間通信只經過 docker0，地址不變。容器訪問外網時，宿主機把源地址改為自己的地址後從 eth0 發出。外部訪問容器時，需發布連接埠，宿主機把目標地址改為容器地址後經 docker0 送達。</desc>
   <style>
     #f-bridge-traffic { max-width: 100%; height: auto }
     #f-bridge-traffic text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,7 +32,7 @@
   </defs>
   <rect width="720" height="400" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="692" height="118" rx="7"/>
-  <text class="t" x="28" y="36">容器间通信</text>
+  <text class="t" x="28" y="36">容器間通信</text>
   <rect class="n" x="28" y="50" width="130" height="46" rx="5"/>
   <text class="c t" x="93" y="68.5">容器 A</text>
   <text class="c g" x="93" y="87.5">172.17.0.2</text>
@@ -44,9 +44,9 @@
   <text class="c t" x="449" y="68.5">容器 B</text>
   <text class="c g" x="449" y="87.5">172.17.0.3</text>
   <path class="e" d="M336 73L384 73" marker-end="url(#f-bridge-traffic-a)"/>
-  <text class="g" x="28" y="117">由网桥转发，源地址和目标地址都不变</text>
+  <text class="g" x="28" y="117">由網橋轉發，源地址和目標地址都不變</text>
   <rect class="p" x="14" y="142" width="692" height="118" rx="7"/>
-  <text class="t" x="28" y="166">容器访问外网</text>
+  <text class="t" x="28" y="166">容器訪問外網</text>
   <rect class="n" x="28" y="180" width="130" height="46" rx="5"/>
   <text class="c t" x="93" y="198.5">容器 A</text>
   <text class="c g" x="93" y="217.5">172.17.0.2</text>
@@ -59,13 +59,13 @@
   <text class="c g" x="449" y="217.5">192.168.1.100</text>
   <path class="e" d="M336 203L384 203" marker-end="url(#f-bridge-traffic-a)"/>
   <rect class="n" x="562" y="180" width="130" height="46" rx="5"/>
-  <text class="c t" x="627" y="208">互联网</text>
+  <text class="c t" x="627" y="208">網際網路</text>
   <path class="e" d="M514 203L562 203" marker-end="url(#f-bridge-traffic-a)"/>
-  <text class="g" x="28" y="247">宿主机做 NAT，把源地址 172.17.0.2 改为 192.168.1.100</text>
+  <text class="g" x="28" y="247">宿主機做 NAT，把源地址 172.17.0.2 改為 192.168.1.100</text>
   <rect class="p" x="14" y="272" width="692" height="118" rx="7"/>
-  <text class="t" x="28" y="296">外部访问容器，需发布端口</text>
+  <text class="t" x="28" y="296">外部訪問容器，需發布連接埠</text>
   <rect class="n" x="28" y="310" width="130" height="46" rx="5"/>
-  <text class="c t" x="93" y="338">外部主机</text>
+  <text class="c t" x="93" y="338">外部主機</text>
   <rect class="n" x="206" y="310" width="130" height="46" rx="5"/>
   <text class="c t" x="271" y="328.5">eth0</text>
   <text class="c g" x="271" y="347.5">192.168.1.100</text>
@@ -78,5 +78,5 @@
   <text class="c t" x="627" y="328.5">容器 A</text>
   <text class="c g" x="627" y="347.5">172.17.0.2</text>
   <path class="e" d="M514 333L562 333" marker-end="url(#f-bridge-traffic-a)"/>
-  <text class="g" x="28" y="377">宿主机做 NAT，把目标由 192.168.1.100 的发布端口改为容器的 IP 和端口</text>
+  <text class="g" x="28" y="377">宿主機做 NAT，把目標由 192.168.1.100 的發布連接埠改為容器的 IP 和連接埠</text>
 </svg>

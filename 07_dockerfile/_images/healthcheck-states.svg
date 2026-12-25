@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" id="f-healthcheck-states" role="img" aria-labelledby="f-healthcheck-states-title f-healthcheck-states-desc">
-  <title id="f-healthcheck-states-title">容器健康状态的转换</title>
-  <desc id="f-healthcheck-states-desc">容器启动后处于 starting。检查成功变为 healthy；连续失败 N 次变为 unhealthy，N 由 --retries 指定，默认为 3。healthy 连续失败 N 次变为 unhealthy，unhealthy 检查成功一次恢复为 healthy。</desc>
+  <title id="f-healthcheck-states-title">容器健康狀態的轉換</title>
+  <desc id="f-healthcheck-states-desc">容器啟動後處於 starting。檢查成功變為 healthy；連續失敗 N 次變為 unhealthy，N 由 --retries 指定，預設為 3。healthy 連續失敗 N 次變為 unhealthy，unhealthy 檢查成功一次恢復為 healthy。</desc>
   <style>
     #f-healthcheck-states { max-width: 100%; height: auto }
     #f-healthcheck-states text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,7 +32,7 @@
   </defs>
   <rect width="720" height="262" fill="#FFFFFF"/>
   <rect class="n" x="14" y="109" width="104" height="40" rx="20"/>
-  <text class="c s" x="66" y="134">容器启动</text>
+  <text class="c s" x="66" y="134">容器啟動</text>
   <rect class="n" x="176" y="106" width="132" height="46" rx="23"/>
   <text class="c t" x="242" y="134">starting</text>
   <rect class="n" x="508" y="24" width="150" height="46" rx="23"/>
@@ -42,15 +42,15 @@
   <path class="e" d="M118 129L176 129" marker-end="url(#f-healthcheck-states-a)"/>
   <path class="e" d="M242 106L242 53Q242 47 248 47L508 47" marker-end="url(#f-healthcheck-states-a)"/>
   <rect x="344" y="37.5" width="62" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="375" y="51.5">检查成功</text>
+  <text class="c s" x="375" y="51.5">檢查成功</text>
   <path class="e er" d="M242 152L242 205Q242 211 248 211L508 211" marker-end="url(#f-healthcheck-states-ar)"/>
   <rect x="326.97" y="201.5" width="96.06" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="375" y="215.5">连续失败 N 次</text>
+  <text class="c s" x="375" y="215.5">連續失敗 N 次</text>
   <path class="e er" d="M550 70L550 188" marker-end="url(#f-healthcheck-states-ar)"/>
   <rect x="501.97" y="119.5" width="96.06" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="550" y="133.5">连续失败 N 次</text>
+  <text class="c s" x="550" y="133.5">連續失敗 N 次</text>
   <path class="e" d="M628 188L628 70" marker-end="url(#f-healthcheck-states-a)"/>
   <rect x="608" y="119.5" width="64" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="640" y="133.5">检查成功</text>
-  <text class="c g" x="360" y="253">N 由 --retries 指定，默认 3；启动缓冲期内的失败不计入</text>
+  <text class="c s" x="640" y="133.5">檢查成功</text>
+  <text class="c g" x="360" y="253">N 由 --retries 指定，預設 3；啟動緩衝期內的失敗不計入</text>
 </svg>

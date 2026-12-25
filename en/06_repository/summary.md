@@ -18,4 +18,4 @@ This chapter covered Docker Hub, running a private registry with Docker Registry
 - [Pulling Images](../04_image/4.1_pull.md): Using tags and digests
 ---
 
-> To report an error or suggest an improvement, [open an issue](https://github.com/yeasy/docker_practice/issues) or [submit a pull request](https://github.com/yeasy/docker_practice/pulls).
+> To report an error or suggest an improvement, [open an issue](https://github.com/doggy8088/docker_practice/issues) or [submit a pull request](https://github.com/doggy8088/docker_practice/pulls).

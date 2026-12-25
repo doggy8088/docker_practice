@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="248" viewBox="0 0 720 248" id="f-user-root-risk" role="img" aria-labelledby="f-user-root-risk-title f-user-root-risk-desc">
-  <title id="f-user-root-risk-title">以 root 和普通用户运行时，逃逸后果不同</title>
-  <desc id="f-user-root-risk-desc">容器内的 root 逃逸后就是宿主机的 root，可以完全控制宿主机；容器内的普通用户逃逸后仍是宿主机的普通用户，权限受限，难以控制宿主机。</desc>
+  <title id="f-user-root-risk-title">以 root 和普通使用者執行時期，逃逸後果不同</title>
+  <desc id="f-user-root-risk-desc">容器內的 root 逃逸後就是宿主機的 root，可以完全控制宿主機；容器內的普通使用者逃逸後仍是宿主機的普通使用者，權限受限，難以控制宿主機。</desc>
   <style>
     #f-user-root-risk { max-width: 100%; height: auto }
     #f-user-root-risk text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,12 +31,12 @@
     <marker id="f-user-root-risk-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
   <rect width="720" height="248" fill="#FFFFFF"/>
-  <text class="c t" x="112" y="28">容器内</text>
-  <text class="c t" x="360" y="28">逃逸到宿主机后</text>
-  <text class="c t" x="608" y="28">后果</text>
+  <text class="c t" x="112" y="28">容器內</text>
+  <text class="c t" x="360" y="28">逃逸到宿主機後</text>
+  <text class="c t" x="608" y="28">後果</text>
   <rect class="p" x="14" y="42" width="692" height="94" rx="7"/>
   <rect class="p" x="14" y="148" width="692" height="94" rx="7"/>
-  <text class="g" x="28" y="64">没有设置 USER</text>
+  <text class="g" x="28" y="64">沒有設定 USER</text>
   <text class="g" x="28" y="170">USER 1001:1001</text>
   <rect class="n" x="28" y="76" width="168" height="46" rx="5"/>
   <text class="c t" x="112" y="94.5">root</text>
@@ -45,19 +45,19 @@
   <text class="c t" x="360" y="94.5">root</text>
   <text class="c g" x="360" y="113.5">UID 0</text>
   <rect class="x" x="524" y="76" width="168" height="46" rx="5"/>
-  <text class="c rd" x="608" y="104">完全控制宿主机</text>
+  <text class="c rd" x="608" y="104">完全控制宿主機</text>
   <path class="e er" d="M196 99L276 99" marker-end="url(#f-user-root-risk-ar)"/>
   <path class="e er" d="M444 99L524 99" marker-end="url(#f-user-root-risk-ar)"/>
   <text class="c s" x="236" y="92">逃逸</text>
   <rect class="n" x="28" y="182" width="168" height="46" rx="5"/>
-  <text class="c t" x="112" y="200.5">普通用户</text>
+  <text class="c t" x="112" y="200.5">普通使用者</text>
   <text class="c g" x="112" y="219.5">UID 1001</text>
   <rect class="n" x="276" y="182" width="168" height="46" rx="5"/>
-  <text class="c t" x="360" y="200.5">普通用户</text>
+  <text class="c t" x="360" y="200.5">普通使用者</text>
   <text class="c g" x="360" y="219.5">UID 1001</text>
   <rect class="n" x="524" y="182" width="168" height="46" rx="5"/>
-  <text class="c s" x="608" y="200.5">权限受限</text>
-  <text class="c s" x="608" y="219.5">难以控制宿主机</text>
+  <text class="c s" x="608" y="200.5">權限受限</text>
+  <text class="c s" x="608" y="219.5">難以控制宿主機</text>
   <path class="e" d="M196 205L276 205" marker-end="url(#f-user-root-risk-a)"/>
   <path class="e" d="M444 205L524 205" marker-end="url(#f-user-root-risk-a)"/>
   <text class="c s" x="236" y="198">逃逸</text>

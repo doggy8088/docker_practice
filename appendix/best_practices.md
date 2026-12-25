@@ -1,40 +1,40 @@
-## 附录四：Dockerfile 最佳实践
+## 附錄四：Dockerfile 最佳做法
 
-本附录根据 Docker 官方文档 [Building best practices](https://docs.docker.com/build/building/best-practices/) 整理，并补充了本书的说明。
+本附錄根據 Docker 官方文件 [Building best practices](https://docs.docker.com/build/building/best-practices/) 整理，並補充了本書的說明。
 
-### 一般性的指南和建议
+### 一般性的指南和建議
 
-#### 容器应该是短暂的
+#### 容器應該是短暫的
 
-从镜像启动的容器应当可以随时停止、销毁，再用极少的设置和配置创建新容器替换。因此，需要保留的数据应存放在数据卷或外部服务中，不要留在容器的可写层里。
+從鏡像啟動的容器應當可以隨時停止、銷燬，再用極少的設定和組態建立新容器替換。因此，需要保留的資料應存放在資料卷或外部服務中，不要留在容器的可寫層裡。
 
-#### 使用 `.dockerignore` 文件
+#### 使用 `.dockerignore` 檔案
 
-在构建上下文的根目录下创建 `.dockerignore` 文件，排除 `.git`、`node_modules`、本地密钥等与构建无关的文件，可以加快构建，也能避免把敏感文件复制到镜像中。它的语法与 Git 的 `.gitignore` 文件相似。
+在建構上下文的根目錄下建立 `.dockerignore` 檔案，排除 `.git`、`node_modules`、本地密鑰等與建構無關的文件，可以加快建構，也能避免把敏感檔案複製到鏡像中。它的語法與 Git 的 `.gitignore` 文件相似。
 
-#### 使用多阶段构建
+#### 使用多階段建構
 
-[多阶段构建](../07_dockerfile/7.17_multistage_builds.md)把编译环境和运行环境分开，最终镜像只包含运行应用所需的文件。互不依赖的阶段还可以并行构建。需要缓存依赖或使用凭据时，可以配合 BuildKit 的[缓存挂载和 secret 挂载](../10_buildx/10.1_buildkit.md)。
+[多階段建構](../07_dockerfile/7.17_multistage_builds.md)把編譯環境和執行環境分開，最終鏡像只包含執行應用所需的文件。互不依賴的階段還可以並行建構。需要快取依賴或使用憑據時，可以配合 BuildKit 的[快取掛載和 secret 掛載](../10_buildx/10.1_buildkit.md)。
 
-#### 避免安装不必要的包
+#### 避免安裝不必要的包
 
-不必要的包会增加依赖、镜像体积和构建时间，也会扩大攻击面。例如，数据库镜像中不需要文本编辑器。
+不必要的包會增加依賴、鏡像體積和建構時間，也會擴大攻擊面。例如，資料庫鏡像中不需要文字編輯器。
 
-#### 一个容器只负责一项服务
+#### 一個容器只負責一項服務
 
-将不同的服务放到不同的容器中，便于单独扩展、升级和复用。例如，一个 Web 应用可以拆分为 Web 服务、数据库和缓存三个容器，并通过 [Docker 自定义网络](../09_network/9.3_custom_network.md)互相访问。
+將不同的服務放到不同的容器中，便於單獨擴充、升級和複用。例如，一個 Web 應用可以拆分為 Web 服務、資料庫和快取三個容器，並通過 [Docker 自訂網路](../09_network/9.3_custom_network.md)互相訪問。
 
-每个容器只运行一个进程是常用的经验做法，但不是硬性规定。有些程序本身就会创建多个工作进程，例如 Apache。
+每個容器只執行一個行程是常用的經驗做法，但不是硬性規定。有些程式本身就會建立多個工作行程，例如 Apache。
 
-#### 合理控制镜像层数
+#### 合理控制鏡像層數
 
-文件系统层主要由 `RUN`、`COPY` 和 `ADD` 指令产生。应把相关的命令合并到同一条 `RUN` 指令中，并在其中清理临时文件，因为后面的层无法减小前面的层。使用多阶段构建时，不必为了减少层数而牺牲构建阶段的可读性。
+檔案系統層主要由 `RUN`、`COPY` 和 `ADD` 指令產生。應把相關的命令合併到同一條 `RUN` 指令中，並在其中清理臨時檔案，因為後面的層無法減小前面的層。使用多階段建構時，不必為了減少層數而犧牲建構階段的可讀性。
 
-#### 将多行参数排序
+#### 將多行參數排序
 
-安装多个包时，将它们分行书写并按字母顺序排列，可以避免重复，也便于修改和审查。建议在反斜杠 `\` 之前添加一个空格，以增加可读性。
+安裝多個包時，將它們分行書寫並按字母順序排列，可以避免重複，也便於修改和審查。建議在反斜槓 `\` 之前新增一個空格，以增加可讀性。
 
-下面是来自 `buildpack-deps` 镜像的例子：
+下面是來自 `buildpack-deps` 鏡像的例子：
 
 ```docker
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -46,36 +46,36 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 ```
 
-#### 构建缓存
+#### 建構快取
 
-构建镜像时，Docker 依次检查 `Dockerfile` 中的每条指令能否使用已有的缓存。匹配规则如下：
+建構鏡像時，Docker 依次檢查 `Dockerfile` 中的每條指令能否使用已有的快取。匹配規則如下：
 
-* 指令与缓存中对应层的指令完全一致，并且它依赖的前面各层都命中缓存时，才能使用缓存。
-* 对于 `ADD`、`COPY` 以及使用绑定挂载的 `RUN --mount=type=bind` 指令，还会根据涉及文件的内容和元数据计算校验和，校验和变化则缓存失效。文件的修改时间（`mtime`）不计入校验和。
-* 对于其他 `RUN` 指令，只比较指令字符串，不检查命令会产生什么结果。例如，即使软件源已经更新，`RUN apt-get -y update` 仍会命中缓存。
+* 指令與快取中對應層的指令完全一致，並且它依賴的前面各層都命中快取時，才能使用快取。
+* 對於 `ADD`、`COPY` 以及使用繫結掛載的 `RUN --mount=type=bind` 指令，還會根據涉及文件的內容和中繼資料計算校驗和，校驗和變化則快取失效。文件的修改時間（`mtime`）不計入校驗和。
+* 對於其他 `RUN` 指令，只比較指令字串，不檢查命令會產生什麼結果。例如，即使軟體源已經更新，`RUN apt-get -y update` 仍會命中快取。
 
-一旦某条指令的缓存失效，它之后的所有指令都会重新执行。因此，应把不常变化的指令放在前面，把经常变化的指令放在后面。
+一旦某條指令的快取失效，它之後的所有指令都會重新執行。因此，應把不常變化的指令放在前面，把經常變化的指令放在後面。
 
-`docker build --no-cache` 会忽略缓存，重新执行全部指令，但不会更新本地已有的基础镜像；需要同时检查基础镜像的更新时，加上 `--pull` 选项。建议定期用这两个选项重新构建镜像，以获得安全更新。
+`docker build --no-cache` 會忽略快取，重新執行全部指令，但不會更新本地已有的基礎鏡像；需要同時檢查基礎鏡像的更新時，加上 `--pull` 選項。建議定期用這兩個選項重新建構鏡像，以獲得安全更新。
 
 ### Dockerfile 指令
 
-下面针对 `Dockerfile` 中各种指令的最佳编写方式给出建议。
+下面針對 `Dockerfile` 中各種指令的最佳編寫方式給出建議。
 
 #### FROM
 
-尽可能选择 [Docker 官方镜像](https://hub.docker.com/search?badges=official)或经过认证的发行方提供的镜像，并在满足需求的前提下选择较小的镜像。[Alpine](https://hub.docker.com/_/alpine/) 镜像的压缩体积只有几 MB，但它使用 musl libc，依赖 glibc 的程序可能无法运行，这时可以选择各镜像的 `slim` 版本。
+儘可能選擇 [Docker 官方鏡像](https://hub.docker.com/search?badges=official)或經過認證的發行方提供的鏡像，並在滿足需求的前提下選擇較小的鏡像。[Alpine](https://hub.docker.com/_/alpine/) 鏡像的壓縮體積只有幾 MB，但它使用 musl libc，依賴 glibc 的程式可能無法執行，這時可以選擇各鏡像的 `slim` 版本。
 
-标签指向的内容会随发行方更新而变化。生产镜像应固定基础镜像的具体版本和摘要，例如 `FROM alpine:3.24.2@sha256:<摘要>`，并在有更新时及时修改。
+標記指向的內容會隨發行方更新而變化。生產鏡像應固定基礎鏡像的具體版本和摘要，例如 `FROM alpine:3.24.2@sha256:<摘要>`，並在有更新時及時修改。
 
 #### LABEL
 
-镜像标签（Label）可以用来组织镜像、记录许可信息、辅助自动化构建等。`LABEL` 指令后面是一个或多个键值对，常见写法如下。
+鏡像標記（Label）可以用來組織鏡像、記錄許可資訊、輔助自動化建構等。`LABEL` 指令後面是一個或多個鍵值對，常見寫法如下。
 
-> 注意：值中包含空格时，必须用引号括起来或对空格转义；值本身包含引号时，必须对引号转义。
+> 注意：值中包含空格時，必須用引號括起來或對空格轉義；值本身包含引號時，必須對引號轉義。
 
 ```docker
-# 每条指令设置一个标签
+# 每條指令設定一個標記
 
 LABEL com.example.version="0.0.1-beta"
 
@@ -85,10 +85,10 @@ LABEL com.example.release-date="2015-02-12"
 
 LABEL com.example.version.is-production=""
 ```
-也可以在一条 `LABEL` 指令中设置多个标签。Docker 1.10 之前的版本会为每条 `LABEL` 指令增加一层，需要用这种写法减少层数；现在两种写法的效果相同，可以按可读性选择。
+也可以在一條 `LABEL` 指令中設定多個標記。Docker 1.10 之前的版本會為每條 `LABEL` 指令增加一層，需要用這種寫法減少層數；現在兩種寫法的效果相同，可以按可讀性選擇。
 
 ```docker
-# 用续行符将多个标签写在一条指令中
+# 用續行符將多個標記寫在一條指令中
 
 LABEL vendor=ACME\ Incorporated \
       com.example.is-beta= \
@@ -96,19 +96,19 @@ LABEL vendor=ACME\ Incorporated \
       com.example.version="0.0.1-beta" \
       com.example.release-date="2015-02-12"
 ```
-关于标签可以接受的键值对，参考 [Label keys and values](https://docs.docker.com/engine/manage-resources/labels/#label-keys-and-values)。关于查询标签信息，参考 [Manage labels on objects](https://docs.docker.com/engine/manage-resources/labels/#manage-labels-on-objects)。
+關於標記可以接受的鍵值對，參考 [Label keys and values](https://docs.docker.com/engine/manage-resources/labels/#label-keys-and-values)。關於查詢標記資訊，參考 [Manage labels on objects](https://docs.docker.com/engine/manage-resources/labels/#manage-labels-on-objects)。
 
 #### RUN
 
-较长或较复杂的 `RUN` 指令应当用反斜杠 `\` 分成多行，以便阅读和维护。
+較長或較複雜的 `RUN` 指令應當用反斜槓 `\` 分成多行，以便閱讀和維護。
 
 ##### apt-get
 
-在基于 Debian 或 Ubuntu 的镜像中，`RUN` 指令常用来通过 `apt-get` 安装软件包，需要注意以下几点。
+在基於 Debian 或 Ubuntu 的鏡像中，`RUN` 指令常用來通過 `apt-get` 安裝軟體套件，需要注意以下幾點。
 
-需要更新基础镜像中的软件包时，优先使用 `docker build --pull` 获取新的基础镜像，而不是执行 `RUN apt-get upgrade`。后者会在镜像中同时保留新旧两份文件，使用缓存时也不会重新执行。如果只需要升级个别软件包，用 `apt-get install -y` 指定它即可。
+需要更新基礎鏡像中的軟體套件時，優先使用 `docker build --pull` 獲取新的基礎鏡像，而不是執行 `RUN apt-get upgrade`。後者會在鏡像中同時保留新舊兩份文件，使用快取時也不會重新執行。如果只需要升級個別軟體套件，用 `apt-get install -y` 指定它即可。
 
-始终将 `apt-get update` 和 `apt-get install` 写在同一条 `RUN` 指令中，例如：
+始終將 `apt-get update` 和 `apt-get install` 寫在同一條 `RUN` 指令中，例如：
 
 ```docker
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -116,7 +116,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     package-baz \
     package-foo
 ```
-如果将 `apt-get update` 放在单独的 `RUN` 指令中，缓存会带来问题。假设有以下 `Dockerfile`：
+如果將 `apt-get update` 放在單獨的 `RUN` 指令中，快取會帶來問題。假設有以下 `Dockerfile`：
 
 ```docker
 FROM ubuntu:24.04
@@ -125,7 +125,7 @@ RUN apt-get update
 
 RUN apt-get install -y curl
 ```
-构建后，所有的层都保存在缓存中。后来在 `apt-get install` 中添加了一个包：
+建構後，所有的層都保存在快取中。後來在 `apt-get install` 中新增了一個包：
 
 ```docker
 FROM ubuntu:24.04
@@ -134,9 +134,9 @@ RUN apt-get update
 
 RUN apt-get install -y curl nginx
 ```
-`RUN apt-get update` 指令没有变化，因此 Docker 直接使用缓存，不会重新执行。后面的 `apt-get install` 只能依据旧的软件包索引，可能安装过时的版本，也可能因为软件源中已经没有旧版本而失败。
+`RUN apt-get update` 指令沒有變化，因此 Docker 直接使用快取，不會重新執行。後面的 `apt-get install` 只能依據舊的軟體套件索引，可能安裝過時的版本，也可能因為軟體源中已經沒有舊版本而失敗。
 
-将两条命令写在一起后，只要修改了软件包列表，就会同时更新索引并重新安装，这种做法称为缓存破坏（cache busting）。修改固定的版本号也有同样的效果，例如：
+將兩條命令寫在一起後，只要修改了軟體套件列表，就會同時更新索引並重新安裝，這種做法稱為快取破壞（cache busting）。修改固定的版本號也有同樣的效果，例如：
 
 ```docker
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -144,9 +144,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     package-baz \
     package-foo=1.3.*
 ```
-固定版本还可以避免软件包意外升级导致的问题。
+固定版本還可以避免軟體套件意外升級導致的問題。
 
-下面的 `RUN` 指令以 `ubuntu:24.04` 为基础镜像，综合了以上建议：
+下面的 `RUN` 指令以 `ubuntu:24.04` 為基礎鏡像，綜合了以上建議：
 
 ```docker
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -160,18 +160,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     s3cmd=2.4.* \
     && rm -rf /var/lib/apt/lists/*
 ```
-`--no-install-recommends` 只安装必需的依赖。删除 `/var/lib/apt/lists` 中的软件包索引可以减小镜像体积，下次安装时 `apt-get update` 会重新下载索引。
+`--no-install-recommends` 只安裝必需的依賴。刪除 `/var/lib/apt/lists` 中的軟體套件索引可以減小鏡像體積，下次安裝時 `apt-get update` 會重新下載索引。
 
-> 注意：官方的 Debian 和 Ubuntu 镜像会自动运行 `apt-get clean`，无须显式调用。
+> 注意：官方的 Debian 和 Ubuntu 鏡像會自動執行 `apt-get clean`，無須明確呼叫。
 
 ##### 使用管道
 
-`RUN` 指令默认用 `/bin/sh -c` 执行命令，只根据管道中最后一个命令的退出码判断是否成功。例如，下面的指令即使下载失败，构建也会继续：
+`RUN` 指令預設用 `/bin/sh -c` 執行命令，只根據管道中最後一個命令的退出碼判斷是否成功。例如，下面的指令即使下載失敗，建構也會繼續：
 
 ```docker
 RUN curl -fsSL https://example.com/data | wc -l > /number
 ```
-需要让管道中任一命令失败时都中止构建，应启用 `pipefail`。Debian 和 Ubuntu 的 `/bin/sh` 是 dash，部分版本不支持该选项，可以改用 Bash：
+需要讓管道中任一命令失敗時都中止建構，應啟用 `pipefail`。Debian 和 Ubuntu 的 `/bin/sh` 是 dash，部分版本不支援該選項，可以改用 Bash：
 
 ```docker
 RUN ["/bin/bash", "-c", "set -o pipefail && curl -fsSL https://example.com/data | wc -l > /number"]
@@ -179,27 +179,27 @@ RUN ["/bin/bash", "-c", "set -o pipefail && curl -fsSL https://example.com/data 
 
 #### CMD
 
-`CMD` 指令指定容器启动时默认运行的程序和参数，大多数情况下应使用 `CMD ["executable", "param1", "param2"]` 形式。例如，Apache 服务的镜像可以使用 `CMD ["apache2", "-DFOREGROUND"]`。
+`CMD` 指令指定容器啟動時預設執行的程式和參數，大多數情況下應使用 `CMD ["executable", "param1", "param2"]` 形式。例如，Apache 服務的鏡像可以使用 `CMD ["apache2", "-DFOREGROUND"]`。
 
-> 注意：exec 形式是 JSON 数组，**必须用双引号**。写成 `CMD ['apache2', '-DFOREGROUND']` 并不会报错，但 Docker 解析不出 JSON，会退回 shell 形式执行整串字符，导致启动失败。参见 [7.4 CMD](../07_dockerfile/7.4_cmd.md)。
+> 注意：exec 形式是 JSON 陣列，**必須用雙引號**。寫成 `CMD ['apache2', '-DFOREGROUND']` 並不會報錯，但 Docker 解析不出 JSON，會退回 shell 形式執行整串字元，導致啟動失敗。參見 [7.4 CMD](../07_dockerfile/7.4_cmd.md)。
 
-对于不提供服务的镜像，`CMD` 可以启动一个交互式环境，例如 `CMD ["python"]`、`CMD ["perl", "-de0"]` 或 `CMD ["php", "-a"]`。这样，执行 `docker run -it python:3.14-slim` 就会直接进入 Python 解释器。`CMD ["param", "param"]` 形式只为 `ENTRYPOINT` 提供默认参数，仅在镜像的使用者熟悉 `ENTRYPOINT` 的工作方式时使用。
+對於不提供服務的鏡像，`CMD` 可以啟動一個互動式環境，例如 `CMD ["python"]`、`CMD ["perl", "-de0"]` 或 `CMD ["php", "-a"]`。這樣，執行 `docker run -it python:3.14-slim` 就會直接進入 Python 解釋器。`CMD ["param", "param"]` 形式只為 `ENTRYPOINT` 提供預設參數，僅在鏡像的使用者熟悉 `ENTRYPOINT` 的工作方式時使用。
 
 #### EXPOSE
 
-`EXPOSE` 指令声明容器监听的端口，应当使用应用的惯用端口。例如，提供 Apache Web 服务的镜像使用 `EXPOSE 80`，提供 MongoDB 服务的镜像使用 `EXPOSE 27017`。
+`EXPOSE` 指令宣告容器監聽的連接埠，應當使用應用的慣用連接埠。例如，提供 Apache Web 服務的鏡像使用 `EXPOSE 80`，提供 MongoDB 服務的鏡像使用 `EXPOSE 27017`。
 
-`EXPOSE` 不会发布端口。需要从外部访问时，用户应在执行 `docker run` 时用 `-p` 选项指定端口映射。
+`EXPOSE` 不會發布連接埠。需要從外部訪問時，使用者應在執行 `docker run` 時用 `-p` 選項指定連接埠對應。
 
 #### ENV
 
-`ENV` 可以将安装的程序加入 `PATH` 环境变量。例如，设置 `ENV PATH=/usr/local/nginx/bin:$PATH` 后，`CMD ["nginx"]` 就能找到程序。它也可以设置服务所需的环境变量，比如 Postgres 的 `PGDATA`。
+`ENV` 可以將安裝的程式加入 `PATH` 環境變數。例如，設定 `ENV PATH=/usr/local/nginx/bin:$PATH` 後，`CMD ["nginx"]` 就能找到程式。它也可以設定服務所需的環境變數，比如 Postgres 的 `PGDATA`。
 
-版本号宜集中定义，更新时只改一处。只在构建时使用的版本号用 `ARG` 定义，容器运行时也要读取的才用 `ENV`：
+版本號宜集中定義，更新時只改一處。只在建構時使用的版本號用 `ARG` 定義，容器執行時期也要讀取的才用 `ENV`：
 
 ```docker
 ARG PG_VERSION=18.7
-ARG PG_SHA256=<发布页提供的校验值>
+ARG PG_SHA256=<發布頁提供的校驗值>
 
 RUN set -eux; \
     curl -fSLo /tmp/postgres.tar.xz "https://example.com/postgres-${PG_VERSION}.tar.xz"; \
@@ -211,13 +211,13 @@ RUN set -eux; \
 ENV PATH=/usr/local/postgres/bin:$PATH
 ```
 
-`ENV` 设置的值会保留在镜像中，即使在后面的 `RUN` 指令中执行 `unset`，从镜像启动的容器仍能读到它。因此，不要用 `ENV` 传递密码等敏感信息；只在安装过程中使用的变量，应在同一条 `RUN` 指令中设置和使用。
+`ENV` 設定的值會保留在鏡像中，即使在後面的 `RUN` 指令中執行 `unset`，從鏡像啟動的容器仍能讀到它。因此，不要用 `ENV` 傳遞密碼等敏感資訊；只在安裝過程中使用的變數，應在同一條 `RUN` 指令中設定和使用。
 
 #### ADD 和 COPY
 
-从构建上下文或其他构建阶段复制文件时，使用 `COPY`，它只做复制，行为明确。`ADD` 还会自动解压本地 tar 包，并支持从 URL 和 Git 仓库获取文件，只在需要这些功能时使用。
+從建構上下文或其他建構階段複製檔案時，使用 `COPY`，它只做複製，行為明確。`ADD` 還會自動解壓本地 tar 包，並支援從 URL 和 Git 倉庫獲取文件，只在需要這些功能時使用。
 
-如果多个步骤使用构建上下文中的不同文件，应分别复制，而不是一次复制全部文件。这样，每个步骤的缓存只在相关文件变化时失效。例如：
+如果多個步驟使用建構上下文中的不同文件，應分別複製，而不是一次複製全部文件。這樣，每個步驟的快取只在相關檔案變化時失效。例如：
 
 ```docker
 COPY requirements.txt /tmp/
@@ -226,50 +226,50 @@ RUN pip install --requirement /tmp/requirements.txt
 
 COPY . /tmp/
 ```
-如果将 `COPY . /tmp/` 放在 `RUN` 指令之前，目录中任何文件的变化都会导致依赖重新安装。
+如果將 `COPY . /tmp/` 放在 `RUN` 指令之前，目錄中任何文件的變化都會導致依賴重新安裝。
 
-只在某条 `RUN` 指令中临时使用的文件，可以改用绑定挂载，文件不会留在镜像中：
+只在某條 `RUN` 指令中臨時使用的文件，可以改用繫結掛載，文件不會留在鏡像中：
 
 ```docker
 RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt \
     pip install --requirement /tmp/requirements.txt
 ```
 
-下载公开的远程文件时，官方文档推荐使用 `ADD`，因为它能在远程文件变化时使缓存失效，还可以用 `--checksum` 校验内容。从 URL 下载的压缩包默认不解压。Dockerfile 语法 1.17 起可加 `--unpack=true` 直接解压（见 [7.3 节](../07_dockerfile/7.3_add.md)）；使用旧语法时，应在单独的构建阶段中下载和解压，避免压缩包留在最终镜像里：
+下載公開的遠端檔案時，官方文件推薦使用 `ADD`，因為它能在遠端檔案變化時使快取失效，還可以用 `--checksum` 校驗內容。從 URL 下載的壓縮包預設不解壓。Dockerfile 語法 1.17 起可加 `--unpack=true` 直接解壓（見 [7.3 節](../07_dockerfile/7.3_add.md)）；使用舊語法時，應在單獨的建構階段中下載和解壓，避免壓縮包留在最終鏡像裡：
 
 ```docker
 FROM alpine:3.24 AS src
-ADD --checksum=sha256:<校验和> https://example.com/big.tar.xz /tmp/big.tar.xz
+ADD --checksum=sha256:<校驗和> https://example.com/big.tar.xz /tmp/big.tar.xz
 RUN mkdir -p /usr/src/things \
     && tar -xJf /tmp/big.tar.xz -C /usr/src/things
 
 FROM alpine:3.24
 COPY --from=src /usr/src/things /usr/src/things
 ```
-如果下载时需要认证、请求头或重试，则使用 `curl` 或 `wget`，并在同一条 `RUN` 指令中完成下载、解压和清理。
+如果下載時需要認證、請求頭或重試，則使用 `curl` 或 `wget`，並在同一條 `RUN` 指令中完成下載、解壓和清理。
 
 #### ENTRYPOINT
 
-`ENTRYPOINT` 适合用来设置镜像的主命令，使镜像可以像命令一样运行，并由 `CMD` 提供默认选项。
+`ENTRYPOINT` 適合用來設定鏡像的主命令，使鏡像可以像命令一樣執行，並由 `CMD` 提供預設選項。
 
-例如，下面的镜像提供了命令行工具 `s3cmd`：
+例如，下面的鏡像提供了命令列工具 `s3cmd`：
 
 ```docker
 ENTRYPOINT ["s3cmd"]
 
 CMD ["--help"]
 ```
-不带参数运行时，显示命令帮助：
+不帶參數執行時期，顯示命令幫助：
 
 ```bash
 $ docker run s3cmd
 ```
-也可以提供参数来执行某个操作：
+也可以提供參數來執行某個操作：
 
 ```bash
 $ docker run s3cmd ls s3://mybucket
 ```
-如果启动前还需要执行初始化等步骤，可以将 `ENTRYPOINT` 设置为辅助脚本。例如，Postgres 官方镜像的启动脚本可以简化为：
+如果啟動前還需要執行初始化等步驟，可以將 `ENTRYPOINT` 設定為輔助指令碼。例如，Postgres 官方鏡像的啟動指令碼可以簡化為：
 
 ```bash
 #!/bin/bash
@@ -287,28 +287,28 @@ fi
 
 exec "$@"
 ```
-> 注意：脚本用内置命令 `exec` 启动最终的程序，使它替换 shell 成为容器中 PID 为 1 的进程，从而能够接收 `docker stop` 等命令发送的信号。
+> 注意：指令碼用內建命令 `exec` 啟動最終的程式，使它替換 shell 成為容器中 PID 為 1 的行程，從而能夠接收 `docker stop` 等命令發送的信號。
 
-将脚本复制到镜像中，并设置为 `ENTRYPOINT`：
+將指令碼複製到鏡像中，並設定為 `ENTRYPOINT`：
 
 ```docker
 COPY --chmod=755 docker-entrypoint.sh /
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 ```
-这样，用户可以用几种不同的方式运行镜像。
+這樣，使用者可以用幾種不同的方式執行鏡像。
 
-先在宿主机的环境变量 `POSTGRES_PASSWORD` 中设置测试密码，再启动 Postgres：
+先在宿主機的環境變數 `POSTGRES_PASSWORD` 中設定測試密碼，再啟動 Postgres：
 
 ```bash
 $ docker run --rm -e POSTGRES_PASSWORD="${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}" postgres:18-alpine
 ```
-也可以向 Postgres 传递参数：
+也可以向 Postgres 傳遞參數：
 
 ```bash
 $ docker run --rm postgres:18-alpine postgres --help
 ```
-还可以运行其他程序，比如 Bash：
+還可以執行其他程式，比如 Bash：
 
 ```bash
 $ docker run --rm -it postgres:18-alpine bash
@@ -316,22 +316,22 @@ $ docker run --rm -it postgres:18-alpine bash
 
 #### VOLUME
 
-`VOLUME` 指令声明需要存放在数据卷中的目录，适合数据库文件、用户上传的文件等会在运行时变化的内容。用户启动容器时没有挂载该目录，Docker 就会创建匿名卷，因此镜像文档中应说明如何挂载命名卷，详见 [7.8 VOLUME](../07_dockerfile/7.8_volume.md)。
+`VOLUME` 指令宣告需要存放在資料卷中的目錄，適合資料庫檔案、使用者上傳的文件等會在執行時期變化的內容。使用者啟動容器時沒有掛載該目錄，Docker 就會建立匿名卷，因此鏡像文件中應說明如何掛載命名卷，詳見 [7.8 VOLUME](../07_dockerfile/7.8_volume.md)。
 
 #### USER
 
-如果服务不需要 root 权限，应使用 `USER` 指令切换到非 root 用户。先在 `Dockerfile` 中创建用户和用户组，例如 `RUN groupadd -r postgres && useradd --no-log-init -r -g postgres postgres`。
+如果服務不需要 root 權限，應使用 `USER` 指令切換到非 root 使用者。先在 `Dockerfile` 中建立使用者和使用者組，例如 `RUN groupadd -r postgres && useradd --no-log-init -r -g postgres postgres`。
 
-> 注意：自动分配的 UID 和 GID 可能在重新构建镜像后改变。如果数据卷的权限等设置依赖它们，应显式指定。
+> 注意：自動分配的 UID 和 GID 可能在重新建構鏡像後改變。如果資料卷的權限等設定依賴它們，應明確指定。
 
-避免在镜像中安装或使用 `sudo`，它的 TTY 和信号转发行为难以预料，容易引发问题。如果需要先以 root 用户完成初始化，再以非 root 用户运行服务，可以使用 [gosu](https://github.com/tianon/gosu)。
+避免在鏡像中安裝或使用 `sudo`，它的 TTY 和信號轉發行為難以預料，容易引發問題。如果需要先以 root 使用者完成初始化，再以非 root 使用者執行服務，可以使用 [gosu](https://github.com/tianon/gosu)。
 
-避免用 `USER` 频繁地来回切换用户，以免 `Dockerfile` 难以理解。
+避免用 `USER` 頻繁地來回切換使用者，以免 `Dockerfile` 難以理解。
 
 #### WORKDIR
 
-`WORKDIR` 应始终使用绝对路径。需要切换目录时使用 `WORKDIR`，不要反复书写 `RUN cd ... && do-something` 这类难以阅读和维护的指令。
+`WORKDIR` 應始終使用絕對路徑。需要切換目錄時使用 `WORKDIR`，不要反覆書寫 `RUN cd ... && do-something` 這類難以閱讀和維護的指令。
 
-### 官方镜像示例
+### 官方鏡像範例
 
-编写 Dockerfile 时可以参考官方镜像的写法。[docker-library/docs](https://github.com/docker-library/docs) 中各镜像的 `README.md` 列出了每个标签对应的 Dockerfile 链接。
+編寫 Dockerfile 時可以參考官方鏡像的寫法。[docker-library/docs](https://github.com/docker-library/docs) 中各鏡像的 `README.md` 列出了每個標記對應的 Dockerfile 連結。

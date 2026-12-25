@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="0 0 720 310" id="process-isolation" role="img" aria-labelledby="process-isolation-title process-isolation-desc">
-  <title id="process-isolation-title">普通进程与容器中的进程</title>
-  <desc id="process-isolation-desc">普通进程看到宿主机的全部进程、网卡和端口、根目录和主机名。容器中的进程由 PID、NET、MNT、UTS 四种 Namespace 隔离，只看到容器内的进程、容器自己的网络栈、镜像提供的根目录和自己的主机名。两者运行在同一个宿主机内核上，cgroups 限制能使用的资源。</desc>
+  <title id="process-isolation-title">普通行程與容器中的行程</title>
+  <desc id="process-isolation-desc">普通行程看到宿主機的全部行程、網卡和連接埠、根目錄和主機名。容器中的行程由 PID、NET、MNT、UTS 四種 Namespace 隔離，只看到容器內的行程、容器自己的網路堆疊、鏡像提供的根目錄和自己的主機名。兩者執行在同一個宿主機內核上，cgroups 限制能使用的資源。</desc>
   <style>
     #process-isolation { max-width: 100%; height: auto }
     #process-isolation text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,37 +31,37 @@
   </defs>
   <rect width="720" height="310" fill="#FFFFFF"/>
   <rect class="p" x="8" y="8" width="292" height="216" rx="6"/>
-  <text class="c t" x="154" y="32">普通进程</text>
+  <text class="c t" x="154" y="32">普通行程</text>
   <rect class="p" x="420" y="8" width="292" height="216" rx="6"/>
-  <text class="c t" x="566" y="32">容器中的进程</text>
+  <text class="c t" x="566" y="32">容器中的行程</text>
   <text class="c g" x="360" y="32">Namespace</text>
   <rect class="n" x="22" y="45" width="264" height="34" rx="4"/>
-  <text class="c" x="154" y="67">宿主机上的全部进程</text>
+  <text class="c" x="154" y="67">宿主機上的全部行程</text>
   <rect class="b" x="434" y="45" width="264" height="34" rx="4"/>
-  <text class="c" x="566" y="67">只有容器内的进程</text>
+  <text class="c" x="566" y="67">只有容器內的行程</text>
   <text class="c t" x="360" y="61">PID</text>
-  <text class="c g" x="360" y="77">进程</text>
+  <text class="c g" x="360" y="77">行程</text>
   <rect class="n" x="22" y="87" width="264" height="34" rx="4"/>
-  <text class="c" x="154" y="109">宿主机的网卡和端口</text>
+  <text class="c" x="154" y="109">宿主機的網卡和連接埠</text>
   <rect class="b" x="434" y="87" width="264" height="34" rx="4"/>
-  <text class="c" x="566" y="109">独立的网卡、IP 地址和端口</text>
+  <text class="c" x="566" y="109">獨立的網卡、IP 地址和連接埠</text>
   <text class="c t" x="360" y="103">NET</text>
-  <text class="c g" x="360" y="119">网络</text>
+  <text class="c g" x="360" y="119">網路</text>
   <rect class="n" x="22" y="129" width="264" height="34" rx="4"/>
-  <text class="c" x="154" y="151">宿主机的根目录</text>
+  <text class="c" x="154" y="151">宿主機的根目錄</text>
   <rect class="b" x="434" y="129" width="264" height="34" rx="4"/>
-  <text class="c" x="566" y="151">镜像提供的根目录</text>
+  <text class="c" x="566" y="151">鏡像提供的根目錄</text>
   <text class="c t" x="360" y="145">MNT</text>
-  <text class="c g" x="360" y="161">文件系统</text>
+  <text class="c g" x="360" y="161">檔案系統</text>
   <rect class="n" x="22" y="171" width="264" height="34" rx="4"/>
-  <text class="c" x="154" y="193">宿主机的主机名</text>
+  <text class="c" x="154" y="193">宿主機的主機名</text>
   <rect class="b" x="434" y="171" width="264" height="34" rx="4"/>
-  <text class="c" x="566" y="193">容器自己的主机名</text>
+  <text class="c" x="566" y="193">容器自己的主機名</text>
   <text class="c t" x="360" y="187">UTS</text>
-  <text class="c g" x="360" y="203">主机名</text>
+  <text class="c g" x="360" y="203">主機名</text>
   <path class="e" d="M154 224L154 252" marker-end="url(#process-isolation-a)"/>
   <path class="e" d="M566 224L566 252" marker-end="url(#process-isolation-a)"/>
   <rect class="n" x="8" y="253" width="704" height="48" rx="5"/>
-  <text class="c t" x="360" y="272.5">同一个宿主机内核</text>
-  <text class="c s" x="360" y="291.5">Namespace 决定进程能看到什么，cgroups 限制它能使用多少资源</text>
+  <text class="c t" x="360" y="272.5">同一個宿主機內核</text>
+  <text class="c s" x="360" y="291.5">Namespace 決定行程能看到什麼，cgroups 限制它能使用多少資源</text>
 </svg>

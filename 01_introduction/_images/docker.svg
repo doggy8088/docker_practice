@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="docker" role="img" aria-labelledby="docker-title docker-desc">
-  <title id="docker-title">容器的层次结构</title>
-  <desc id="docker-desc">每个容器只包含应用和依赖库，应用直接运行在宿主机的 Linux 内核上，由 Namespace 隔离，由 cgroups 限制资源。宿主机内核和硬件由所有容器共用。Docker Engine 负责创建和管理容器，不在应用与内核之间。</desc>
+  <title id="docker-title">容器的層次結構</title>
+  <desc id="docker-desc">每個容器只包含應用和依賴庫，應用直接執行在宿主機的 Linux 內核上，由 Namespace 隔離，由 cgroups 限制資源。宿主機內核和硬體由所有容器共用。Docker Engine 負責建立和管理容器，不在應用與內核之間。</desc>
   <style>
     #docker { max-width: 100%; height: auto }
     #docker text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -33,30 +33,30 @@
   <rect class="p" x="8" y="8" width="222" height="112" rx="6"/>
   <text class="c t" x="119" y="28">容器 A</text>
   <rect class="n" x="18" y="38" width="202" height="30" rx="4"/>
-  <text class="c" x="119" y="58">应用 A</text>
+  <text class="c" x="119" y="58">應用 A</text>
   <rect class="n" x="18" y="74" width="202" height="30" rx="4"/>
-  <text class="c" x="119" y="94">依赖库</text>
+  <text class="c" x="119" y="94">依賴庫</text>
   <rect class="p" x="238" y="8" width="222" height="112" rx="6"/>
   <text class="c t" x="349" y="28">容器 B</text>
   <rect class="n" x="248" y="38" width="202" height="30" rx="4"/>
-  <text class="c" x="349" y="58">应用 B</text>
+  <text class="c" x="349" y="58">應用 B</text>
   <rect class="n" x="248" y="74" width="202" height="30" rx="4"/>
-  <text class="c" x="349" y="94">依赖库</text>
+  <text class="c" x="349" y="94">依賴庫</text>
   <path class="e" d="M119 120L119 146" marker-end="url(#docker-a)"/>
   <path class="e" d="M349 120L349 146" marker-end="url(#docker-a)"/>
-  <text class="c g" x="234" y="138">系统调用</text>
+  <text class="c g" x="234" y="138">系統呼叫</text>
   <rect class="b" x="8" y="148" width="452" height="50" rx="4"/>
-  <text class="c" x="234" y="169">宿主机的 Linux 内核</text>
-  <text class="c g" x="234" y="187">Namespace 隔离，cgroups 限制资源</text>
+  <text class="c" x="234" y="169">宿主機的 Linux 內核</text>
+  <text class="c g" x="234" y="187">Namespace 隔離，cgroups 限制資源</text>
   <rect class="n" x="8" y="204" width="452" height="30" rx="4"/>
-  <text class="c" x="234" y="224">物理硬件</text>
+  <text class="c" x="234" y="224">物理硬體</text>
   <path class="e" d="M470 14Q478 14 478 22V56.0Q478 64.0 486 64.0Q478 64.0 478 72.0V106Q478 114 470 114"/>
   <path class="e" d="M470 150Q478 150 478 158V183.0Q478 191.0 486 191.0Q478 191.0 478 199.0V224Q478 232 470 232"/>
-  <text class="t" x="498" y="50">每个容器各有一份</text>
-  <text class="s" x="498" y="71">应用和依赖库，</text>
-  <text class="s" x="498" y="90">没有自己的内核</text>
+  <text class="t" x="498" y="50">每個容器各有一份</text>
+  <text class="s" x="498" y="71">應用和依賴庫，</text>
+  <text class="s" x="498" y="90">沒有自己的內核</text>
   <text class="t" x="498" y="196">所有容器共用</text>
   <rect class="n d" x="8" y="254" width="704" height="42" rx="5"/>
   <text class="t" x="22" y="280">Docker Engine</text>
-  <text class="s" x="134" y="280">负责创建和管理容器；应用运行时直接使用宿主机内核，不经过它</text>
+  <text class="s" x="134" y="280">負責建立和管理容器；應用執行時期直接使用宿主機內核，不經過它</text>
 </svg>

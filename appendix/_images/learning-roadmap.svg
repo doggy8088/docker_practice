@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="718" viewBox="0 0 720 718" id="learning-roadmap" role="img" aria-labelledby="learning-roadmap-title learning-roadmap-desc">
-  <title id="learning-roadmap-title">Docker 学习顺序</title>
-  <desc id="learning-roadmap-desc">自上而下的学习顺序：基础概念，Dockerfile 和镜像构建，然后并行学习数据管理、网络配置和 Docker Compose，再做实战项目；之后并行学习容器安全、性能优化、监控和日志，进入生产环境，最后学习 Kubernetes 基础、进阶和企业级平台设计。</desc>
+  <title id="learning-roadmap-title">Docker 學習順序</title>
+  <desc id="learning-roadmap-desc">自上而下的學習順序：基礎概念，Dockerfile 和鏡像建構，然後並行學習資料管理、網路組態和 Docker Compose，再做實戰項目；之後並行學習容器安全、效能最佳化、監控和記錄，進入正式環境，最後學習 Kubernetes 基礎、進階和企業級平台設計。</desc>
   <style>
     #learning-roadmap { max-width: 100%; height: auto }
     #learning-roadmap text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -29,62 +29,62 @@
   </defs>
   <rect width="720" height="718" fill="#FFFFFF"/>
   <rect class="n" x="130" y="14" width="460" height="50" rx="5"/>
-  <text class="c t" x="360" y="35.5">基础概念</text>
-  <text class="c g" x="360" y="52.5">容器与虚拟机 · 三大概念 · 基础命令</text>
+  <text class="c t" x="360" y="35.5">基礎概念</text>
+  <text class="c g" x="360" y="52.5">容器與虛擬機器 · 三大概念 · 基礎命令</text>
   <path class="e" d="M360 64L360 90" marker-end="url(#learning-roadmap-a)"/>
   <rect class="n" x="130" y="90" width="460" height="50" rx="5"/>
-  <text class="c t" x="360" y="111.5">Dockerfile 和镜像构建</text>
-  <text class="c g" x="360" y="128.5">Dockerfile 指令 · 多阶段构建 · 镜像优化</text>
+  <text class="c t" x="360" y="111.5">Dockerfile 和鏡像建構</text>
+  <text class="c g" x="360" y="128.5">Dockerfile 指令 · 多階段建構 · 鏡像最佳化</text>
   <path class="e" d="M360 140L360 147Q360 153 354 153L130 153Q124 153 124 159L124 166" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M360 140L360 166" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M360 140L360 147Q360 153 366 153L590 153Q596 153 596 159L596 166" marker-end="url(#learning-roadmap-a)"/>
   <rect class="b" x="14" y="166" width="220" height="66" rx="5"/>
-  <text class="c t" x="124" y="195.5">数据管理</text>
+  <text class="c t" x="124" y="195.5">資料管理</text>
   <text class="c g" x="124" y="212.5">Volume · Bind Mount · tmpfs</text>
   <rect class="b" x="250" y="166" width="220" height="66" rx="5"/>
-  <text class="c t" x="360" y="195.5">网络配置</text>
-  <text class="c g" x="360" y="212.5">Bridge · Overlay · 自定义网络</text>
+  <text class="c t" x="360" y="195.5">網路組態</text>
+  <text class="c g" x="360" y="212.5">Bridge · Overlay · 自訂網路</text>
   <rect class="b" x="486" y="166" width="220" height="66" rx="5"/>
   <text class="c t" x="596" y="187">Docker Compose</text>
-  <text class="c g" x="596" y="204">YAML 编写 · 多容器编排</text>
-  <text class="c g" x="596" y="221">开发工作流</text>
+  <text class="c g" x="596" y="204">YAML 編寫 · 多容器編排</text>
+  <text class="c g" x="596" y="221">開發工作流</text>
   <path class="e" d="M124 232L124 239Q124 245 130 245L354 245Q360 245 360 251L360 258" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M360 232L360 258" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M596 232L596 239Q596 245 590 245L366 245Q360 245 360 251L360 258" marker-end="url(#learning-roadmap-a)"/>
   <rect class="n" x="130" y="258" width="460" height="50" rx="5"/>
-  <text class="c t" x="360" y="279.5">实战项目开发</text>
-  <text class="c g" x="360" y="296.5">Web 应用 · 数据库 · 微服务架构 · 本地开发环境</text>
+  <text class="c t" x="360" y="279.5">實戰專案開發</text>
+  <text class="c g" x="360" y="296.5">Web 應用 · 資料庫 · 微服務架構 · 本地開發環境</text>
   <path class="e" d="M360 308L360 315Q360 321 354 321L130 321Q124 321 124 327L124 334" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M360 308L360 334" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M360 308L360 315Q360 321 366 321L590 321Q596 321 596 327L596 334" marker-end="url(#learning-roadmap-a)"/>
   <rect class="b" x="14" y="334" width="220" height="66" rx="5"/>
   <text class="c t" x="124" y="355">容器安全</text>
-  <text class="c g" x="124" y="372">镜像扫描 · 漏洞管理</text>
-  <text class="c g" x="124" y="389">镜像签名 · SBOM</text>
+  <text class="c g" x="124" y="372">鏡像掃描 · 漏洞管理</text>
+  <text class="c g" x="124" y="389">鏡像簽名 · SBOM</text>
   <rect class="b" x="250" y="334" width="220" height="66" rx="5"/>
-  <text class="c t" x="360" y="355">性能优化</text>
-  <text class="c g" x="360" y="372">镜像大小 · 内存 · CPU</text>
-  <text class="c g" x="360" y="389">诊断工具</text>
+  <text class="c t" x="360" y="355">效能最佳化</text>
+  <text class="c g" x="360" y="372">鏡像大小 · 記憶體 · CPU</text>
+  <text class="c g" x="360" y="389">診斷工具</text>
   <rect class="b" x="486" y="334" width="220" height="66" rx="5"/>
-  <text class="c t" x="596" y="355">监控和日志</text>
+  <text class="c t" x="596" y="355">監控和記錄</text>
   <text class="c g" x="596" y="372">Prometheus · Grafana</text>
   <text class="c g" x="596" y="389">ELK Stack</text>
   <path class="e" d="M124 400L124 407Q124 413 130 413L354 413Q360 413 360 419L360 426" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M360 400L360 426" marker-end="url(#learning-roadmap-a)"/>
   <path class="e" d="M596 400L596 407Q596 413 590 413L366 413Q360 413 360 419L360 426" marker-end="url(#learning-roadmap-a)"/>
   <rect class="n" x="130" y="426" width="460" height="50" rx="5"/>
-  <text class="c t" x="360" y="447.5">生产环境</text>
-  <text class="c g" x="360" y="464.5">CI/CD 流程 · 镜像仓库 · 日志集中 · 告警系统</text>
+  <text class="c t" x="360" y="447.5">正式環境</text>
+  <text class="c g" x="360" y="464.5">CI/CD 流程 · 鏡像倉庫 · 記錄集中 · 告警系統</text>
   <path class="e" d="M360 476L360 502" marker-end="url(#learning-roadmap-a)"/>
   <rect class="n" x="130" y="502" width="460" height="50" rx="5"/>
-  <text class="c t" x="360" y="523.5">Kubernetes 基础</text>
-  <text class="c g" x="360" y="540.5">Pod / Service / Deployment · 资源管理 · 存储管理 · 网络策略</text>
+  <text class="c t" x="360" y="523.5">Kubernetes 基礎</text>
+  <text class="c g" x="360" y="540.5">Pod / Service / Deployment · 資源管理 · 儲存管理 · 網路策略</text>
   <path class="e" d="M360 552L360 578" marker-end="url(#learning-roadmap-a)"/>
   <rect class="n" x="130" y="578" width="460" height="50" rx="5"/>
-  <text class="c t" x="360" y="599.5">Kubernetes 进阶</text>
-  <text class="c g" x="360" y="616.5">StatefulSet / DaemonSet · Operator 开发 · 集群管理 · 服务网格</text>
+  <text class="c t" x="360" y="599.5">Kubernetes 進階</text>
+  <text class="c g" x="360" y="616.5">StatefulSet / DaemonSet · Operator 開發 · 叢集管理 · 服務網格</text>
   <path class="e" d="M360 628L360 654" marker-end="url(#learning-roadmap-a)"/>
   <rect class="n" x="130" y="654" width="460" height="50" rx="5"/>
-  <text class="c t" x="360" y="675.5">企业级平台设计</text>
-  <text class="c g" x="360" y="692.5">多集群管理 · GitOps 工作流 · 成本优化 · 开源贡献</text>
+  <text class="c t" x="360" y="675.5">企業級平台設計</text>
+  <text class="c g" x="360" y="692.5">多叢集管理 · GitOps 工作流 · 成本最佳化 · 開源貢獻</text>
 </svg>

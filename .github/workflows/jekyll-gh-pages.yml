@@ -1,0 +1,223 @@
+name: Deploy mdPress site to GitHub Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["zh-tw"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Build job
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 20
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Install Chromium and CJK fonts
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+      - name: Install CJK fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra
+      # mdPress 的版本由上游的 tools/mdpress.lock.json 決定。npm run build 與 PDF 腳本都依該版本撰寫，
+      # 自行固定版本會在上游升級後找不到輸出檔案
+      - name: Install mdPress
+        run: bash tools/install-mdpress-ci.sh locked
+      - name: Install dependencies
+        run: npm install
+      - name: Build PDF
+        run: bash tools/build_pdfs.sh docker_practice-zh-tw
+      - name: Build site
+        run: npm run build
+      - name: Localize site metadata
+        env:
+          SITE_URL: https://docker-practice.gh.miniasp.com
+          OG_IMAGE_PATH: assets/og-image.png
+        run: |
+          set -euo pipefail
+
+          mkdir -p _site/assets
+          cp "$OG_IMAGE_PATH" "_site/$OG_IMAGE_PATH"
+
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          index = Path("_site/index.html")
+          html = index.read_text(encoding="utf-8")
+          site_url = os.environ["SITE_URL"].rstrip("/")
+          og_image_path = os.environ["OG_IMAGE_PATH"]
+          og_image_url = f"{site_url}/{og_image_path}"
+
+          tags = [
+              '  <meta property="og:image" content="' + og_image_url + '">',
+              '  <meta property="og:image:width" content="1731">',
+              '  <meta property="og:image:height" content="909">',
+              '  <meta property="og:image:type" content="image/png">',
+              '  <meta name="twitter:card" content="summary_large_image">',
+              '  <meta name="twitter:image" content="' + og_image_url + '">',
+          ]
+
+          for marker in (
+              '<meta property="og:image"',
+              '<meta property="og:image:width"',
+              '<meta property="og:image:height"',
+              '<meta property="og:image:type"',
+              '<meta name="twitter:card"',
+              '<meta name="twitter:image"',
+          ):
+              html = "\n".join(line for line in html.splitlines() if marker not in line)
+
+          if "</head>" not in html:
+              raise SystemExit("_site/index.html does not contain </head>")
+
+          html = html.replace("</head>", "\n".join(tags) + "\n</head>", 1)
+
+          index.write_text(html + ("" if html.endswith("\n") else "\n"), encoding="utf-8")
+
+          # mdPress 沒有正體中文介面，每一頁的介面文字都要替換。en/ 是英文版，不處理
+          replacements = {
+              "图表未渲染：无法加载 Mermaid 库（可能处于离线状态或该 CDN 被拦截），以下为图表源码。": "圖表未轉譯：無法載入 Mermaid 函式庫（可能處於離線狀態或該 CDN 被封鎖），以下為圖表原始碼。",
+              "有图片加载失败，请重试打印。": "有圖片載入失敗，請重新列印。",
+              "还没有最近访问的页面": "還沒有最近瀏覽的頁面",
+              "未找到相关结果：": "找不到相關結果：",
+              "输入关键词搜索…": "輸入關鍵字搜尋…",
+              "下一处、上一处匹配": "下一處、上一處相符項目",
+              "展开或折叠此章节": "展開或摺疊此章節",
+              "正在搜索全文…": "正在搜尋全文…",
+              "切换导航菜单": "切換導覽選單",
+              "页首与页尾": "頁首與頁尾",
+              "隐藏侧边栏": "隱藏側邊欄",
+              "键盘快捷键": "鍵盤快速鍵",
+              "搜索不可用": "搜尋無法使用",
+              "面包屑导航": "導覽路徑",
+              "页面未找到": "找不到頁面",
+              "返回首页": "回到首頁",
+              "本页目录": "本頁目錄",
+              "打印本页": "列印本頁",
+              "翻页导航": "翻頁導覽",
+              "跟随系统": "跟隨系統",
+              "主题切换": "切換佈景主題",
+              "浅色模式": "淺色模式",
+              "最近访问": "最近瀏覽",
+              "跳到正文": "跳到內文",
+              "已复制！": "已複製！",
+              "个结果": "個結果",
+              "上一页": "上一頁",
+              "下一页": "下一頁",
+              "翻半屏": "捲動半頁",
+              "滚动": "捲動",
+              "复制": "複製",
+              "标题": "標題",
+              "路径": "路徑",
+              "语言": "語言",
+              "</kbd> 选择<": "</kbd> 選擇<",
+              "</kbd> 打开<": "</kbd> 開啟<",
+              "关闭<": "關閉<",
+              "</a> 构建<": "</a> 建置<",
+              'aria-label="搜索"': 'aria-label="搜尋"',
+              'title="搜索"': 'title="搜尋"',
+              ">搜索<": ">搜尋<",
+              'searchMatchText: "正文"': 'searchMatchText: "內文"',
+          }
+
+          site = Path("_site")
+          for page in site.rglob("*.html"):
+              if page.relative_to(site).parts[0] == "en":
+                  continue
+              html = page.read_text(encoding="utf-8")
+              for old, new in replacements.items():
+                  html = html.replace(old, new)
+              html = re.sub(r"第 (\d+) 页，共 (\d+) 页", r"第 \1 頁，共 \2 頁", html)
+              page.write_text(html, encoding="utf-8")
+          PY
+      # 共用 JS 只有簡體中文，尚未轉換過，可以直接交給 opencc-cli
+      - name: Localize site scripts
+        run: |
+          set -euo pipefail
+          npm install --no-save --prefix "$RUNNER_TEMP/opencc" @willh/opencc-cli@0.1.13
+          for f in _site/assets/mdpress-*.js; do
+            "$RUNNER_TEMP/opencc/node_modules/.bin/opencc-cli" -f cn -t tw2 -i "$f" -o "$f"
+            node --check "$f"
+          done
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: docker-practice-pdf
+          path: docker_practice-zh-tw.pdf
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  # Deployment job
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  release:
+    runs-on: ubuntu-latest
+    needs: deploy
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - name: Download PDF artifact
+        uses: actions/download-artifact@v6
+        with:
+          name: docker-practice-pdf
+      - name: Publish PDF to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PDF_FILE: docker_practice-zh-tw.pdf
+          UPSTREAM_REPO: yeasy/docker_practice
+        run: |
+          if upstream_release="$(gh api "repos/${UPSTREAM_REPO}/releases/latest" 2>/dev/null)"; then
+            RELEASE_TAG="$(printf '%s' "$upstream_release" | jq -r .tag_name)"
+            RELEASE_TITLE="$(printf '%s' "$upstream_release" | jq -r '.name // .tag_name')"
+            RELEASE_NOTES="正體中文 PDF 自動建置版本，對應上游 ${UPSTREAM_REPO} ${RELEASE_TAG}。"
+          else
+            RELEASE_TAG="zh-tw-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}"
+            RELEASE_TITLE="正體中文 PDF ${RELEASE_TAG}"
+            RELEASE_NOTES="正體中文 PDF 自動建置版本。"
+          fi
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" --title "$RELEASE_TITLE"
+            gh release upload "$RELEASE_TAG" "$PDF_FILE" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$PDF_FILE" \
+              --target "$GITHUB_SHA" \
+              --title "$RELEASE_TITLE" \
+              --notes "$RELEASE_NOTES"
+          fi

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="516" viewBox="0 0 720 516" id="k8s_architecture" role="img" aria-labelledby="k8s_architecture-title k8s_architecture-desc">
-  <title id="k8s_architecture-title">Kubernetes 集群架构</title>
-  <desc id="k8s_architecture-desc">控制平面包含 kube-apiserver、etcd、kube-controller-manager 和 kube-scheduler，所有组件都通过 kube-apiserver 协作，只有它读写 etcd。每个工作节点运行 kubelet、容器运行时和 kube-proxy。编号表示创建 Deployment 的处理顺序：提交、保存、创建 Pod 对象、选定节点、取得 Pod 定义、创建容器。</desc>
+  <title id="k8s_architecture-title">Kubernetes 叢集架構</title>
+  <desc id="k8s_architecture-desc">控制平面包含 kube-apiserver、etcd、kube-controller-manager 和 kube-scheduler，所有元件都通過 kube-apiserver 協作，只有它讀寫 etcd。每個工作節點執行 kubelet、容器執行時期和 kube-proxy。編號表示建立 Deployment 的處理順序：提交、保存、建立 Pod 物件、選定節點、取得 Pod 定義、建立容器。</desc>
   <style>
     #k8s_architecture { max-width: 100%; height: auto }
     #k8s_architecture text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -36,40 +36,40 @@
   <path class="e" d="M64 61L64 186" marker-end="url(#k8s_architecture-a)"/>
   <rect class="n" x="118" y="110" width="188" height="48" rx="5"/>
   <text class="c t" x="212" y="130.5">kube-controller-manager</text>
-  <text class="c g" x="212" y="147.5">③ 创建 Pod 对象</text>
+  <text class="c g" x="212" y="147.5">③ 建立 Pod 物件</text>
   <rect class="n" x="322" y="110" width="168" height="48" rx="5"/>
   <text class="c t" x="406" y="130.5">kube-scheduler</text>
-  <text class="c g" x="406" y="147.5">④ 为 Pod 选定节点</text>
+  <text class="c g" x="406" y="147.5">④ 為 Pod 選定節點</text>
   <path class="n" d="M532 109A80 9 0 0 1 692 109V153A80 9 0 0 1 532 153Z"/>
   <path class="n" style="fill:none" d="M532 109A80 9 0 0 0 692 109"/>
   <text class="c t" x="612" y="135.5">etcd</text>
-  <text class="c g" x="612" y="152.5">② 保存集群状态</text>
+  <text class="c g" x="612" y="152.5">② 保存叢集狀態</text>
   <rect class="k" x="28" y="186" width="664" height="46" rx="5"/>
   <text class="c t" x="360" y="205.5">kube-apiserver</text>
-  <text class="c g" x="360" y="222.5">所有组件都通过它读写集群状态</text>
+  <text class="c g" x="360" y="222.5">所有元件都通過它讀寫叢集狀態</text>
   <path class="e" d="M212 186L212 158" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
   <path class="e" d="M406 186L406 158" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
   <path class="e" d="M612 186L612 162" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
   <rect class="p" x="14" y="274" width="340" height="228" rx="6"/>
-  <text class="c t s" x="184" y="295">工作节点 1</text>
+  <text class="c t s" x="184" y="295">工作節點 1</text>
   <path class="e" d="M100 232L100 310" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
   <path class="e" d="M268 232L268 310" marker-end="url(#k8s_architecture-a)"/>
   <rect class="n" x="28" y="310" width="144" height="48" rx="5"/>
   <text class="c t" x="100" y="330.5">kubelet</text>
-  <text class="c g" x="100" y="347.5">⑤ 取得 Pod 定义</text>
+  <text class="c g" x="100" y="347.5">⑤ 取得 Pod 定義</text>
   <rect class="n" x="196" y="310" width="144" height="48" rx="5"/>
   <text class="c t" x="268" y="330.5">kube-proxy</text>
-  <text class="c g" x="268" y="347.5">监听 Service 变化</text>
+  <text class="c g" x="268" y="347.5">監聽 Service 變化</text>
   <path class="e" d="M100 358L100 386" marker-end="url(#k8s_architecture-a)"/>
   <text class="g" x="109" y="376">CRI</text>
   <path class="e" d="M268 358L268 386" marker-end="url(#k8s_architecture-a)"/>
   <text class="g" x="277" y="376">更新</text>
   <rect class="n" x="28" y="386" width="144" height="48" rx="5"/>
-  <text class="c t" x="100" y="406.5">容器运行时</text>
-  <text class="c g" x="100" y="423.5">⑥ 创建容器</text>
+  <text class="c t" x="100" y="406.5">容器執行時期</text>
+  <text class="c g" x="100" y="423.5">⑥ 建立容器</text>
   <rect class="n" x="196" y="386" width="144" height="48" rx="5"/>
-  <text class="c t" x="268" y="406.5">节点网络规则</text>
-  <text class="c g" x="268" y="423.5">转发 Service 流量</text>
+  <text class="c t" x="268" y="406.5">節點網路規則</text>
+  <text class="c g" x="268" y="423.5">轉發 Service 流量</text>
   <path class="e" d="M100 434L100 460" marker-end="url(#k8s_architecture-a)"/>
   <path class="e" d="M268 434L268 460" marker-end="url(#k8s_architecture-a)"/>
   <rect class="n" x="28" y="460" width="312" height="32" rx="5"/>
@@ -80,25 +80,25 @@
   <rect class="m" x="244" y="465" width="88" height="22" rx="4"/>
   <text class="c s" x="288" y="481">Pod</text>
   <rect class="p" x="366" y="274" width="340" height="228" rx="6"/>
-  <text class="c t s" x="536" y="295">工作节点 2</text>
+  <text class="c t s" x="536" y="295">工作節點 2</text>
   <path class="e" d="M452 232L452 310" marker-start="url(#k8s_architecture-a)" marker-end="url(#k8s_architecture-a)"/>
   <path class="e" d="M620 232L620 310" marker-end="url(#k8s_architecture-a)"/>
   <rect class="n" x="380" y="310" width="144" height="48" rx="5"/>
   <text class="c t" x="452" y="330.5">kubelet</text>
-  <text class="c g" x="452" y="347.5">⑤ 取得 Pod 定义</text>
+  <text class="c g" x="452" y="347.5">⑤ 取得 Pod 定義</text>
   <rect class="n" x="548" y="310" width="144" height="48" rx="5"/>
   <text class="c t" x="620" y="330.5">kube-proxy</text>
-  <text class="c g" x="620" y="347.5">监听 Service 变化</text>
+  <text class="c g" x="620" y="347.5">監聽 Service 變化</text>
   <path class="e" d="M452 358L452 386" marker-end="url(#k8s_architecture-a)"/>
   <text class="g" x="461" y="376">CRI</text>
   <path class="e" d="M620 358L620 386" marker-end="url(#k8s_architecture-a)"/>
   <text class="g" x="629" y="376">更新</text>
   <rect class="n" x="380" y="386" width="144" height="48" rx="5"/>
-  <text class="c t" x="452" y="406.5">容器运行时</text>
-  <text class="c g" x="452" y="423.5">⑥ 创建容器</text>
+  <text class="c t" x="452" y="406.5">容器執行時期</text>
+  <text class="c g" x="452" y="423.5">⑥ 建立容器</text>
   <rect class="n" x="548" y="386" width="144" height="48" rx="5"/>
-  <text class="c t" x="620" y="406.5">节点网络规则</text>
-  <text class="c g" x="620" y="423.5">转发 Service 流量</text>
+  <text class="c t" x="620" y="406.5">節點網路規則</text>
+  <text class="c g" x="620" y="423.5">轉發 Service 流量</text>
   <path class="e" d="M452 434L452 460" marker-end="url(#k8s_architecture-a)"/>
   <path class="e" d="M620 434L620 460" marker-end="url(#k8s_architecture-a)"/>
   <rect class="n" x="380" y="460" width="312" height="32" rx="5"/>

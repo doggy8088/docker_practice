@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="offline-repo" role="img" aria-labelledby="offline-repo-title offline-repo-desc">
-  <title id="offline-repo-title">使用本地仓库离线安装 Docker</title>
-  <desc id="offline-repo-desc">联网服务器 A 用 dnf reposync 从 download.docker.com 同步 Docker CE 软件包，经移动存储复制到离线服务器 B。B 还从发行版 DVD ISO 复制 BaseOS 和 AppStream 两个仓库，用 createrepo_c 生成索引，通过 Apache 以 HTTP 提供给 C 至 N 等客户端，客户端用 dnf install 安装。</desc>
+  <title id="offline-repo-title">使用本地倉庫離線安裝 Docker</title>
+  <desc id="offline-repo-desc">聯網伺服器 A 用 dnf reposync 從 download.docker.com 同步 Docker CE 軟體套件，經行動儲存複製到離線伺服器 B。B 還從發行版 DVD ISO 複製 BaseOS 和 AppStream 兩個倉庫，用 createrepo_c 生成索引，通過 Apache 以 HTTP 提供給 C 至 N 等客戶端，客戶端用 dnf install 安裝。</desc>
   <style>
     #offline-repo { max-width: 100%; height: auto }
     #offline-repo text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,38 +31,38 @@
   </defs>
   <rect width="720" height="372" fill="#FFFFFF"/>
   <rect class="p" x="8" y="8" width="214" height="356" rx="6"/>
-  <text class="t" x="22" y="32">联网环境</text>
+  <text class="t" x="22" y="32">聯網環境</text>
   <rect class="p" x="294" y="8" width="418" height="356" rx="6"/>
-  <text class="t" x="308" y="32">离线环境</text>
+  <text class="t" x="308" y="32">離線環境</text>
   <rect class="m" x="22" y="56" width="194" height="56" rx="5"/>
-  <text class="c t" x="119" y="79.5">Docker CE 仓库</text>
+  <text class="c t" x="119" y="79.5">Docker CE 倉庫</text>
   <text class="c s" x="119" y="98.5">download.docker.com</text>
   <path class="e" d="M119 112L119 176" marker-end="url(#offline-repo-a)"/>
   <rect x="66" y="133.5" width="106" height="19" fill="#F7F8FA"/>
   <text class="c mo" x="119" y="147.5">dnf reposync</text>
   <rect class="n" x="22" y="176" width="194" height="60" rx="5"/>
-  <text class="c t" x="119" y="201.5">服务器 A</text>
-  <text class="c s" x="119" y="220.5">同步软件包，下载签名公钥</text>
+  <text class="c t" x="119" y="201.5">伺服器 A</text>
+  <text class="c s" x="119" y="220.5">同步軟體套件，下載簽名公鑰</text>
   <rect class="m" x="356" y="48" width="280" height="48" rx="5"/>
-  <text class="c t" x="496" y="67.5">发行版 DVD ISO</text>
-  <text class="c s" x="496" y="86.5">BaseOS、AppStream 仓库</text>
+  <text class="c t" x="496" y="67.5">發行版 DVD ISO</text>
+  <text class="c s" x="496" y="86.5">BaseOS、AppStream 倉庫</text>
   <path class="e" d="M496 96L496 166" marker-end="url(#offline-repo-a)"/>
   <rect x="459.5" y="120.5" width="73" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="496" y="134.5">挂载并复制</text>
+  <text class="c s" x="496" y="134.5">掛載並複製</text>
   <path class="e" d="M216 206L354 206" marker-end="url(#offline-repo-a)"/>
-  <text class="c g" x="258" y="198">移动存储</text>
-  <text class="c g" x="258" y="223">复制</text>
+  <text class="c g" x="258" y="198">行動儲存</text>
+  <text class="c g" x="258" y="223">複製</text>
   <rect class="k" x="356" y="168" width="280" height="76" rx="5"/>
-  <text class="c t" x="496" y="192">服务器 B：仓库服务器</text>
+  <text class="c t" x="496" y="192">伺服器 B：倉庫伺服器</text>
   <text class="c s" x="496" y="211">createrepo_c 生成索引</text>
-  <text class="c s" x="496" y="230">Apache 通过 HTTP 提供软件包</text>
+  <text class="c s" x="496" y="230">Apache 通過 HTTP 提供軟體套件</text>
   <path class="e" d="M496 244L496 264Q496 270 490 270L378 270Q372 270 372 276L372 300" marker-end="url(#offline-repo-a)"/>
   <rect class="n" x="302" y="302" width="140" height="52" rx="5"/>
-  <text class="c t" x="372" y="323.5">客户端 C</text>
+  <text class="c t" x="372" y="323.5">客戶端 C</text>
   <text class="c mo" x="372" y="342.5">dnf install</text>
   <path class="e" d="M496 244L496 264Q496 270 502 270L614 270Q620 270 620 276L620 300" marker-end="url(#offline-repo-a)"/>
   <rect class="n" x="550" y="302" width="140" height="52" rx="5"/>
-  <text class="c t" x="620" y="323.5">客户端 N</text>
+  <text class="c t" x="620" y="323.5">客戶端 N</text>
   <text class="c mo" x="620" y="342.5">dnf install</text>
   <text class="c" x="496" y="333">⋯</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="448" viewBox="0 0 720 448" id="docker-on-linux" role="img" aria-labelledby="docker-on-linux-title docker-on-linux-desc">
-  <title id="docker-on-linux-title">Docker 在 Linux 上的组成</title>
-  <desc id="docker-on-linux-desc">docker 命令行和 Docker Compose 通过 REST API 向 dockerd 发送请求。dockerd 调用 containerd，containerd 调用 runc，runc 启动容器进程后退出。containerd 从 Registry 拉取镜像。容器进程直接运行在 Linux 内核上，使用 Namespace、cgroups 和 OverlayFS。</desc>
+  <title id="docker-on-linux-title">Docker 在 Linux 上的組成</title>
+  <desc id="docker-on-linux-desc">docker 命令列和 Docker Compose 通過 REST API 向 dockerd 發送請求。dockerd 呼叫 containerd，containerd 呼叫 runc，runc 啟動容器行程後退出。containerd 從 Registry 拉取鏡像。容器行程直接執行在 Linux 內核上，使用 Namespace、cgroups 和 OverlayFS。</desc>
   <style>
     #docker-on-linux { max-width: 100%; height: auto }
     #docker-on-linux text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -41,49 +41,49 @@
   <rect class="n" x="22" y="121" width="196" height="86" rx="5"/>
   <text class="c t" x="120" y="150">dockerd</text>
   <text class="c s" x="120" y="169">提供 API</text>
-  <text class="c s" x="120" y="188">管理镜像、容器、网络和卷</text>
+  <text class="c s" x="120" y="188">管理鏡像、容器、網路和卷</text>
   <rect class="n" x="284" y="121" width="196" height="86" rx="5"/>
   <text class="c t" x="382" y="150">containerd</text>
-  <text class="c s" x="382" y="169">拉取和存储镜像</text>
-  <text class="c s" x="382" y="188">管理容器的生命周期</text>
+  <text class="c s" x="382" y="169">拉取和儲存鏡像</text>
+  <text class="c s" x="382" y="188">管理容器的生命週期</text>
   <rect class="n" x="550" y="133" width="152" height="74" rx="5"/>
   <text class="c t" x="626" y="156">runc</text>
-  <text class="c s" x="626" y="175">创建并启动容器</text>
-  <text class="c s" x="626" y="194">随后退出</text>
+  <text class="c s" x="626" y="175">建立並啟動容器</text>
+  <text class="c s" x="626" y="194">隨後退出</text>
   <path class="e" d="M82 50L82 120" marker-end="url(#docker-on-linux-a)"/>
   <path class="e" d="M228 50L228 78Q228 84 222 84L166 84Q160 84 160 90L160 120" marker-end="url(#docker-on-linux-a)"/>
   <text class="c s" x="121" y="84">REST API</text>
   <path class="e" d="M218 164L282 164" marker-end="url(#docker-on-linux-a)"/>
   <rect x="234" y="140.5" width="34" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="251" y="154.5">调用</text>
+  <text class="c s" x="251" y="154.5">呼叫</text>
   <path class="e" d="M480 164L548 164" marker-end="url(#docker-on-linux-a)"/>
   <rect x="498" y="140.5" width="34" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="515" y="154.5">调用</text>
+  <text class="c s" x="515" y="154.5">呼叫</text>
   <path class="e" d="M382 50L382 119" marker-end="url(#docker-on-linux-a)"/>
   <rect x="352" y="74.5" width="60" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="382" y="88.5">拉取镜像</text>
+  <text class="c s" x="382" y="88.5">拉取鏡像</text>
   <path class="e" d="M626 207L626 234Q626 240 620 240L171 240Q165 240 165 246L165 260" marker-end="url(#docker-on-linux-a)"/>
   <path class="e" d="M500 240L449 240Q443 240 443 246L443 260" marker-end="url(#docker-on-linux-a)"/>
   <rect x="502" y="230.5" width="86" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="545" y="244.5">启动容器进程</text>
+  <text class="c s" x="545" y="244.5">啟動容器行程</text>
   <rect class="n" x="48" y="262" width="234" height="48" rx="5"/>
   <text class="c t" x="165" y="282">容器 A</text>
-  <text class="c g" x="165" y="300">应用进程、依赖库</text>
+  <text class="c g" x="165" y="300">應用行程、依賴庫</text>
   <path class="e" d="M165 310L165 346" marker-end="url(#docker-on-linux-a)"/>
   <rect class="n" x="326" y="262" width="234" height="48" rx="5"/>
   <text class="c t" x="443" y="282">容器 B</text>
-  <text class="c g" x="443" y="300">应用进程、依赖库</text>
+  <text class="c g" x="443" y="300">應用行程、依賴庫</text>
   <path class="e" d="M443 310L443 346" marker-end="url(#docker-on-linux-a)"/>
-  <text class="c g" x="304" y="332">直接使用内核</text>
+  <text class="c g" x="304" y="332">直接使用內核</text>
   <rect class="p" x="8" y="348" width="704" height="92" rx="6"/>
-  <text class="t" x="20" y="369">Linux 内核</text>
+  <text class="t" x="20" y="369">Linux 內核</text>
   <rect class="n" x="20" y="379" width="216" height="48" rx="5"/>
   <text class="c t" x="128" y="399">Namespace</text>
-  <text class="c g" x="128" y="417">隔离进程、网络、文件系统等</text>
+  <text class="c g" x="128" y="417">隔離行程、網路、檔案系統等</text>
   <rect class="n" x="252" y="379" width="216" height="48" rx="5"/>
   <text class="c t" x="360" y="399">cgroups</text>
-  <text class="c g" x="360" y="417">限制 CPU、内存和 I/O</text>
+  <text class="c g" x="360" y="417">限制 CPU、記憶體和 I/O</text>
   <rect class="n" x="484" y="379" width="216" height="48" rx="5"/>
   <text class="c t" x="592" y="399">OverlayFS</text>
-  <text class="c g" x="592" y="417">分层存储</text>
+  <text class="c g" x="592" y="417">分層儲存</text>
 </svg>

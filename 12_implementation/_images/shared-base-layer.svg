@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="238" viewBox="0 0 720 238" id="f-shared-base-layer" role="img" aria-labelledby="f-shared-base-layer-title f-shared-base-layer-desc">
-  <title id="f-shared-base-layer-title">两个镜像共用同一份基础层</title>
-  <desc id="f-shared-base-layer-desc">nginx:1.30-alpine 和 myapp:1.0 各有自己的层，都建立在 alpine:3.24 的层之上。alpine:3.24 的层在磁盘上只保存一份。</desc>
+  <title id="f-shared-base-layer-title">兩個鏡像共用同一份基礎層</title>
+  <desc id="f-shared-base-layer-desc">nginx:1.30-alpine 和 myapp:1.0 各有自己的層，都建立在 alpine:3.24 的層之上。alpine:3.24 的層在磁盤上只保存一份。</desc>
   <style>
     #f-shared-base-layer { max-width: 100%; height: auto }
     #f-shared-base-layer text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -34,18 +34,18 @@
   <rect class="p" x="14" y="12" width="336" height="214" rx="7"/>
   <text class="t" x="28" y="36">nginx:1.30-alpine</text>
   <rect class="n" x="28" y="50" width="308" height="46" rx="5"/>
-  <text class="c s" x="182" y="78">该镜像自己的层</text>
+  <text class="c s" x="182" y="78">該鏡像自己的層</text>
   <path class="e" d="M182 96L182 154" marker-end="url(#f-shared-base-layer-a)"/>
   <rect class="p" x="370" y="12" width="336" height="214" rx="7"/>
   <text class="t" x="384" y="36">myapp:1.0</text>
   <rect class="n" x="384" y="50" width="308" height="46" rx="5"/>
-  <text class="c s" x="538" y="78">该镜像自己的层</text>
+  <text class="c s" x="538" y="78">該鏡像自己的層</text>
   <path class="e" d="M538 96L538 154" marker-end="url(#f-shared-base-layer-a)"/>
   <rect x="164" y="112.5" width="36" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="182" y="126.5">基于</text>
+  <text class="c s" x="182" y="126.5">基於</text>
   <rect x="520" y="112.5" width="36" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="538" y="126.5">基于</text>
+  <text class="c s" x="538" y="126.5">基於</text>
   <rect class="k" x="28" y="154" width="664" height="56" rx="5"/>
-  <text class="c t" x="360" y="177.5">alpine:3.24 的层</text>
-  <text class="c g" x="360" y="196.5">两个镜像共用一份，节省磁盘空间和下载时间</text>
+  <text class="c t" x="360" y="177.5">alpine:3.24 的層</text>
+  <text class="c g" x="360" y="196.5">兩個鏡像共用一份，節省磁盤空間和下載時間</text>
 </svg>

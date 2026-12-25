@@ -1,15 +1,15 @@
-# 第十三章 容器编排基础
+# 第十三章 容器編排基礎
 
-Kubernetes 是 Google 发起的开源容器编排系统，可以运行在公有云和私有数据中心。用户声明应用的期望状态，Kubernetes 负责调度容器并管理其整个生命周期。
+Kubernetes 是 Google 發起的開源容器編排系統，可以執行在公有云和私有資料中心。使用者宣告應用的期望狀態，Kubernetes 負責排程容器並管理其整個生命週期。
 
-Kubernetes 的最小调度单位是 `Pod`。一个 Pod 包含一个或多个紧密协作的容器，它们共享网络命名空间和 IP，也可以共享存储卷。
+Kubernetes 的最小排程單位是 `Pod`。一個 Pod 包含一個或多個緊密協作的容器，它們共享網路命名空間和 IP，也可以共享儲存卷。
 
-在 Docker 中，一份 `docker-compose.yml` 可以同时描述应用及其对外端口；在 Kubernetes 中，`Deployment` 管理应用的 Pod 副本，`Service` 为这些 Pod 提供稳定的访问入口，`Ingress` 或 Gateway API 再把集群外的 HTTP 流量转发到 Service。
+在 Docker 中，一份 `docker-compose.yml` 可以同時描述應用及其對外連接埠；在 Kubernetes 中，`Deployment` 管理應用的 Pod 副本，`Service` 為這些 Pod 提供穩定的訪問入口，`Ingress` 或 Gateway API 再把叢集外的 HTTP 流量轉發到 Service。
 
-本章分为 5 节：
+本章分為 5 節：
 
-* [简介](13.1_intro.md)
+* [簡介](13.1_intro.md)
 * [基本概念](13.2_concepts.md)
-* [架构设计](13.3_design.md)
-* [高级特性](13.4_advanced.md)
-* [实战练习](13.5_practice.md)
+* [架構設計](13.3_design.md)
+* [進階特性](13.4_advanced.md)
+* [實戰練習](13.5_practice.md)

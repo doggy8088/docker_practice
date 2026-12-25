@@ -352,7 +352,7 @@ For official documentation, release notes, and source code repositories, see [Ap
 #### Recommended Books
 
 - *Docker Deep Dive* by Nigel Poulton: Explains Docker from basic use to internals
-- 《Kubernetes 权威指南》, available in Chinese: A systematic introduction to how Kubernetes works and how to use it
+- 《Kubernetes 權威指南》, available in Chinese: A systematic introduction to how Kubernetes works and how to use it
 - *Site Reliability Engineering: How Google Runs Production Systems*: Describes how to operate large production systems
 
 #### Blogs

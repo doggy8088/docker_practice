@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="364" viewBox="0 0 720 364" id="container-isolation" role="img" aria-labelledby="container-isolation-title container-isolation-desc">
-  <title id="container-isolation-title">虚拟机与容器的隔离边界</title>
-  <desc id="container-isolation-desc">虚拟机各有自己的内核，隔离边界是虚拟机管理程序。容器进程共享宿主机内核，隔离边界由内核的多种机制共同构成：Namespace 隔离资源视图，Cgroups 限制资源用量，Capabilities 限制特权操作，Seccomp 过滤系统调用，AppArmor 和 SELinux 控制资源访问。</desc>
+  <title id="container-isolation-title">虛擬機器與容器的隔離邊界</title>
+  <desc id="container-isolation-desc">虛擬機器各有自己的內核，隔離邊界是虛擬機器管理程式。容器行程共享宿主機內核，隔離邊界由內核的多種機制共同構成：Namespace 隔離資源檢視，Cgroups 限制資源用量，Capabilities 限制特權操作，Seccomp 過濾系統呼叫，AppArmor 和 SELinux 控制資源訪問。</desc>
   <style>
     #container-isolation { max-width: 100%; height: auto }
     #container-isolation text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -29,49 +29,49 @@
   </defs>
   <rect width="720" height="364" fill="#FFFFFF"/>
   <rect class="p" x="14" y="14" width="330" height="336" rx="6"/>
-  <text class="t" x="28" y="36">虚拟机</text>
-  <text class="r g" x="330" y="36">各有独立内核</text>
+  <text class="t" x="28" y="36">虛擬機器</text>
+  <text class="r g" x="330" y="36">各有獨立內核</text>
   <rect class="p" x="360" y="14" width="346" height="336" rx="6"/>
   <text class="t" x="374" y="36">容器</text>
-  <text class="r g" x="692" y="36">共享宿主机内核</text>
+  <text class="r g" x="692" y="36">共享宿主機內核</text>
   <rect class="n" x="28" y="52" width="148" height="128" rx="5"/>
   <rect class="n" x="42" y="66" width="120" height="36" rx="5"/>
-  <text class="c s" x="102" y="89">应用</text>
+  <text class="c s" x="102" y="89">應用</text>
   <rect class="m" x="42" y="124" width="120" height="40" rx="5"/>
-  <text class="c s" x="102" y="149">客户机内核</text>
+  <text class="c s" x="102" y="149">客戶機內核</text>
   <path class="e" d="M102 102L102 124" marker-end="url(#container-isolation-a)"/>
   <path class="e" d="M102 180L102 212" marker-end="url(#container-isolation-a)"/>
   <rect class="n" x="182" y="52" width="148" height="128" rx="5"/>
   <rect class="n" x="196" y="66" width="120" height="36" rx="5"/>
-  <text class="c s" x="256" y="89">应用</text>
+  <text class="c s" x="256" y="89">應用</text>
   <rect class="m" x="196" y="124" width="120" height="40" rx="5"/>
-  <text class="c s" x="256" y="149">客户机内核</text>
+  <text class="c s" x="256" y="149">客戶機內核</text>
   <path class="e" d="M256 102L256 124" marker-end="url(#container-isolation-a)"/>
   <path class="e" d="M256 180L256 212" marker-end="url(#container-isolation-a)"/>
   <rect class="b" x="28" y="212" width="302" height="52" rx="5"/>
-  <text class="c t" x="179" y="234.5">虚拟机管理程序</text>
-  <text class="c g" x="179" y="251.5">隔离边界</text>
+  <text class="c t" x="179" y="234.5">虛擬機器管理程式</text>
+  <text class="c g" x="179" y="251.5">隔離邊界</text>
   <path class="e" d="M179 264L179 292" marker-end="url(#container-isolation-a)"/>
   <rect class="n" x="28" y="292" width="302" height="44" rx="5"/>
-  <text class="c t" x="179" y="319">宿主机</text>
+  <text class="c t" x="179" y="319">宿主機</text>
   <rect class="n" x="376" y="66" width="150" height="36" rx="5"/>
-  <text class="c s" x="451" y="89">容器进程</text>
+  <text class="c s" x="451" y="89">容器行程</text>
   <path class="e" d="M451 102L451 120" marker-end="url(#container-isolation-a)"/>
   <rect class="n" x="540" y="66" width="150" height="36" rx="5"/>
-  <text class="c s" x="615" y="89">容器进程</text>
+  <text class="c s" x="615" y="89">容器行程</text>
   <path class="e" d="M615 102L615 120" marker-end="url(#container-isolation-a)"/>
   <rect class="n" x="374" y="120" width="318" height="216" rx="5"/>
   <rect class="b" x="386" y="144" width="294" height="152" rx="5"/>
-  <text class="c s" x="533" y="165">隔离边界：多种内核机制</text>
-  <text class="c t" x="533" y="322">宿主机内核</text>
+  <text class="c s" x="533" y="165">隔離邊界：多種內核機制</text>
+  <text class="c t" x="533" y="322">宿主機內核</text>
   <text class="t s" x="400" y="190">Namespace</text>
-  <text class="r s" x="666" y="190">隔离资源视图</text>
+  <text class="r s" x="666" y="190">隔離資源檢視</text>
   <text class="t s" x="400" y="213">Cgroups</text>
-  <text class="r s" x="666" y="213">限制资源用量</text>
+  <text class="r s" x="666" y="213">限制資源用量</text>
   <text class="t s" x="400" y="236">Capabilities</text>
-  <text class="r s" x="666" y="236">限制特权操作</text>
+  <text class="r s" x="666" y="236">限制特權操作</text>
   <text class="t s" x="400" y="259">Seccomp</text>
-  <text class="r s" x="666" y="259">过滤系统调用</text>
+  <text class="r s" x="666" y="259">過濾系統呼叫</text>
   <text class="t s" x="400" y="282">AppArmor / SELinux</text>
-  <text class="r s" x="666" y="282">控制资源访问</text>
+  <text class="r s" x="666" y="282">控制資源訪問</text>
 </svg>

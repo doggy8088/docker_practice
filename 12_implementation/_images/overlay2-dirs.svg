@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" id="f-overlay2-dirs" role="img" aria-labelledby="f-overlay2-dirs-title f-overlay2-dirs-desc">
-  <title id="f-overlay2-dirs-title">OverlayFS 中四种文件操作涉及的目录</title>
-  <desc id="f-overlay2-dirs-desc">读取：从上到下查找，a.txt 在 lowerdir 中找到。修改：b.txt 先从 lowerdir 复制到 upperdir 再修改。创建：c.txt 直接写入 upperdir。删除：在 upperdir 创建 whiteout 标记，merged 中不再显示 d.txt，lowerdir 中的原文件不变。</desc>
+  <title id="f-overlay2-dirs-title">OverlayFS 中四種檔案操作涉及的目錄</title>
+  <desc id="f-overlay2-dirs-desc">讀取：從上到下查找，a.txt 在 lowerdir 中找到。修改：b.txt 先從 lowerdir 複製到 upperdir 再修改。建立：c.txt 直接寫入 upperdir。刪除：在 upperdir 建立 whiteout 標記，merged 中不再顯示 d.txt，lowerdir 中的原文件不變。</desc>
   <style>
     #f-overlay2-dirs { max-width: 100%; height: auto }
     #f-overlay2-dirs text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,38 +31,38 @@
     <marker id="f-overlay2-dirs-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
   <rect width="720" height="356" fill="#FFFFFF"/>
-  <text class="c t" x="230" y="28">读取</text>
+  <text class="c t" x="230" y="28">讀取</text>
   <text class="c t" x="364" y="28">修改</text>
-  <text class="c t" x="498" y="28">创建</text>
-  <text class="c t" x="632" y="28">删除</text>
+  <text class="c t" x="498" y="28">建立</text>
+  <text class="c t" x="632" y="28">刪除</text>
   <rect class="p" x="14" y="42" width="692" height="82" rx="7"/>
   <text class="t" x="26" y="70">merged</text>
-  <text class="g" x="26" y="88">合并视图</text>
-  <text class="g" x="26" y="106">容器看到的内容</text>
+  <text class="g" x="26" y="88">合併檢視</text>
+  <text class="g" x="26" y="106">容器看到的內容</text>
   <rect class="p" x="14" y="152" width="692" height="82" rx="7"/>
   <text class="t" x="26" y="180">upperdir</text>
-  <text class="g" x="26" y="198">容器层</text>
-  <text class="g" x="26" y="216">读写</text>
+  <text class="g" x="26" y="198">容器層</text>
+  <text class="g" x="26" y="216">讀寫</text>
   <rect class="p" x="14" y="262" width="692" height="82" rx="7"/>
   <text class="t" x="26" y="290">lowerdir</text>
-  <text class="g" x="26" y="308">镜像层，可有多个</text>
-  <text class="g" x="26" y="326">只读</text>
+  <text class="g" x="26" y="308">鏡像層，可有多個</text>
+  <text class="g" x="26" y="326">唯讀</text>
   <rect class="n" x="170" y="60" width="120" height="46" rx="4"/>
   <text class="c s mo" x="230" y="88">a.txt</text>
   <rect class="n" x="170" y="280" width="120" height="46" rx="4"/>
   <text class="c s mo" x="230" y="308">a.txt</text>
   <path class="e" d="M230 280L230 106" marker-end="url(#f-overlay2-dirs-a)"/>
   <rect x="173.91" y="183.5" width="112.18" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="230" y="197.5">upperdir 中没有</text>
+  <text class="c s" x="230" y="197.5">upperdir 中沒有</text>
   <rect class="n" x="304" y="60" width="120" height="46" rx="4"/>
   <text class="c s mo" x="364" y="78.5">b.txt</text>
-  <text class="c g" x="364" y="97.5">修改后的版本</text>
+  <text class="c g" x="364" y="97.5">修改後的版本</text>
   <rect class="b" x="304" y="170" width="120" height="46" rx="4"/>
   <text class="c s mo" x="364" y="188.5">b.txt</text>
-  <text class="c g" x="364" y="207.5">复制后修改</text>
+  <text class="c g" x="364" y="207.5">複製後修改</text>
   <rect class="n" x="304" y="280" width="120" height="46" rx="4"/>
   <text class="c s mo" x="364" y="298.5">b.txt</text>
-  <text class="c g" x="364" y="317.5">原文件不变</text>
+  <text class="c g" x="364" y="317.5">原文件不變</text>
   <path class="e eb" d="M364 280L364 216" marker-end="url(#f-overlay2-dirs-ab)"/>
   <path class="e eb" d="M364 170L364 106" marker-end="url(#f-overlay2-dirs-ab)"/>
   <rect class="n" x="438" y="60" width="120" height="46" rx="4"/>
@@ -72,12 +72,12 @@
   <text class="c g" x="498" y="207.5">新建</text>
   <path class="e eb" d="M498 170L498 106" marker-end="url(#f-overlay2-dirs-ab)"/>
   <rect class="n d" x="572" y="60" width="120" height="46" rx="4"/>
-  <text class="c g" x="632" y="88">不再显示 d.txt</text>
+  <text class="c g" x="632" y="88">不再顯示 d.txt</text>
   <rect class="b" x="572" y="170" width="120" height="46" rx="4"/>
   <text class="c s" x="632" y="188.5">whiteout 文件</text>
-  <text class="c g" x="632" y="207.5">标记 d.txt 已删除</text>
+  <text class="c g" x="632" y="207.5">標記 d.txt 已刪除</text>
   <rect class="n" x="572" y="280" width="120" height="46" rx="4"/>
   <text class="c s mo" x="632" y="298.5">d.txt</text>
-  <text class="c g" x="632" y="317.5">原文件不变</text>
+  <text class="c g" x="632" y="317.5">原文件不變</text>
   <path class="e eb" d="M632 170L632 106" marker-end="url(#f-overlay2-dirs-ab)"/>
 </svg>

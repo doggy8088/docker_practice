@@ -1,12 +1,12 @@
-# 第十五章 Etcd 项目
+# 第十五章 Etcd 專案
 
-etcd 是一个分布式键值数据库，常用于保存配置信息和实现服务发现，Kubernetes 也用它保存集群状态。本章介绍 etcd 的特点、安装、集群搭建和命令行工具。
+etcd 是一個分佈式鍵值資料庫，常用於儲存組態資訊和實作服務發現，Kubernetes 也用它保存叢集狀態。本章介紹 etcd 的特點、安裝、叢集搭建和命令列工具。
 
-> **版本说明：** 本章以 etcd 3.7 为准，示例使用 v3.7.5。etcd 项目同时维护最新的三个次版本，即 3.7、3.6 和 3.5；3.4 已于 2026 年 6 月停止维护。其他版本见 [etcd 发布页](https://github.com/etcd-io/etcd/releases)。
+> **版本說明：** 本章以 etcd 3.7 為準，範例使用 v3.7.5。etcd 項目同時維護最新的三個次版本，即 3.7、3.6 和 3.5；3.4 已於 2026 年 6 月停止維護。其他版本見 [etcd 發布頁](https://github.com/etcd-io/etcd/releases)。
 
-## 本章内容
+## 本章內容
 
-* [简介](15.1_intro.md)
-* [安装](15.2_install.md)
-* [集群](15.3_cluster.md)
+* [簡介](15.1_intro.md)
+* [安裝](15.2_install.md)
+* [叢集](15.3_cluster.md)
 * [使用 etcdctl](15.4_etcdctl.md)

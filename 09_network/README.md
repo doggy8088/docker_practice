@@ -1,19 +1,19 @@
-# 第九章 网络配置
+# 第九章 網路組態
 
-本章介绍容器之间、容器与宿主机、容器与外部网络如何通信，以及如何隔离它们。
+本章介紹容器之間、容器與宿主機、容器與外部網路如何通信，以及如何隔離它們。
 
 ## 概述
 
-在 Linux 上，Docker 启动时会创建默认网桥 `docker0`，未指定网络的容器都连接到它：
+在 Linux 上，Docker 啟動時會建立預設網橋 `docker0`，未指定網路的容器都連線到它：
 
-![容器 A 和容器 B 通过 veth 对连接宿主机的 docker0 网桥，访问互联网的流量经宿主机转发，从物理网卡 eth0 发出](./_images/bridge-overview.svg)
+![容器 A 和容器 B 通過 veth 對連線宿主機的 docker0 網橋，訪問網際網路的流量經宿主機轉發，從物理網卡 eth0 發出](./_images/bridge-overview.svg)
 
-## 本章内容
+## 本章內容
 
-* [配置 DNS](9.1_dns.md)
-* [网络类型](9.2_network_types.md)
-* [自定义网络](9.3_custom_network.md)
-* [容器互联](9.4_container_linking.md)
-* [外部访问容器](9.5_port_mapping.md)
-* [网络隔离](9.6_network_isolation.md)
-* [高级网络配置](9.7_advanced_networking.md)
+* [組態 DNS](9.1_dns.md)
+* [網路型別](9.2_network_types.md)
+* [自訂網路](9.3_custom_network.md)
+* [容器互聯](9.4_container_linking.md)
+* [外部訪問容器](9.5_port_mapping.md)
+* [網路隔離](9.6_network_isolation.md)
+* [進階網路組態](9.7_advanced_networking.md)

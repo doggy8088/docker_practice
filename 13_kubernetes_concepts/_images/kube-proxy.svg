@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="404" viewBox="0 0 720 404" id="kube-proxy" role="img" aria-labelledby="kube-proxy-title kube-proxy-desc">
-  <title id="kube-proxy-title">kube-proxy 与 Service 流量的转发</title>
-  <desc id="kube-proxy-desc">配置路径：kube-proxy 监听 kube-apiserver 中的 Service 和 EndpointSlice，把规则写入内核。数据路径：客户端 Pod 访问 ClusterIP 10.96.20.30:80，内核规则选一个后端，把目的地址改写为该 Pod 的地址，数据包直接到达本节点或另一节点上的后端 Pod，不经过 kube-proxy 进程。</desc>
+  <title id="kube-proxy-title">kube-proxy 與 Service 流量的轉發</title>
+  <desc id="kube-proxy-desc">組態路徑：kube-proxy 監聽 kube-apiserver 中的 Service 和 EndpointSlice，把規則寫入內核。資料路徑：客戶端 Pod 訪問 ClusterIP 10.96.20.30:80，內核規則選一個後端，把目的地址改寫為該 Pod 的地址，資料包直接到達本節點或另一節點上的後端 Pod，不經過 kube-proxy 行程。</desc>
   <style>
     #kube-proxy { max-width: 100%; height: auto }
     #kube-proxy text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,24 +32,24 @@
   <text class="c t" x="242" y="33.5">kube-apiserver</text>
   <text class="c g" x="242" y="50.5">Service、EndpointSlice</text>
   <rect class="p" x="14" y="86" width="442" height="304" rx="6"/>
-  <text class="t s" x="28" y="107">节点 worker-1</text>
+  <text class="t s" x="28" y="107">節點 worker-1</text>
   <path class="e d" d="M242 60L242 126" marker-end="url(#kube-proxy-a)"/>
-  <text class="g" x="251" y="79">监听</text>
+  <text class="g" x="251" y="79">監聽</text>
   <rect class="n" x="28" y="126" width="130" height="48" rx="5"/>
-  <text class="c t" x="93" y="146.5">客户端 Pod</text>
+  <text class="c t" x="93" y="146.5">客戶端 Pod</text>
   <text class="c g" x="93" y="163.5">10.244.1.9</text>
   <rect class="n" x="177" y="126" width="130" height="48" rx="5"/>
   <text class="c t" x="242" y="146.5">kube-proxy</text>
-  <text class="c g" x="242" y="163.5">用户态进程</text>
+  <text class="c g" x="242" y="163.5">使用者態行程</text>
   <rect class="n" x="326" y="126" width="116" height="48" rx="5"/>
-  <text class="c t" x="384" y="146.5">后端 Pod</text>
+  <text class="c t" x="384" y="146.5">後端 Pod</text>
   <text class="c g" x="384" y="163.5">10.244.1.5:80</text>
   <rect class="n" x="28" y="226" width="414" height="150" rx="5"/>
-  <text class="t s" x="42" y="247">内核中的 iptables 或 nftables 规则</text>
+  <text class="t s" x="42" y="247">內核中的 iptables 或 nftables 規則</text>
   <path class="e eb" d="M93 174L93 226" marker-end="url(#kube-proxy-ab)"/>
-  <text class="g" x="102" y="204">① 访问 Service</text>
+  <text class="g" x="102" y="204">① 訪問 Service</text>
   <path class="e d" d="M242 174L242 226" marker-end="url(#kube-proxy-a)"/>
-  <text class="g" x="251" y="204">写入规则</text>
+  <text class="g" x="251" y="204">寫入規則</text>
   <rect class="m" x="42" y="272" width="138" height="68" rx="5"/>
   <text class="c t" x="111" y="296">10.96.20.30:80</text>
   <text class="c g" x="111" y="313">nginx-service</text>
@@ -63,23 +63,23 @@
   <rect class="m" x="316" y="327" width="112" height="26" rx="5"/>
   <text class="c mo" x="372" y="344">10.244.2.8:80</text>
   <path class="e eb" d="M180 306L290 306Q296 306 296 312L296 334Q296 340 302 340L316 340" marker-end="url(#kube-proxy-ab)"/>
-  <text class="c g" x="238" y="282">② 选一个后端</text>
-  <text class="c g" x="238" y="298">改写目的地址</text>
+  <text class="c g" x="238" y="282">② 選一個後端</text>
+  <text class="c g" x="238" y="298">改寫目的地址</text>
   <path class="e eb" d="M384 259L384 174" marker-end="url(#kube-proxy-ab)"/>
-  <text class="g" x="393" y="204">③ 送达</text>
+  <text class="g" x="393" y="204">③ 送達</text>
   <rect class="p" x="506" y="226" width="200" height="164" rx="6"/>
-  <text class="t s" x="520" y="247">节点 worker-2</text>
+  <text class="t s" x="520" y="247">節點 worker-2</text>
   <rect class="n" x="534" y="263" width="158" height="44" rx="5"/>
-  <text class="c t" x="613" y="281.5">后端 Pod</text>
+  <text class="c t" x="613" y="281.5">後端 Pod</text>
   <text class="c g" x="613" y="298.5">10.244.2.7:80</text>
   <rect class="n" x="534" y="323" width="158" height="44" rx="5"/>
-  <text class="c t" x="613" y="341.5">后端 Pod</text>
+  <text class="c t" x="613" y="341.5">後端 Pod</text>
   <text class="c g" x="613" y="358.5">10.244.2.8:80</text>
   <path class="e eb" d="M428 306L474 306Q480 306 480 300L480 291Q480 285 486 285L534 285" marker-end="url(#kube-proxy-ab)"/>
   <path class="e eb" d="M428 340L534 340" marker-end="url(#kube-proxy-ab)"/>
-  <text class="g" x="506" y="217">③ 经 Pod 网络送达</text>
+  <text class="g" x="506" y="217">③ 經 Pod 網路送達</text>
   <path class="e eb" d="M520 112L560 112" marker-end="url(#kube-proxy-ab)"/>
-  <text class="g" x="570" y="116">数据包</text>
+  <text class="g" x="570" y="116">資料包</text>
   <path class="e d" d="M520 136L560 136" marker-end="url(#kube-proxy-a)"/>
-  <text class="g" x="570" y="140">规则配置</text>
+  <text class="g" x="570" y="140">規則組態</text>
 </svg>

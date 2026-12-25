@@ -9,4 +9,4 @@
 * With multistage builds, final images for Go and Rust applications contain only what they need to run. Database images need volumes, initialization scripts, and health checks.
 ---
 
-> 📝 **Found an error or have a suggestion?** Open an [Issue](https://github.com/yeasy/docker_practice/issues) or submit a [PR](https://github.com/yeasy/docker_practice/pulls).
+> 📝 **Found an error or have a suggestion?** Open an [Issue](https://github.com/doggy8088/docker_practice/issues) or submit a [PR](https://github.com/doggy8088/docker_practice/pulls).

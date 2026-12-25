@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="462" viewBox="0 0 720 462" id="docker-run-flow" role="img" aria-labelledby="docker-run-flow-title docker-run-flow-desc">
-  <title id="docker-run-flow-title">docker run 的执行过程</title>
-  <desc id="docker-run-flow-desc">执行 docker run ubuntu:24.04 /bin/echo 时，先检查本地有没有镜像，没有则从 Registry 下载；再创建容器，在镜像的只读层上添加一个可写层，此时状态为 Created；然后配置网络：创建虚拟网卡、分配 IP 地址、连接到 Docker 网桥；接着启动容器并执行指定命令，状态为 Up；命令执行完毕后容器停止，状态为 Exited (0)。</desc>
+  <title id="docker-run-flow-title">docker run 的執行過程</title>
+  <desc id="docker-run-flow-desc">執行 docker run ubuntu:24.04 /bin/echo 時，先檢查本地有沒有鏡像，沒有則從 Registry 下載；再建立容器，在鏡像的唯讀層上新增一個可寫層，此時狀態為 Created；然後組態網路：建立虛擬網卡、分配 IP 地址、連線到 Docker 網橋；接著啟動容器並執行指定命令，狀態為 Up；命令執行完畢後容器停止，狀態為 Exited (0)。</desc>
   <style>
     #docker-run-flow { max-width: 100%; height: auto }
     #docker-run-flow text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -34,31 +34,31 @@
   <text class="c" x="190" y="33">docker run ubuntu:24.04 /bin/echo 'Hello'</text>
   <path class="e" d="M190 46L190 66" marker-end="url(#docker-run-flow-a)"/>
   <path class="n" d="M21.5294 67H358.471L372 90L358.471 113H21.5294L8 90Z"/>
-  <text class="c" x="190" y="95">1. 本地有 ubuntu:24.04 镜像？</text>
+  <text class="c" x="190" y="95">1. 本地有 ubuntu:24.04 鏡像？</text>
   <path class="e" d="M372 90L476 90" marker-end="url(#docker-run-flow-a)"/>
   <rect x="407" y="80.5" width="34" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="424" y="94.5">没有</text>
+  <text class="c s" x="424" y="94.5">沒有</text>
   <rect class="n" x="478" y="70" width="232" height="40" rx="5"/>
-  <text class="c" x="594" y="95">从 Registry 下载</text>
+  <text class="c" x="594" y="95">從 Registry 下載</text>
   <path class="e" d="M190 113L190 156" marker-end="url(#docker-run-flow-a)"/>
   <text class="s" x="200" y="128">有</text>
   <path class="e" d="M594 110L594 130Q594 136 588 136L192 136" marker-end="url(#docker-run-flow-a)"/>
   <rect class="n" x="8" y="158" width="364" height="60" rx="5"/>
-  <text class="c t" x="190" y="183.5">2. 创建容器</text>
-  <text class="c s" x="190" y="202.5">镜像的只读层 + 新的可写层</text>
+  <text class="c t" x="190" y="183.5">2. 建立容器</text>
+  <text class="c s" x="190" y="202.5">鏡像的唯讀層 + 新的可寫層</text>
   <path class="e" d="M190 218L190 237" marker-end="url(#docker-run-flow-a)"/>
   <rect class="n" x="8" y="238" width="364" height="60" rx="5"/>
-  <text class="c t" x="190" y="263.5">3. 配置网络</text>
-  <text class="c s" x="190" y="282.5">创建虚拟网卡，分配 IP 地址，连接到 Docker 网桥</text>
+  <text class="c t" x="190" y="263.5">3. 組態網路</text>
+  <text class="c s" x="190" y="282.5">建立虛擬網卡，分配 IP 地址，連線到 Docker 網橋</text>
   <path class="e" d="M190 298L190 317" marker-end="url(#docker-run-flow-a)"/>
   <rect class="k" x="8" y="318" width="364" height="60" rx="5"/>
-  <text class="c t" x="190" y="343.5">4. 启动容器</text>
-  <text class="c s" x="190" y="362.5">执行指定命令 /bin/echo</text>
+  <text class="c t" x="190" y="343.5">4. 啟動容器</text>
+  <text class="c s" x="190" y="362.5">執行指定命令 /bin/echo</text>
   <path class="e" d="M190 378L190 397" marker-end="url(#docker-run-flow-a)"/>
   <rect class="n" x="8" y="398" width="364" height="60" rx="5"/>
   <text class="c t" x="190" y="423.5">5. 容器停止</text>
-  <text class="c s" x="190" y="442.5">命令执行完毕，主进程退出</text>
-  <text class="c g" x="594" y="170">容器状态（docker ps -a）</text>
+  <text class="c s" x="190" y="442.5">命令執行完畢，主行程退出</text>
+  <text class="c g" x="594" y="170">容器狀態（docker ps -a）</text>
   <rect class="m" x="478" y="182" width="232" height="116" rx="5"/>
   <text class="c mo" x="594" y="245">Created</text>
   <rect class="m" x="478" y="318" width="232" height="60" rx="5"/>

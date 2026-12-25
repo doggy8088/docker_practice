@@ -1,12 +1,12 @@
-## 本章小结
+## 本章小結
 
-**选择基础镜像，先确认依赖能否运行，再比较体积和维护期。**
+**選擇基礎鏡像，先確認依賴能否執行，再比較體積和維護期。**
 
-* BusyBox 把常用命令集成在一个文件中，没有包管理器，适合临时调试。
-* Alpine 体积小，使用 musl libc 和 `apk`；依赖只提供 glibc 二进制时不宜迁移。
-* Debian 和 Ubuntu 使用 glibc 和 `apt`，软件包丰富，安装软件前要先执行 `apt-get update`。
-* CentOS Linux 已停止维护，新项目可按需选用 AlmaLinux、Rocky Linux、UBI 或 CentOS Stream。
-* Fedora 的软件版本较新，每个版本只维护约 13 个月，适合开发和测试。
+* BusyBox 把常用命令整合在一個文件中，沒有套件管理器，適合臨時除錯。
+* Alpine 體積小，使用 musl libc 和 `apk`；依賴只提供 glibc 二進制時不宜遷移。
+* Debian 和 Ubuntu 使用 glibc 和 `apt`，軟體套件豐富，安裝軟體前要先執行 `apt-get update`。
+* CentOS Linux 已停止維護，新項目可按需選用 AlmaLinux、Rocky Linux、UBI 或 CentOS Stream。
+* Fedora 的軟體版本較新，每個版本只維護約 13 個月，適合開發和測試。
 ---
 
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。
+> 📝 **發現錯誤或有改進建議？** 歡迎提交 [Issue](https://github.com/doggy8088/docker_practice/issues) 或 [PR](https://github.com/doggy8088/docker_practice/pulls)。
