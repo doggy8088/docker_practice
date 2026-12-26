@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="212" viewBox="0 0 720 212" id="build-once" role="img" aria-labelledby="build-once-title build-once-desc">
-  <title id="build-once-title">一次构建，到处运行</title>
-  <desc id="build-once-desc">提交代码后用 docker build 构建镜像 myapp:1.0。镜像先在测试环境运行，测试通过后，同一个镜像部署到生产环境，不重新构建。测试未通过则修改代码，重新构建。</desc>
+  <title id="build-once-title">一次建構，到處執行</title>
+  <desc id="build-once-desc">提交程式碼後用 docker build 建構鏡像 myapp:1.0。鏡像先在測試環境執行，測試通過後，同一個鏡像部署到正式環境，不重新建構。測試未通過則修改程式碼，重新建構。</desc>
   <style>
     #build-once { max-width: 100%; height: auto }
     #build-once text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,26 +31,26 @@
   </defs>
   <rect width="720" height="212" fill="#FFFFFF"/>
   <rect class="n" x="8" y="90" width="132" height="56" rx="5"/>
-  <text class="c t" x="74" y="123">提交代码</text>
+  <text class="c t" x="74" y="123">提交程式碼</text>
   <rect class="n" x="196" y="90" width="124" height="56" rx="5"/>
-  <text class="c t" x="258" y="113.5">构建镜像</text>
+  <text class="c t" x="258" y="113.5">建構鏡像</text>
   <text class="c mo" x="258" y="132.5">docker build</text>
   <path class="e" d="M140 118L194 118" marker-end="url(#build-once-a)"/>
   <path class="e" d="M320 118L366 118" marker-end="url(#build-once-a)"/>
   <rect class="p" x="368" y="64" width="136" height="108" rx="6"/>
-  <text class="c t" x="436" y="87">测试环境</text>
+  <text class="c t" x="436" y="87">測試環境</text>
   <rect class="b" x="380" y="105" width="112" height="50" rx="5"/>
-  <text class="c s" x="436" y="125.5">镜像</text>
+  <text class="c s" x="436" y="125.5">鏡像</text>
   <text class="c mo" x="436" y="144.5">myapp:1.0</text>
   <rect class="p" x="576" y="64" width="136" height="108" rx="6"/>
-  <text class="c t" x="644" y="87">生产环境</text>
+  <text class="c t" x="644" y="87">正式環境</text>
   <rect class="b" x="588" y="105" width="112" height="50" rx="5"/>
-  <text class="c s" x="644" y="125.5">镜像</text>
+  <text class="c s" x="644" y="125.5">鏡像</text>
   <text class="c mo" x="644" y="144.5">myapp:1.0</text>
   <path class="e" d="M504 118L574 118" marker-end="url(#build-once-a)"/>
-  <text class="c g" x="539" y="109">测试通过</text>
+  <text class="c g" x="539" y="109">測試通過</text>
   <path class="e er" d="M436 64L436 34Q436 28 430 28L80 28Q74 28 74 34L74 88" marker-end="url(#build-once-ar)"/>
   <rect x="165" y="18.5" width="180" height="19" fill="#FFFFFF"/>
-  <text class="c s rd" x="255" y="32.5">测试未通过，修改后重新构建</text>
-  <text class="c g" x="540" y="196">两个环境运行同一个镜像，不重新构建</text>
+  <text class="c s rd" x="255" y="32.5">測試未通過，修改後重新建構</text>
+  <text class="c g" x="540" y="196">兩個環境執行同一個鏡像，不重新建構</text>
 </svg>

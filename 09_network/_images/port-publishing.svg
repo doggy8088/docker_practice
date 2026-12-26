@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" id="f-port-publishing" role="img" aria-labelledby="f-port-publishing-title f-port-publishing-desc">
-  <title id="f-port-publishing-title">发布端口后，请求经两条路径到达容器</title>
-  <desc id="f-port-publishing-desc">以 -p 8080:80 为例。外部主机的请求命中内核中的 DNAT 规则，目标改为 172.17.0.2:80，容器看到的是客户端 IP；宿主机访问 127.0.0.1:8080 时由用户态的 docker-proxy 转发，容器看到的来源是网关 172.17.0.1。</desc>
+  <title id="f-port-publishing-title">發布連接埠後，請求經兩條路徑到達容器</title>
+  <desc id="f-port-publishing-desc">以 -p 8080:80 為例。外部主機的請求命中內核中的 DNAT 規則，目標改為 172.17.0.2:80，容器看到的是客戶端 IP；宿主機訪問 127.0.0.1:8080 時由使用者態的 docker-proxy 轉發，容器看到的來源是閘道器 172.17.0.1。</desc>
   <style>
     #f-port-publishing { max-width: 100%; height: auto }
     #f-port-publishing text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,30 +32,30 @@
   </defs>
   <rect width="720" height="280" fill="#FFFFFF"/>
   <rect class="p" x="190" y="12" width="516" height="256" rx="7"/>
-  <text class="t" x="204" y="36">宿主机，-p 8080:80</text>
+  <text class="t" x="204" y="36">宿主機，-p 8080:80</text>
   <rect class="n" x="526" y="28" width="166" height="226" rx="5"/>
   <text class="c t" x="609" y="52">容器</text>
   <text class="c g mo" x="609" y="70">172.17.0.2:80</text>
   <rect class="n" x="540" y="86" width="138" height="56" rx="5"/>
-  <text class="c g" x="609" y="109.5">看到的来源</text>
-  <text class="c s" x="609" y="128.5">客户端 IP</text>
+  <text class="c g" x="609" y="109.5">看到的來源</text>
+  <text class="c s" x="609" y="128.5">客戶端 IP</text>
   <rect class="n" x="540" y="186" width="138" height="56" rx="5"/>
-  <text class="c g" x="609" y="209.5">看到的来源</text>
-  <text class="c s" x="609" y="228.5">172.17.0.1（网关）</text>
+  <text class="c g" x="609" y="209.5">看到的來源</text>
+  <text class="c s" x="609" y="228.5">172.17.0.1（閘道器）</text>
   <rect class="n" x="14" y="84" width="140" height="60" rx="5"/>
-  <text class="c t" x="84" y="109.5">外部主机</text>
-  <text class="c g" x="84" y="128.5">访问宿主机 IP:8080</text>
+  <text class="c t" x="84" y="109.5">外部主機</text>
+  <text class="c g" x="84" y="128.5">訪問宿主機 IP:8080</text>
   <rect class="b" x="290" y="78" width="186" height="72" rx="5"/>
-  <text class="c t" x="383" y="101">防火墙 DNAT 规则</text>
-  <text class="c g" x="383" y="119">在内核中转发</text>
-  <text class="c g" x="383" y="137">目标改为 172.17.0.2:80</text>
+  <text class="c t" x="383" y="101">防火牆 DNAT 規則</text>
+  <text class="c g" x="383" y="119">在內核中轉發</text>
+  <text class="c g" x="383" y="137">目標改為 172.17.0.2:80</text>
   <rect class="n" x="200" y="184" width="140" height="60" rx="5"/>
-  <text class="c t" x="270" y="209.5">本机程序</text>
-  <text class="c g" x="270" y="228.5">访问 127.0.0.1:8080</text>
+  <text class="c t" x="270" y="209.5">本機程式</text>
+  <text class="c g" x="270" y="228.5">訪問 127.0.0.1:8080</text>
   <rect class="n" x="366" y="178" width="136" height="72" rx="5"/>
   <text class="c t" x="434" y="201">docker-proxy</text>
-  <text class="c g" x="434" y="219">在用户态转发</text>
-  <text class="c g" x="434" y="237">DNAT 未处理的流量</text>
+  <text class="c g" x="434" y="219">在使用者態轉發</text>
+  <text class="c g" x="434" y="237">DNAT 未處理的流量</text>
   <path class="e" d="M154 114L290 114" marker-end="url(#f-port-publishing-a)"/>
   <path class="e" d="M476 114L540 114" marker-end="url(#f-port-publishing-a)"/>
   <path class="e" d="M340 214L366 214" marker-end="url(#f-port-publishing-a)"/>

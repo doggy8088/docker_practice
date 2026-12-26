@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" id="registry-hierarchy" role="img" aria-labelledby="registry-hierarchy-title registry-hierarchy-desc">
-  <title id="registry-hierarchy-title">Registry、仓库与标签的层级关系</title>
-  <desc id="registry-hierarchy-desc">Docker Hub 是一个 Registry，其中有 nginx、mysql 等多个仓库。nginx 仓库有 latest、1.31、1.30、alpine 等标签，mysql 仓库有 latest、9.7、8.4 等标签。镜像名 nginx:1.30 对应 nginx 仓库中的 1.30 标签。</desc>
+  <title id="registry-hierarchy-title">Registry、倉庫與標記的層級關係</title>
+  <desc id="registry-hierarchy-desc">Docker Hub 是一個 Registry，其中有 nginx、mysql 等多個倉庫。nginx 倉庫有 latest、1.31、1.30、alpine 等標記，mysql 倉庫有 latest、9.7、8.4 等標記。鏡像名 nginx:1.30 對應 nginx 倉庫中的 1.30 標記。</desc>
   <style>
     #registry-hierarchy { max-width: 100%; height: auto }
     #registry-hierarchy text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -34,7 +34,7 @@
   <text class="t" x="22" y="32">Registry</text>
   <text class="s" x="88" y="32">如 Docker Hub</text>
   <rect class="n" x="20" y="46" width="680" height="86" rx="6"/>
-  <text class="g" x="34" y="84">仓库</text>
+  <text class="g" x="34" y="84">倉庫</text>
   <text class="t" x="34" y="104">mysql</text>
   <rect class="m" x="192" y="69" width="104" height="40" rx="20"/>
   <text class="c mo" x="244" y="94">latest</text>
@@ -43,9 +43,9 @@
   <rect class="m" x="420" y="69" width="104" height="40" rx="20"/>
   <text class="c mo" x="472" y="94">8.4</text>
   <text class="c" x="558" y="94">⋯</text>
-  <text class="g" x="140" y="94">标签</text>
+  <text class="g" x="140" y="94">標記</text>
   <rect class="n" x="20" y="142" width="680" height="86" rx="6"/>
-  <text class="g" x="34" y="180">仓库</text>
+  <text class="g" x="34" y="180">倉庫</text>
   <text class="t" x="34" y="200">nginx</text>
   <rect class="m" x="192" y="165" width="104" height="40" rx="20"/>
   <text class="c mo" x="244" y="190">latest</text>
@@ -56,8 +56,8 @@
   <rect class="m" x="534" y="165" width="104" height="40" rx="20"/>
   <text class="c mo" x="586" y="190">alpine</text>
   <text class="c" x="672" y="190">⋯</text>
-  <text class="g" x="140" y="190">标签</text>
+  <text class="g" x="140" y="190">標記</text>
   <path class="e eb" d="M472 270L472 207" marker-end="url(#registry-hierarchy-ab)"/>
   <text class="c mo" x="472" y="288">nginx:1.30</text>
-  <text class="s" x="22" y="288">镜像名由仓库名和标签组成，例如：</text>
+  <text class="s" x="22" y="288">鏡像名由倉庫名和標記組成，例如：</text>
 </svg>

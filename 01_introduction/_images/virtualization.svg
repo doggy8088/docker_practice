@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="354" viewBox="0 0 720 354" id="virtualization" role="img" aria-labelledby="virtualization-title virtualization-desc">
-  <title id="virtualization-title">虚拟机的层次结构</title>
-  <desc id="virtualization-desc">每台虚拟机包含应用、依赖库和一套带内核的客户机操作系统，运行在虚拟硬件上。Hypervisor、宿主机操作系统和硬件由所有虚拟机共用。</desc>
+  <title id="virtualization-title">虛擬機器的層次結構</title>
+  <desc id="virtualization-desc">每台虛擬機器包含應用、依賴庫和一套帶內核的客戶機作業系統，執行在虛擬硬體上。Hypervisor、宿主機作業系統和硬體由所有虛擬機器共用。</desc>
   <style>
     #virtualization { max-width: 100%; height: auto }
     #virtualization text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,38 +31,38 @@
   </defs>
   <rect width="720" height="354" fill="#FFFFFF"/>
   <rect class="p" x="8" y="8" width="222" height="204" rx="6"/>
-  <text class="c t" x="119" y="28">虚拟机 A</text>
+  <text class="c t" x="119" y="28">虛擬機器 A</text>
   <rect class="n" x="18" y="38" width="202" height="30" rx="4"/>
-  <text class="c" x="119" y="58">应用 A</text>
+  <text class="c" x="119" y="58">應用 A</text>
   <rect class="n" x="18" y="74" width="202" height="30" rx="4"/>
-  <text class="c" x="119" y="94">依赖库</text>
+  <text class="c" x="119" y="94">依賴庫</text>
   <rect class="b" x="18" y="110" width="202" height="48" rx="4"/>
-  <text class="c" x="119" y="130">客户机操作系统</text>
-  <text class="c g" x="119" y="148">自带内核</text>
+  <text class="c" x="119" y="130">客戶機作業系統</text>
+  <text class="c g" x="119" y="148">自帶內核</text>
   <rect class="n" x="18" y="164" width="202" height="30" rx="4"/>
-  <text class="c" x="119" y="184">虚拟硬件</text>
+  <text class="c" x="119" y="184">虛擬硬體</text>
   <rect class="p" x="238" y="8" width="222" height="204" rx="6"/>
-  <text class="c t" x="349" y="28">虚拟机 B</text>
+  <text class="c t" x="349" y="28">虛擬機器 B</text>
   <rect class="n" x="248" y="38" width="202" height="30" rx="4"/>
-  <text class="c" x="349" y="58">应用 B</text>
+  <text class="c" x="349" y="58">應用 B</text>
   <rect class="n" x="248" y="74" width="202" height="30" rx="4"/>
-  <text class="c" x="349" y="94">依赖库</text>
+  <text class="c" x="349" y="94">依賴庫</text>
   <rect class="b" x="248" y="110" width="202" height="48" rx="4"/>
-  <text class="c" x="349" y="130">客户机操作系统</text>
-  <text class="c g" x="349" y="148">自带内核</text>
+  <text class="c" x="349" y="130">客戶機作業系統</text>
+  <text class="c g" x="349" y="148">自帶內核</text>
   <rect class="n" x="248" y="164" width="202" height="30" rx="4"/>
-  <text class="c" x="349" y="184">虚拟硬件</text>
+  <text class="c" x="349" y="184">虛擬硬體</text>
   <rect class="n" x="8" y="222" width="452" height="48" rx="4"/>
   <text class="c" x="234" y="242">Hypervisor</text>
-  <text class="c g" x="234" y="260">为每台虚拟机提供一套虚拟硬件</text>
+  <text class="c g" x="234" y="260">為每台虛擬機器提供一套虛擬硬體</text>
   <rect class="n" x="8" y="276" width="452" height="30" rx="4"/>
-  <text class="c" x="234" y="296">宿主机操作系统</text>
+  <text class="c" x="234" y="296">宿主機作業系統</text>
   <rect class="n" x="8" y="312" width="452" height="30" rx="4"/>
-  <text class="c" x="234" y="332">物理硬件</text>
+  <text class="c" x="234" y="332">物理硬體</text>
   <path class="e" d="M470 14Q478 14 478 22V102.0Q478 110.0 486 110.0Q478 110.0 478 118.0V198Q478 206 470 206"/>
   <path class="e" d="M470 224Q478 224 478 232V275.0Q478 283.0 486 283.0Q478 283.0 478 291.0V334Q478 342 470 342"/>
-  <text class="t" x="498" y="96">每台虚拟机各有一套</text>
-  <text class="s" x="498" y="117">应用、依赖库、</text>
-  <text class="s" x="498" y="136">完整的客户机操作系统</text>
-  <text class="t" x="498" y="278">所有虚拟机共用</text>
+  <text class="t" x="498" y="96">每台虛擬機器各有一套</text>
+  <text class="s" x="498" y="117">應用、依賴庫、</text>
+  <text class="s" x="498" y="136">完整的客戶機作業系統</text>
+  <text class="t" x="498" y="278">所有虛擬機器共用</text>
 </svg>

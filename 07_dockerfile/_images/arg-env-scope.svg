@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="268" viewBox="0 0 720 268" id="f-arg-env-scope" role="img" aria-labelledby="f-arg-env-scope-title f-arg-env-scope-desc">
-  <title id="f-arg-env-scope-title">ARG 只在构建时有效，ENV 在构建和运行时都有效</title>
-  <desc id="f-arg-env-scope-desc">ARG VERSION 的有效范围在构建结束时终止，用 docker build --build-arg 覆盖；ENV APP_ENV 写入镜像，一直延续到容器运行时，用 docker run -e 覆盖。</desc>
+  <title id="f-arg-env-scope-title">ARG 只在建構時有效，ENV 在建構和執行時期都有效</title>
+  <desc id="f-arg-env-scope-desc">ARG VERSION 的有效範圍在建構結束時終止，用 docker build --build-arg 覆蓋；ENV APP_ENV 寫入鏡像，一直延續到容器執行時期，用 docker run -e 覆蓋。</desc>
   <style>
     #f-arg-env-scope { max-width: 100%; height: auto }
     #f-arg-env-scope text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -33,22 +33,22 @@
   <rect width="720" height="268" fill="#FFFFFF"/>
   <rect class="p" x="160" y="12" width="276" height="244" rx="7"/>
   <rect class="p" x="444" y="12" width="262" height="244" rx="7"/>
-  <text class="c t" x="300" y="35">构建镜像</text>
-  <text class="c t" x="573" y="35">运行容器</text>
+  <text class="c t" x="300" y="35">建構鏡像</text>
+  <text class="c t" x="573" y="35">執行容器</text>
   <text class="t mo" x="14" y="83">ARG VERSION=1.0</text>
-  <text class="g" x="14" y="103">构建参数</text>
+  <text class="g" x="14" y="103">建構參數</text>
   <rect class="n" x="176" y="66" width="244" height="42" rx="4"/>
   <text class="c s" x="300" y="92">RUN、ENV 等指令可以使用</text>
-  <text class="c g" x="575" y="92">已消失，容器中读不到</text>
-  <text class="c g" x="300" y="127">覆盖：docker build --build-arg</text>
+  <text class="c g" x="575" y="92">已消失，容器中讀不到</text>
+  <text class="c g" x="300" y="127">覆蓋：docker build --build-arg</text>
   <text class="t mo" x="14" y="185">ENV APP_ENV=prod</text>
-  <text class="g" x="14" y="205">应用配置</text>
+  <text class="g" x="14" y="205">應用組態</text>
   <rect class="b" x="176" y="168" width="514" height="42" rx="4"/>
-  <text class="c s" x="300" y="194">后面的指令可以使用</text>
-  <text class="c s" x="573" y="194">应用可以读取</text>
+  <text class="c s" x="300" y="194">後面的指令可以使用</text>
+  <text class="c s" x="573" y="194">應用可以讀取</text>
   <rect x="422" y="172" width="36" height="34" fill="#EDF5FF"/>
-  <text class="c s" x="440" y="185.5">写入</text>
-  <text class="c s" x="440" y="201.5">镜像</text>
-  <text class="c g" x="573" y="229">覆盖：docker run -e</text>
+  <text class="c s" x="440" y="185.5">寫入</text>
+  <text class="c s" x="440" y="201.5">鏡像</text>
+  <text class="c g" x="573" y="229">覆蓋：docker run -e</text>
   <path class="e d" d="M176 146L690 146"/>
 </svg>

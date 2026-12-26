@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="264" viewBox="0 0 720 264" id="f-pid-namespace" role="img" aria-labelledby="f-pid-namespace-title f-pid-namespace-desc">
-  <title id="f-pid-namespace-title">同一进程在宿主机和容器内的 PID 不同</title>
-  <desc id="f-pid-namespace-desc">宿主机可以看到所有进程，其中 nginx 是 1234，nginx worker 是 1290。容器内只能看到这两个进程，编号分别为 1 和 29，看不到 systemd、sshd 和 dockerd。</desc>
+  <title id="f-pid-namespace-title">同一行程在宿主機和容器內的 PID 不同</title>
+  <desc id="f-pid-namespace-desc">宿主機可以看到所有行程，其中 nginx 是 1234，nginx worker 是 1290。容器內只能看到這兩個行程，編號分別為 1 和 29，看不到 systemd、sshd 和 dockerd。</desc>
   <style>
     #f-pid-namespace { max-width: 100%; height: auto }
     #f-pid-namespace text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,9 +32,9 @@
   </defs>
   <rect width="720" height="264" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="276" height="240" rx="7"/>
-  <text class="t" x="28" y="36">宿主机视角</text>
+  <text class="t" x="28" y="36">宿主機視角</text>
   <rect class="p" x="430" y="12" width="276" height="240" rx="7"/>
-  <text class="t" x="444" y="36">容器内视角</text>
+  <text class="t" x="444" y="36">容器內視角</text>
   <rect class="n" x="28" y="50" width="248" height="30" rx="4"/>
   <text class="g" x="40" y="70">PID</text>
   <text class="t mo" x="70" y="70">1</text>
@@ -63,12 +63,12 @@
   <text class="g" x="456" y="222">PID</text>
   <text class="t mo" x="486" y="222">29</text>
   <text class="s" x="536" y="222">nginx worker</text>
-  <text class="c g" x="568" y="95.5">看不到宿主机上的</text>
-  <text class="c g" x="568" y="114.5">其他进程</text>
+  <text class="c g" x="568" y="95.5">看不到宿主機上的</text>
+  <text class="c g" x="568" y="114.5">其他行程</text>
   <path class="e eb" d="M276 179L444 179" marker-start="url(#f-pid-namespace-ab)" marker-end="url(#f-pid-namespace-ab)"/>
   <rect x="329" y="169.5" width="62" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="360" y="183.5">同一进程</text>
+  <text class="c s" x="360" y="183.5">同一行程</text>
   <path class="e eb" d="M276 217L444 217" marker-start="url(#f-pid-namespace-ab)" marker-end="url(#f-pid-namespace-ab)"/>
   <rect x="329" y="207.5" width="62" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="360" y="221.5">同一进程</text>
+  <text class="c s" x="360" y="221.5">同一行程</text>
 </svg>

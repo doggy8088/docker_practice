@@ -27,7 +27,7 @@ A typical Dockerfile identifies the base image, provides metadata, describes fil
 
 Comments start with `#` and must be on their own line. A `#` after an instruction is treated as an argument, so `COPY . . # copy source` breaks the build. The shell forms of `RUN`, `CMD`, and `ENTRYPOINT` are exceptions because the shell treats a trailing `#` as a comment.
 
-The repository contains a [complete sample Dockerfile](https://github.com/yeasy/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile) that you can validate with `docker buildx build --check`, along with its companion `index.html` file. The example uses `scratch`, so the structural check does not need to resolve remote base image metadata. Tests ensure that the code block below matches the file.
+The repository contains a [complete sample Dockerfile](https://github.com/doggy8088/docker_practice/blob/master/examples/validated/dockerfile/Dockerfile) that you can validate with `docker buildx build --check`, along with its companion `index.html` file. The example uses `scratch`, so the structural check does not need to resolve remote base image metadata. Tests ensure that the code block below matches the file.
 
 <!-- canonical-example: dockerfile -->
 ```dockerfile

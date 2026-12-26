@@ -1,50 +1,50 @@
 # 第十八章 安全
 
-本章介绍 Docker 的安全机制，以及如何加固守护进程、容器和镜像。
+本章介紹 Docker 的安全機制，以及如何加固守護行程、容器和鏡像。
 
-## 容器安全的本质
+## 容器安全的本質
 
-容器共享宿主机内核，隔离性弱于拥有独立内核的虚拟机，因此需要组合多种机制来限制容器的权限。
+容器共享宿主機內核，隔離性弱於擁有獨立內核的虛擬機器，因此需要組合多種機制來限制容器的權限。
 
-图 18-1 用蓝色标出两者的隔离边界。
+圖 18-1 用藍色標出兩者的隔離邊界。
 
-![虚拟机以虚拟机管理程序为隔离边界，容器以宿主机内核的多种机制为隔离边界](./_images/container-isolation.svg)
+![虛擬機器以虛擬機器管理程式為隔離邊界，容器以宿主機內核的多種機制為隔離邊界](./_images/container-isolation.svg)
 
-图 18-1：虚拟机与容器的隔离边界
+圖 18-1：虛擬機器與容器的隔離邊界
 
-## 本章内容
+## 本章內容
 
-* [内核命名空间](18.1_kernel_ns.md)
-  * 命名空间的安全作用与局限、近年的逃逸漏洞，以及 User Namespace 的配置。
+* [內核命名空間](18.1_kernel_ns.md)
+  * 命名空間的安全作用與侷限、近年的逃逸漏洞，以及 User Namespace 的組態。
 
-* [控制组](18.2_control_group.md)
-  * 通过 Cgroups 限制资源用量，防止资源耗尽攻击。
+* [控制組](18.2_control_group.md)
+  * 通過 Cgroups 限制資源用量，防止資源耗盡攻擊。
 
-* [服务端防护](18.3_daemon_sec.md)
-  * API 和 Socket 的访问控制、Rootless 模式与授权插件。
+* [伺服器端防護](18.3_daemon_sec.md)
+  * API 和 Socket 的訪問控制、Rootless 模式與授權外掛。
 
-* [内核能力机制](18.4_kernel_capability.md)
-  * 用 Linux Capabilities 精细控制容器权限。
+* [內核能力機制](18.4_kernel_capability.md)
+  * 用 Linux Capabilities 精細控制容器權限。
 
 * [其他安全特性](18.5_other_feature.md)
-  * 系统调用过滤（Seccomp）与强制访问控制（AppArmor / SELinux）。
+  * 系統呼叫過濾（Seccomp）與強制訪問控制（AppArmor / SELinux）。
 
-* [镜像安全](18.6_image_security.md)
-  * 漏洞扫描、SBOM、签名验证，以及 CI/CD 集成。
+* [鏡像安全](18.6_image_security.md)
+  * 漏洞掃描、SBOM、簽名驗證，以及 CI/CD 整合。
 
-## 安全扫描清单
+## 安全掃描清單
 
-部署前检查：
+部署前檢查：
 
-| 检查项 | 命令/方法 |
+| 檢查項 | 命令/方法 |
 |--------|----------|
-| 漏洞扫描 | 使用 `trivy image` 或 `docker scout cves` |
-| 非 root 运行 | 检查 Dockerfile 中的 `USER` 或 `--user` 参数 |
-| 资源限制 | 检查 `-m`、`--cpus` 和 `--pids-limit` 参数 |
-| 只读文件系统 | 检查 `--read-only` |
-| 无特权模式 | 确认没有 `--privileged` |
-| 最小能力 | 检查 `--cap-drop ALL` 及添加的能力 |
-| 禁止提权 | 检查 `--security-opt no-new-privileges` |
-| Docker Socket | 确认没有挂载 `/var/run/docker.sock` |
-| 网络隔离 | 检查容器所在的网络和发布的端口，见 [9.6 网络隔离](../09_network/9.6_network_isolation.md) |
-| 敏感信息 | 确认镜像和环境变量中没有明文密码 |
+| 漏洞掃描 | 使用 `trivy image` 或 `docker scout cves` |
+| 非 root 執行 | 檢查 Dockerfile 中的 `USER` 或 `--user` 參數 |
+| 資源限制 | 檢查 `-m`、`--cpus` 和 `--pids-limit` 參數 |
+| 唯讀檔案系統 | 檢查 `--read-only` |
+| 無特權模式 | 確認沒有 `--privileged` |
+| 最小能力 | 檢查 `--cap-drop ALL` 及新增的能力 |
+| 禁止提權 | 檢查 `--security-opt no-new-privileges` |
+| Docker Socket | 確認沒有掛載 `/var/run/docker.sock` |
+| 網路隔離 | 檢查容器所在的網路和發布的連接埠，見 [9.6 網路隔離](../09_network/9.6_network_isolation.md) |
+| 敏感資訊 | 確認鏡像和環境變數中沒有明文密碼 |

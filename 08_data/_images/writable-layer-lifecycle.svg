@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" id="f-writable-layer-lifecycle" role="img" aria-labelledby="f-writable-layer-lifecycle-title f-writable-layer-lifecycle-desc">
-  <title id="f-writable-layer-lifecycle-title">写在可写层中的数据随容器删除</title>
-  <desc id="f-writable-layer-lifecycle-desc">容器 1 把数据写入自己的可写层；删除容器时可写层和数据一起删除；用同一镜像创建的容器 2 得到新的空可写层。只读的镜像层始终保留。</desc>
+  <title id="f-writable-layer-lifecycle-title">寫在可寫層中的資料隨容器刪除</title>
+  <desc id="f-writable-layer-lifecycle-desc">容器 1 把資料寫入自己的可寫層；刪除容器時可寫層和資料一起刪除；用同一鏡像建立的容器 2 得到新的空可寫層。唯讀的鏡像層始終保留。</desc>
   <style>
     #f-writable-layer-lifecycle { max-width: 100%; height: auto }
     #f-writable-layer-lifecycle text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,29 +31,29 @@
     <marker id="f-writable-layer-lifecycle-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
   <rect width="720" height="250" fill="#FFFFFF"/>
-  <text class="c t" x="104" y="30">运行容器 1</text>
-  <text class="c t" x="360" y="30">删除容器 1</text>
-  <text class="c t" x="616" y="30">创建容器 2</text>
+  <text class="c t" x="104" y="30">執行容器 1</text>
+  <text class="c t" x="360" y="30">刪除容器 1</text>
+  <text class="c t" x="616" y="30">建立容器 2</text>
   <rect class="n" x="14" y="46" width="180" height="92" rx="5"/>
   <text class="t" x="26" y="68">容器 1</text>
   <rect class="b" x="24" y="78" width="160" height="48" rx="5"/>
-  <text class="c s" x="104" y="97.5">可写层</text>
-  <text class="c g" x="104" y="116.5">应用写入的数据</text>
+  <text class="c s" x="104" y="97.5">可寫層</text>
+  <text class="c g" x="104" y="116.5">應用寫入的資料</text>
   <rect class="x" x="270" y="46" width="180" height="92" rx="5"/>
-  <text class="c rd" x="360" y="87.5">可写层已删除</text>
-  <text class="c rd" x="360" y="106.5">数据丢失</text>
+  <text class="c rd" x="360" y="87.5">可寫層已刪除</text>
+  <text class="c rd" x="360" y="106.5">資料丟失</text>
   <rect class="n" x="526" y="46" width="180" height="92" rx="5"/>
   <text class="t" x="538" y="68">容器 2</text>
   <rect class="n" x="536" y="78" width="160" height="48" rx="5"/>
-  <text class="c s" x="616" y="97.5">新的可写层</text>
+  <text class="c s" x="616" y="97.5">新的可寫層</text>
   <text class="c g" x="616" y="116.5">空</text>
   <path class="e er" d="M194 92L270 92" marker-end="url(#f-writable-layer-lifecycle-ar)"/>
   <text class="c g" x="232" y="84">docker rm</text>
   <path class="e" d="M450 92L526 92" marker-end="url(#f-writable-layer-lifecycle-a)"/>
   <text class="c g" x="488" y="84">docker run</text>
   <rect class="m" x="14" y="184" width="692" height="52" rx="5"/>
-  <text class="c t" x="360" y="205.5">镜像层（只读）</text>
-  <text class="c g" x="360" y="224.5">删除容器不影响镜像</text>
+  <text class="c t" x="360" y="205.5">鏡像層（唯讀）</text>
+  <text class="c g" x="360" y="224.5">刪除容器不影響鏡像</text>
   <path class="e" d="M104 138L104 184"/>
   <path class="e" d="M616 138L616 184"/>
 </svg>

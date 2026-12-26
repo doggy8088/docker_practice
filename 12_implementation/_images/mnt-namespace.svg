@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286" id="f-mnt-namespace" role="img" aria-labelledby="f-mnt-namespace-title f-mnt-namespace-desc">
-  <title id="f-mnt-namespace-title">容器的根目录是宿主机上的一个目录</title>
-  <desc id="f-mnt-namespace-desc">宿主机的 /var/lib/docker/overlay2/&lt;ID&gt;/merged/ 目录成为容器的根目录 /。容器内的 bin、home、var 是该目录下的内容，与宿主机根目录下的同名目录无关。</desc>
+  <title id="f-mnt-namespace-title">容器的根目錄是宿主機上的一個目錄</title>
+  <desc id="f-mnt-namespace-desc">宿主機的 /var/lib/docker/overlay2/&lt;ID&gt;/merged/ 目錄成為容器的根目錄 /。容器內的 bin、home、var 是該目錄下的內容，與宿主機根目錄下的同名目錄無關。</desc>
   <style>
     #f-mnt-namespace { max-width: 100%; height: auto }
     #f-mnt-namespace text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,9 +32,9 @@
   </defs>
   <rect width="720" height="286" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="336" height="262" rx="7"/>
-  <text class="t" x="28" y="36">宿主机文件系统</text>
+  <text class="t" x="28" y="36">宿主機檔案系統</text>
   <rect class="p" x="454" y="12" width="252" height="262" rx="7"/>
-  <text class="t" x="468" y="36">容器内看到的文件系统</text>
+  <text class="t" x="468" y="36">容器內看到的檔案系統</text>
   <text class="s mo" x="32" y="64">/</text>
   <path class="e" d="M36 69L36 86"/>
   <path class="e" d="M36 86L46 86"/>
@@ -70,8 +70,8 @@
   <path class="e" d="M490 236L500 236"/>
   <text class="s mo" x="506" y="240">var/</text>
   <path class="e eb" d="M336 207L468 207" marker-end="url(#f-mnt-namespace-ab)"/>
-  <text class="c s" x="402" y="179.5">成为容器的</text>
-  <text class="c s" x="402" y="196.5">根目录</text>
-  <text class="c g" x="580" y="91.5">看不到宿主机的</text>
-  <text class="c g" x="580" y="110.5">根目录和其他目录</text>
+  <text class="c s" x="402" y="179.5">成為容器的</text>
+  <text class="c s" x="402" y="196.5">根目錄</text>
+  <text class="c g" x="580" y="91.5">看不到宿主機的</text>
+  <text class="c g" x="580" y="110.5">根目錄和其他目錄</text>
 </svg>

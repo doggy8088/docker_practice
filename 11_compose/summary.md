@@ -1,25 +1,25 @@
-## 本章小结
+## 本章小結
 
-**Docker Compose 用一个 YAML 文件定义多容器应用的服务、网络和数据卷，并用一组命令管理整个项目。**
+**Docker Compose 用一個 YAML 檔案定義多容器應用的服務、網路和資料卷，並用一組命令管理整個項目。**
 
-| 概念 | 要点 |
+| 概念 | 要點 |
 |------|------|
-| **服务与项目** | 服务 (service) 对应一组相同配置的容器，项目 (project) 由一组关联的服务组成 |
-| **版本** | Compose 是 Docker CLI 插件，通过 `docker compose` 使用 |
-| **模板文件** | 推荐命名为 `compose.yaml`，用 `docker compose config -q` 校验 |
-| **启动与更新** | `docker compose up -d` 启动项目，配置或镜像变化时重建容器 |
-| **状态与日志** | `docker compose ps` 和 `docker compose logs` |
-| **停止与清理** | `docker compose down` 移除容器和网络，默认保留命名卷 |
-| **启动顺序** | `depends_on` 简写只保证启动顺序；等待就绪需配合 `healthcheck` 和 `service_healthy` |
-| **敏感信息** | 不写入 Compose 文件；用变量插值引用 `.env`，或用 `secrets` 挂载为文件 |
-| **实战示例** | Django、Rails 和 WordPress 均由应用与数据库两个服务组成；LNMP 参考开源项目 |
+| **服務與項目** | 服務 (service) 對應一組相同組態的容器，項目 (project) 由一組關聯的服務組成 |
+| **版本** | Compose 是 Docker CLI 外掛，通過 `docker compose` 使用 |
+| **範本檔案** | 推薦命名為 `compose.yaml`，用 `docker compose config -q` 校驗 |
+| **啟動與更新** | `docker compose up -d` 啟動專案，組態或鏡像變化時重建容器 |
+| **狀態與記錄** | `docker compose ps` 和 `docker compose logs` |
+| **停止與清理** | `docker compose down` 移除容器和網路，預設保留命名卷 |
+| **啟動順序** | `depends_on` 簡寫只保證啟動順序；等待就緒需配合 `healthcheck` 和 `service_healthy` |
+| **敏感資訊** | 不寫入 Compose 文件；用變數插值引用 `.env`，或用 `secrets` 掛載為文件 |
+| **實戰範例** | Django、Rails 和 WordPress 均由應用與資料庫兩個服務組成；LNMP 參考開源專案 |
 
-### 延伸阅读
+### 延伸閱讀
 
-- [Compose 模板文件](11.5_compose_file.md)：各配置项的用法
-- [Compose 命令说明](11.4_commands.md)：常用命令与选项
-- [网络配置](../09_network/README.md)：Docker 网络基础
-- [数据管理](../08_data/README.md)：数据卷管理
+- [Compose 範本檔案](11.5_compose_file.md)：各組態項的用法
+- [Compose 命令說明](11.4_commands.md)：常用命令與選項
+- [網路組態](../09_network/README.md)：Docker 網路基礎
+- [資料管理](../08_data/README.md)：資料卷管理
 ---
 
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。
+> 📝 **發現錯誤或有改進建議？** 歡迎提交 [Issue](https://github.com/doggy8088/docker_practice/issues) 或 [PR](https://github.com/doggy8088/docker_practice/pulls)。

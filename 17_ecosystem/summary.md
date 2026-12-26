@@ -1,22 +1,22 @@
-## 本章小结
+## 本章小結
 
-**镜像和运行时有统一的 OCI 规范，因此可以按用途组合不同工具，而不必替换已有的镜像。**
+**鏡像和執行時期有統一的 OCI 規範，因此可以按用途組合不同工具，而不必替換已有的鏡像。**
 
-| 项目 | 用途 | 要点 |
+| 項目 | 用途 | 要點 |
 |------|------|------|
-| **Fedora CoreOS** | 容器操作系统 | 由 Ignition 在首次启动时配置，之后自动更新，可以回滚 |
-| **Podman** | 运行和管理容器 | 无守护进程，支持 Rootless 和 Pod，用 Quadlet 接入 systemd |
-| **Buildah** | 构建镜像 | 支持 Dockerfile，也可以用 Shell 脚本逐步构建 |
-| **Skopeo** | 检查和复制镜像 | 直接操作镜像仓库，复制多平台镜像时使用 `--all` |
-| **containerd** | 管理容器生命周期 | Docker Engine 的底层组件，也可以通过 CRI 直接供 Kubernetes 使用 |
-| **Kata Containers、gVisor** | 加强隔离 | 分别使用轻量级虚拟机和用户态内核，适合运行不可信代码 |
-| **Wasm** | 新型工作负载 | 与 Linux 容器互补，经 containerd shim 运行；Docker Desktop 的内置支持已弃用 |
+| **Fedora CoreOS** | 容器作業系統 | 由 Ignition 在首次啟動時組態，之後自動更新，可以回滾 |
+| **Podman** | 執行和管理容器 | 無守護行程，支援 Rootless 和 Pod，用 Quadlet 接入 systemd |
+| **Buildah** | 建構鏡像 | 支援 Dockerfile，也可以用 Shell 指令碼逐步建構 |
+| **Skopeo** | 檢查和複製鏡像 | 直接操作鏡像倉庫，複製多平台鏡像時使用 `--all` |
+| **containerd** | 管理容器生命週期 | Docker Engine 的底層元件，也可以通過 CRI 直接供 Kubernetes 使用 |
+| **Kata Containers、gVisor** | 加強隔離 | 分別使用輕量級虛擬機器和使用者態內核，適合執行不可信程式碼 |
+| **Wasm** | 新型工作負載 | 與 Linux 容器互補，經 containerd shim 執行；Docker Desktop 的內建支援已棄用 |
 
-### 延伸阅读
+### 延伸閱讀
 
-- [底层实现](../12_implementation/README.md)：容器技术的内核基础
-- [安全](../18_security/README.md)：容器安全实践
+- [底層實作](../12_implementation/README.md)：容器技術的內核基礎
+- [安全](../18_security/README.md)：容器安全實踐
 
 ---
 
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。
+> 📝 **發現錯誤或有改進建議？** 歡迎提交 [Issue](https://github.com/doggy8088/docker_practice/issues) 或 [PR](https://github.com/doggy8088/docker_practice/pulls)。

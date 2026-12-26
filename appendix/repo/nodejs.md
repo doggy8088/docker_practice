@@ -1,14 +1,14 @@
 ## Node.js
 
-### 基本信息
+### 基本資訊
 
-[Node.js](https://en.wikipedia.org/wiki/Node.js) 是 JavaScript 运行时，常用于开发服务端和网络应用。
+[Node.js](https://en.wikipedia.org/wiki/Node.js) 是 JavaScript 執行時期，常用於開發伺服器端和網路應用。
 
-该仓库位于 [Docker Hub 的 Node.js 官方镜像页](https://hub.docker.com/_/node/)。具体可用版本以 Docker Hub 上的 tags 列表为准。
+該倉庫位於 [Docker Hub 的 Node.js 官方鏡像頁](https://hub.docker.com/_/node/)。具體可用版本以 Docker Hub 上的 tags 列表為準。
 
 ### 使用方法
 
-在项目中创建一个 Dockerfile。下例假定项目包含 `package-lock.json`，入口文件为 `server.js`，监听 `8888` 端口，请按实际情况修改。
+在項目中建立一個 Dockerfile。下例假定項目包含 `package-lock.json`，入口檔案為 `server.js`，監聽 `8888` 連接埠，請按實際情況修改。
 
 ```docker
 FROM node:24-alpine
@@ -24,13 +24,13 @@ USER node
 EXPOSE 8888
 CMD ["node", "server.js"]
 ```
-在 `.dockerignore` 中排除 `node_modules`，然后构建镜像并启动容器。
+在 `.dockerignore` 中排除 `node_modules`，然後建構鏡像並啟動容器。
 
 ```bash
 $ docker build -t my-nodejs-app:1.0 .
 $ docker run -it --rm --name my-running-app -p 8888:8888 my-nodejs-app:1.0
 ```
-也可以不构建镜像，直接运行当前目录中的脚本。
+也可以不建構鏡像，直接執行當前目錄中的指令碼。
 
 ```bash
 $ docker run -it --rm \
@@ -43,4 +43,4 @@ $ docker run -it --rm \
 
 ### Dockerfile
 
-请到 [Node.js 官方镜像文档目录](https://github.com/docker-library/docs/tree/master/node) 查看。
+請到 [Node.js 官方鏡像文件目錄](https://github.com/docker-library/docs/tree/master/node) 查看。

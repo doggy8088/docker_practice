@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="474" viewBox="0 0 720 474" id="f-entrypoint-script" role="img" aria-labelledby="f-entrypoint-script-title f-entrypoint-script-desc">
-  <title id="f-entrypoint-script-title">入口脚本按传入的命令选择执行方式</title>
-  <desc id="f-entrypoint-script-desc">docker run myredis 把 CMD 的 redis-server 传给脚本，脚本修正 /data 的属主后以 redis 用户执行；docker run -it myredis sh 把 sh 传给脚本，脚本直接以 root 执行 sh。两种情况都用 exec 替换脚本，命令成为 PID 1。</desc>
+  <title id="f-entrypoint-script-title">入口指令碼按傳入的命令選擇執行方式</title>
+  <desc id="f-entrypoint-script-desc">docker run myredis 把 CMD 的 redis-server 傳給指令碼，指令碼修正 /data 的屬主後以 redis 使用者執行；docker run -it myredis sh 把 sh 傳給指令碼，指令碼直接以 root 執行 sh。兩種情況都用 exec 替換指令碼，命令成為 PID 1。</desc>
   <style>
     #f-entrypoint-script { max-width: 100%; height: auto }
     #f-entrypoint-script text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -33,19 +33,19 @@
   <rect width="720" height="474" fill="#FFFFFF"/>
   <rect class="n" x="44" y="12" width="290" height="56" rx="5"/>
   <text class="c t mo" x="189" y="35.5">docker run myredis</text>
-  <text class="c g" x="189" y="54.5">参数取自 CMD：redis-server</text>
+  <text class="c g" x="189" y="54.5">參數取自 CMD：redis-server</text>
   <rect class="n" x="386" y="12" width="290" height="56" rx="5"/>
   <text class="c t mo" x="531" y="35.5">docker run -it myredis sh</text>
-  <text class="c g" x="531" y="54.5">参数为 sh，替换了 CMD</text>
+  <text class="c g" x="531" y="54.5">參數為 sh，替換了 CMD</text>
   <rect class="p" x="14" y="104" width="692" height="278" rx="7"/>
   <text class="t mo" x="28" y="128">docker-entrypoint.sh</text>
-  <text class="g" x="196" y="128">以 root 身份启动</text>
+  <text class="g" x="196" y="128">以 root 身份啟動</text>
   <rect class="n" x="250" y="140" width="220" height="34" rx="5"/>
   <text class="c s" x="360" y="162">初始化</text>
   <path class="e" d="M189 68L189 84Q189 90 195 90L314 90Q320 90 320 96L320 140" marker-end="url(#f-entrypoint-script-a)"/>
   <path class="e" d="M531 68L531 84Q531 90 525 90L406 90Q400 90 400 96L400 140" marker-end="url(#f-entrypoint-script-a)"/>
   <path class="n" d="M235 198H485L500 222L485 246H235L220 222Z"/>
-  <text class="c s" x="360" y="227">第一个参数是 redis-server？</text>
+  <text class="c s" x="360" y="227">第一個參數是 redis-server？</text>
   <path class="e" d="M360 174L360 198" marker-end="url(#f-entrypoint-script-a)"/>
   <rect class="n" x="44" y="272" width="290" height="34" rx="5"/>
   <text class="c s mo" x="189" y="294">chown -R redis:redis /data</text>
@@ -62,12 +62,12 @@
   <path class="e" d="M189 306L189 330" marker-end="url(#f-entrypoint-script-a)"/>
   <rect class="n" x="44" y="416" width="290" height="46" rx="23"/>
   <text class="c t mo" x="189" y="434.5">redis-server</text>
-  <text class="c g" x="189" y="453.5">PID 1，redis 用户</text>
+  <text class="c g" x="189" y="453.5">PID 1，redis 使用者</text>
   <rect class="n" x="386" y="416" width="290" height="46" rx="23"/>
   <text class="c t mo" x="531" y="434.5">sh</text>
-  <text class="c g" x="531" y="453.5">PID 1，root 用户</text>
+  <text class="c g" x="531" y="453.5">PID 1，root 使用者</text>
   <path class="e" d="M189 364L189 416" marker-end="url(#f-entrypoint-script-a)"/>
   <path class="e" d="M531 364L531 416" marker-end="url(#f-entrypoint-script-a)"/>
   <rect x="275" y="390.5" width="170" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="360" y="404.5">exec 用命令替换脚本进程</text>
+  <text class="c s" x="360" y="404.5">exec 用命令替換指令碼行程</text>
 </svg>

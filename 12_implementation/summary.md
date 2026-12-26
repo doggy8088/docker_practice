@@ -1,36 +1,36 @@
-## 本章小结
+## 本章小結
 
-Docker 由 dockerd 接收请求，经 containerd 和 shim 调用 runc 创建容器。隔离、资源限制和分层存储依靠以下内核机制：
+Docker 由 dockerd 接收請求，經 containerd 和 shim 呼叫 runc 建立容器。隔離、資源限制和分層儲存依靠以下內核機制：
 
-| 技术 | 作用 | 要点 |
+| 技術 | 作用 | 要點 |
 |------|------|------|
-| **Namespace** | 资源隔离 | 默认创建 PID、NET、MNT、UTS、IPC；cgroup v2 主机上还有 Cgroup，Engine 29.5 起在支持的内核上还有 Time；USER 默认**不**启用 |
-| **Cgroups** | 资源限制 | 限制 CPU、内存、磁盘 I/O、进程数，默认不设限制 |
-| **Union FS** | 分层存储 | 只读镜像层加可写容器层，修改时写时复制；Engine 29 新安装默认使用 containerd 镜像存储，升级的环境继续使用 overlay2 |
+| **Namespace** | 資源隔離 | 預設建立 PID、NET、MNT、UTS、IPC；cgroup v2 主機上還有 Cgroup，Engine 29.5 起在支援的內核上還有 Time；USER 預設**不**啟用 |
+| **Cgroups** | 資源限制 | 限制 CPU、記憶體、磁盤 I/O、行程數，預設不設限制 |
+| **Union FS** | 分層儲存 | 唯讀鏡像層加可寫容器層，修改時寫時複製；Engine 29 新安裝預設使用 containerd 鏡像儲存，升級的環境繼續使用 overlay2 |
 
-| Namespace | 隔离内容 | 一句话说明 |
+| Namespace | 隔離內容 | 一句話說明 |
 |-----------|---------|-----------|
-| PID | 进程 ID | 容器有自己的进程树 |
-| NET | 网络 | 容器有自己的 IP 和端口，bridge 网络通过 veth pair 接入网桥 |
-| MNT | 文件系统 | 容器有自己的根目录 |
-| UTS | 主机名 | 容器有自己的 hostname |
-| IPC | 进程间通信 | 容器间 IPC 隔离 |
-| USER | 用户 ID | 启用 `userns-remap` 后，容器 root 映射为宿主机非特权用户 |
+| PID | 行程 ID | 容器有自己的行程樹 |
+| NET | 網路 | 容器有自己的 IP 和連接埠，bridge 網路通過 veth pair 接入網橋 |
+| MNT | 檔案系統 | 容器有自己的根目錄 |
+| UTS | 主機名 | 容器有自己的 hostname |
+| IPC | 行程間通訊 | 容器間 IPC 隔離 |
+| USER | 使用者 ID | 啟用 `userns-remap` 後，容器 root 對應為宿主機非特權使用者 |
 
-| 资源 | 限制参数 | 示例 |
+| 資源 | 限制參數 | 範例 |
 |------|---------|------|
-| **内存** | `-m` | `-m 512m` |
+| **記憶體** | `-m` | `-m 512m` |
 | **CPU 用量上限** | `--cpus` | `--cpus=1.5` |
-| **CPU 绑定** | `--cpuset-cpus` | `--cpuset-cpus="0,1"` |
-| **磁盘 I/O** | `--device-write-bps` | `--device-write-bps /dev/sda:10mb` |
-| **进程数** | `--pids-limit` | `--pids-limit=100` |
+| **CPU 綁定** | `--cpuset-cpus` | `--cpuset-cpus="0,1"` |
+| **磁盤 I/O** | `--device-write-bps` | `--device-write-bps /dev/sda:10mb` |
+| **行程數** | `--pids-limit` | `--pids-limit=100` |
 
-### 延伸阅读
+### 延伸閱讀
 
-- [安全](../18_security/README.md)：容器安全实践
-- [镜像](../02_basic_concept/2.1_image.md)：理解镜像分层
-- [容器](../02_basic_concept/2.2_container.md)：容器存储层
-- [构建镜像](../04_image/4.5_build.md)：Dockerfile 层的创建
+- [安全](../18_security/README.md)：容器安全實踐
+- [鏡像](../02_basic_concept/2.1_image.md)：理解鏡像分層
+- [容器](../02_basic_concept/2.2_container.md)：容器儲存層
+- [建構鏡像](../04_image/4.5_build.md)：Dockerfile 層的建立
 ---
 
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。
+> 📝 **發現錯誤或有改進建議？** 歡迎提交 [Issue](https://github.com/doggy8088/docker_practice/issues) 或 [PR](https://github.com/doggy8088/docker_practice/pulls)。

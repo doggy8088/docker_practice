@@ -1,75 +1,75 @@
-# 附录一：常见问题与错误速查
+# 附錄一：常見問題與錯誤速查
 
-更多错误排查条目见 [常见错误处理](errors.md)。
+更多錯誤排查條目見 [常見錯誤處理](errors.md)。
 
-## 镜像相关
+## 鏡像相關
 
-### 如何批量清理临时镜像文件？
+### 如何批量清理臨時映像檔？
 
-答：可以使用 `docker image prune` 命令，它默认只删除虚悬镜像。加上 `-a` 选项会删除所有未被容器使用的镜像，执行前应先确认。
+答：可以使用 `docker image prune` 命令，它預設只刪除虛懸鏡像。加上 `-a` 選項會刪除所有未被容器使用的鏡像，執行前應先確認。
 
-### 如何查看镜像支持的环境变量？
+### 如何查看鏡像支援的環境變數？
 
-答：`docker run --rm IMAGE env` 可以列出镜像中已经设置的环境变量。镜像支持但没有默认值的变量不会出现在结果中，需要查阅镜像的说明文档。
+答：`docker run --rm IMAGE env` 可以列出鏡像中已經設定的環境變數。鏡像支援但沒有預設值的變數不會出現在結果中，需要查閱鏡像的說明文件。
 
-### 本地的镜像文件都存放在哪里？
+### 本地的映像檔都存放在哪裡？
 
-答：在 Linux 上，全新安装的 Docker Engine 29 及以后版本默认使用 containerd 镜像存储。独立运行的 containerd 默认将镜像内容和容器快照保存在 `/var/lib/containerd`，卷和 Docker 配置等数据仍保存在 `/var/lib/docker`。沿用经典 `overlay2` 驱动的安装将镜像层保存在 Docker 数据目录下的 `overlay2/`。具体路径取决于后端和配置，详见 [Docker 数据目录](https://docs.docker.com/engine/daemon/#daemon-data-directory)。
+答：在 Linux 上，全新安裝的 Docker Engine 29 及以後版本預設使用 containerd 鏡像儲存。獨立執行的 containerd 預設將鏡像內容和容器快照保存在 `/var/lib/containerd`，卷和 Docker 組態等資料仍保存在 `/var/lib/docker`。沿用經典 `overlay2` 驅動的安裝將鏡像層保存在 Docker 資料目錄下的 `overlay2/`。具體路徑取決於後端和組態，詳見 [Docker 資料目錄](https://docs.docker.com/engine/daemon/#daemon-data-directory)。
 
-### 构建 Docker 镜像应该遵循哪些原则？
+### 建構 Docker 鏡像應該遵循哪些原則？
 
-答：每个镜像用途明确，只包含运行所需的内容。要点包括：
+答：每個鏡像用途明確，只包含執行所需的內容。要點包括：
 
-* 在满足需求的前提下选择较小的基础镜像，例如 `alpine` 或各语言镜像的 `slim` 版本；
-* 用多阶段构建把编译工具留在构建阶段，并在同一条 `RUN` 指令中清理安装包缓存等临时文件；
-* 指定基础镜像和主要软件的版本，不安装不需要的依赖；
-* 优先安装发行版软件源提供的库，定期重新构建镜像以获得安全更新；
-* 只在安装过程中使用的变量写在对应的 `RUN` 指令中，不要用 `ENV` 保留到镜像里；
-* 用 `.dockerignore` 文件排除与构建无关的文件。
+* 在滿足需求的前提下選擇較小的基礎鏡像，例如 `alpine` 或各語言鏡像的 `slim` 版本；
+* 用多階段建構把編譯工具留在建構階段，並在同一條 `RUN` 指令中清理安裝包快取等臨時檔案；
+* 指定基礎鏡像和主要軟體的版本，不安裝不需要的依賴；
+* 優先安裝發行版軟體源提供的函式庫，定期重新建構鏡像以獲得安全更新；
+* 只在安裝過程中使用的變數寫在對應的 `RUN` 指令中，不要用 `ENV` 保留到鏡像裡；
+* 用 `.dockerignore` 檔案排除與建構無關的文件。
 
-更多内容请查看 [Dockerfile 最佳实践](../best_practices.md)。
+更多內容請查看 [Dockerfile 最佳做法](../best_practices.md)。
 
-### 碰到网络问题，无法 pull 镜像，命令行指定 http\_proxy 无效？
+### 碰到網路問題，無法 pull 鏡像，命令列指定 http\_proxy 無效？
 
-答：镜像由 Docker 守护进程拉取，在命令行中执行 `export http_proxy=...` 只影响客户端。应在 `daemon.json` 的 `proxies` 字段中[配置守护进程的代理](https://docs.docker.com/engine/daemon/proxy/)，或在 systemd drop-in 文件中设置 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY` 环境变量，然后重启 Docker 服务。
+答：鏡像由 Docker 守護行程拉取，在命令列中執行 `export http_proxy=...` 只影響客戶端。應在 `daemon.json` 的 `proxies` 欄位中[組態守護行程的代理](https://docs.docker.com/engine/daemon/proxy/)，或在 systemd drop-in 文件中設定 `HTTP_PROXY`、`HTTPS_PROXY` 和 `NO_PROXY` 環境變數，然後重啟 Docker 服務。
 
-构建过程和容器内应用的代理需要另外设置：可以在 `~/.docker/config.json` 的 `proxies` 字段中统一配置，也可以分别用 `--build-arg` 和 `docker run --env` 指定。
+建構過程和容器內應用的代理需要另外設定：可以在 `~/.docker/config.json` 的 `proxies` 欄位中統一組態，也可以分別用 `--build-arg` 和 `docker run --env` 指定。
 
-## 容器相关
+## 容器相關
 
-### 容器退出后，通过 docker container ls 命令查看不到，数据会丢失么？
+### 容器退出後，通過 docker container ls 命令查看不到，資料會丟失麼？
 
-答：不会。退出的容器处于终止（exited）状态，可以通过 `docker container ls -a` 查看，也可以通过 `docker start` 重新启动。删除容器时，其可写层中的数据会一并删除，命名卷中的数据仍会保留。
+答：不會。退出的容器處於終止（exited）狀態，可以通過 `docker container ls -a` 查看，也可以通過 `docker start` 重新啟動。刪除容器時，其可寫層中的資料會一併刪除，命名卷中的資料仍會保留。
 
-### 如何停止所有正在运行的容器？
+### 如何停止所有正在執行的容器？
 
 答：可以使用 `docker stop $(docker container ls -q)` 命令。
 
-### 如何批量清理已经停止的容器？
+### 如何批量清理已經停止的容器？
 
 答：可以使用 `docker container prune` 命令。
 
-### 如何获取某个容器的 PID 信息？
+### 如何獲取某個容器的 PID 資訊？
 
-答：可以使用以下命令获取容器主进程在宿主机上的 PID：
+答：可以使用以下命令獲取容器主行程在宿主機上的 PID：
 
 ```bash
 $ docker inspect --format '{{.State.Pid}}' <CONTAINER ID or NAME>
 ```
 
-### 如何获取某个容器的 IP 地址？
+### 如何獲取某個容器的 IP 地址？
 
-答：可以使用以下命令。容器连接多个网络时，会逐行输出各网络中的地址。
+答：可以使用以下命令。容器連線多個網路時，會逐行輸出各網路中的地址。
 
 ```bash
 $ docker inspect --format '{{range .NetworkSettings.Networks}}{{println .IPAddress}}{{end}}' <CONTAINER ID or NAME>
 ```
 
-旧教程中的 `{{ .NetworkSettings.IPAddress }}` 在 Docker Engine 29 中会报错，因为该字段已经移除。
+舊教學課程中的 `{{ .NetworkSettings.IPAddress }}` 在 Docker Engine 29 中會報錯，因為該欄位已經移除。
 
-### 如何给容器指定一个固定 IP 地址，而不是每次重启容器 IP 地址都会变？
+### 如何給容器指定一個固定 IP 地址，而不是每次重啟容器 IP 地址都會變？
 
-答：创建自定义网络并指定子网，然后在启动容器时用 `--ip` 指定地址：
+答：建立自訂網路並指定子網，然後在啟動容器時用 `--ip` 指定地址：
 
 ```bash
 $ docker network create -d bridge --subnet 172.25.0.0/16 my-net
@@ -77,96 +77,96 @@ $ docker network create -d bridge --subnet 172.25.0.0/16 my-net
 $ docker run --network=my-net --ip=172.25.3.3 -itd --name=my-container busybox:1.38
 ```
 
-同一自定义网络中的容器可以直接用容器名互相访问，通常不需要固定 IP。使用 Docker Desktop 时，宿主机无法直接访问 Linux 容器的 IP，应使用端口映射。
+同一自訂網路中的容器可以直接用容器名互相訪問，通常不需要固定 IP。使用 Docker Desktop 時，宿主機無法直接訪問 Linux 容器的 IP，應使用連接埠對應。
 
-### 如何临时退出一个正在交互的容器的终端，而不终止它？
+### 如何臨時退出一個正在交互的容器的終端，而不終止它？
 
-答：对于使用 `-it` 选项启动的容器，依次按 `Ctrl-p` 和 `Ctrl-q`。按 `Ctrl-c` 通常会终止容器内的主进程，容器也随之停止。
+答：對於使用 `-it` 選項啟動的容器，依次按 `Ctrl-p` 和 `Ctrl-q`。按 `Ctrl-c` 通常會終止容器內的主行程，容器也隨之停止。
 
-### `docker port` 提示 `no public port '80' published for xxx`，该如何处理？
+### `docker port` 提示 `no public port '80' published for xxx`，該如何處理？
 
-答：`docker port` 只能查看端口映射，不能创建映射。出现这个提示，说明创建容器时没有发布该端口，需要重新创建容器：
+答：`docker port` 只能查看連接埠對應，不能建立對應。出現這個提示，說明建立容器時沒有發布該連接埠，需要重新建立容器：
 
-* 用 `-p HOST_PORT:CONTAINER_PORT` 指定映射关系，例如 `docker run -d -p 8080:80 nginx:1.30-alpine`；
-* 或者用 `-P` 将镜像中 `EXPOSE` 声明的端口全部发布到随机的宿主机端口，再通过 `docker port` 查看实际端口。
+* 用 `-p HOST_PORT:CONTAINER_PORT` 指定對應關係，例如 `docker run -d -p 8080:80 nginx:1.30-alpine`；
+* 或者用 `-P` 將鏡像中 `EXPOSE` 宣告的連接埠全部發布到隨機的宿主機連接埠，再通過 `docker port` 查看實際連接埠。
 
-`Dockerfile` 中的 `EXPOSE` 只是镜像元数据，不会自动发布端口。
+`Dockerfile` 中的 `EXPOSE` 只是鏡像中繼資料，不會自動發布連接埠。
 
-### 可以在一个容器中同时运行多个应用进程么？
+### 可以在一個容器中同時執行多個應用行程麼？
 
-答：可以，但一般建议每个容器只运行一个服务，便于单独升级、扩容和查看日志。确实需要在一个容器中运行多个服务时，可以用 `supervisord` 等进程管理工具，具体做法见 [Docker 官方说明](https://docs.docker.com/engine/containers/multi-service_container/)。
+答：可以，但一般建議每個容器只執行一個服務，便於單獨升級、擴容和查看記錄。確實需要在一個容器中執行多個服務時，可以用 `supervisord` 等行程管理工具，具體做法見 [Docker 官方說明](https://docs.docker.com/engine/containers/multi-service_container/)。
 
-### 如何控制容器占用 CPU、内存等系统资源的份额？
+### 如何控制容器佔用 CPU、記憶體等系統資源的份額？
 
-答：在 `docker run` 或 `docker create` 命令中使用以下选项：
+答：在 `docker run` 或 `docker create` 命令中使用以下選項：
 
-* `--cpus`：可用 CPU 数量的上限，例如 `--cpus 1.5`；
-* `-c, --cpu-shares`：CPU 权重，只在 CPU 资源紧张时影响分配比例；
-* `-m, --memory`：内存用量的上限，例如 `-m 512m`；
-* `--pids-limit`：进程数的上限。
+* `--cpus`：可用 CPU 數量的上限，例如 `--cpus 1.5`；
+* `-c, --cpu-shares`：CPU 權重，只在 CPU 資源緊張時影響分配比例；
+* `-m, --memory`：記憶體用量的上限，例如 `-m 512m`；
+* `--pids-limit`：行程數的上限。
 
-对于已经创建的容器，可以用 `docker update` 修改这些限制。
+對於已經建立的容器，可以用 `docker update` 修改這些限制。
 
-## 仓库相关
+## 倉庫相關
 
-### Registry、仓库和标签有何关系？
+### Registry、倉庫和標記有何關係？
 
-答：Registry（注册服务器）是存储和分发镜像的服务，例如 Docker Hub。一个 Registry 中有多个仓库（Repository），每个仓库存放同一软件的一组镜像，用标签（Tag）区分版本。例如，`docker.io/library/nginx:1.30-alpine` 中，`docker.io` 是 Registry，`library/nginx` 是仓库，`1.30-alpine` 是标签。详见[仓库](../../02_basic_concept/2.3_repository.md)一节。
+答：Registry（註冊伺服器）是儲存和分發鏡像的服務，例如 Docker Hub。一個 Registry 中有多個倉庫（Repository），每個倉庫存放同一軟體的一組鏡像，用標記（Tag）區分版本。例如，`docker.io/library/nginx:1.30-alpine` 中，`docker.io` 是 Registry，`library/nginx` 是倉庫，`1.30-alpine` 是標記。詳見[倉庫](../../02_basic_concept/2.3_repository.md)一節。
 
-## 配置相关
+## 組態相關
 
-### Docker 的配置文件放在哪里，如何修改配置？
+### Docker 的組態檔放在哪裡，如何修改組態？
 
-答：在 Linux 上，守护进程的配置文件是 `/etc/docker/daemon.json`；rootless 模式下是 `~/.config/docker/daemon.json`。文件不存在时可以自行创建。修改后执行 `sudo systemctl restart docker` 使配置生效，rootless 模式执行 `systemctl --user restart docker`。
+答：在 Linux 上，守護行程的組態檔是 `/etc/docker/daemon.json`；rootless 模式下是 `~/.config/docker/daemon.json`。檔案不存在時可以自行建立。修改後執行 `sudo systemctl restart docker` 使組態生效，rootless 模式執行 `systemctl --user restart docker`。
 
-使用 Docker Desktop 时，在设置的 Docker Engine 页面中修改。各选项的含义见 [dockerd](../command/dockerd.md)。
+使用 Docker Desktop 時，在設定的 Docker Engine 頁面中修改。各選項的含義見 [dockerd](../command/dockerd.md)。
 
-### 如何更改 Docker 的默认存储位置？
+### 如何更改 Docker 的預設儲存位置？
 
-答：在 Linux 上，运行 `docker info --format '{{.DockerRootDir}}'` 可查看 Docker 的数据目录。可通过 `/etc/docker/daemon.json` 的 `data-root` 指定新位置。使用独立运行的 containerd 存储镜像时，还需单独设置 containerd 的 `root`。修改路径不会搬迁已有数据，修改前应先备份。详见 [Docker 数据目录配置](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location)。
+答：在 Linux 上，執行 `docker info --format '{{.DockerRootDir}}'` 可查看 Docker 的資料目錄。可通過 `/etc/docker/daemon.json` 的 `data-root` 指定新位置。使用獨立執行的 containerd 儲存鏡像時，還需單獨設定 containerd 的 `root`。修改路徑不會搬遷已有資料，修改前應先備份。詳見 [Docker 資料目錄組態](https://docs.docker.com/engine/daemon/#configure-the-data-directory-location)。
 
-### 使用内存和 swap 限制启动容器时，出现内核不支持的警告，该如何处理？
+### 使用記憶體和 swap 限制啟動容器時，出現內核不支援的警告，該如何處理？
 
-答：警告内容为 `Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.`，表示内核没有启用 swap 用量统计，此时只有内存限制生效。Linux 6.1 及以后版本的内核始终启用该统计，不会出现此问题。使用旧内核的 Ubuntu 或 Debian 可以这样开启：
+答：警告內容為 `Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.`，表示內核沒有啟用 swap 用量統計，此時只有記憶體限制生效。Linux 6.1 及以後版本的內核始終啟用該統計，不會出現此問題。使用舊內核的 Ubuntu 或 Debian 可以這樣開啟：
 
-* 编辑 `/etc/default/grub` 文件，设置 `GRUB_CMDLINE_LINUX="cgroup_enable=memory swapaccount=1"`；
-* 执行 `sudo update-grub`；
-* 重启系统。
+* 編輯 `/etc/default/grub` 文件，設定 `GRUB_CMDLINE_LINUX="cgroup_enable=memory swapaccount=1"`；
+* 執行 `sudo update-grub`；
+* 重啟系統。
 
-根据 [Docker 文档](https://docs.docker.com/engine/daemon/troubleshoot/#kernel-cgroup-swap-limit-capabilities)，启用统计会占用约 1% 的内存，并使系统整体性能下降约 10%。如果不需要限制 swap，可以忽略该警告。
+根據 [Docker 文件](https://docs.docker.com/engine/daemon/troubleshoot/#kernel-cgroup-swap-limit-capabilities)，啟用統計會佔用約 1% 的記憶體，並使系統整體效能下降約 10%。如果不需要限制 swap，可以忽略該警告。
 
-## Docker 与虚拟化
+## Docker 與虛擬化
 
-### Docker 与 LXC 有何不同？
+### Docker 與 LXC 有何不同？
 
-答：两者都使用 Linux 的命名空间和 cgroups 实现隔离。Docker 早期通过 LXC 运行容器，后来改用自己的 libcontainer，不再依赖 LXC。两者的主要区别是：
+答：兩者都使用 Linux 的命名空間和 cgroups 實作隔離。Docker 早期通過 LXC 執行容器，後來改用自己的 libcontainer，不再依賴 LXC。兩者的主要區別是：
 
-* 用途：LXC 容器通常运行包含 init 的完整系统环境，使用方式接近虚拟机；Docker 容器通常只运行一个应用；
-* 镜像：Docker 镜像分层存储，多个镜像可以共用相同的层，并可用 Dockerfile 重复构建；
-* 分发：Docker 镜像通过标签和摘要标识版本，可以推送到 Registry，再在其他主机上拉取运行；
-* 生态：Docker 镜像遵循 OCI 规范，可以直接用于 Kubernetes、CI 等系统。
+* 用途：LXC 容器通常執行包含 init 的完整系統環境，使用方式接近虛擬機器；Docker 容器通常只執行一個應用；
+* 鏡像：Docker 鏡像分層儲存，多個鏡像可以共用相同的層，並可用 Dockerfile 重複建構；
+* 分發：Docker 鏡像通過標記和摘要標識版本，可以推送到 Registry，再在其他主機上拉取執行；
+* 生態：Docker 鏡像遵循 OCI 規範，可以直接用於 Kubernetes、CI 等系統。
 
-### Docker 与 Vagrant 有何不同？
+### Docker 與 Vagrant 有何不同？
 
-答：Docker 将应用及其依赖打包为镜像，并在容器中运行。Vagrant 用配置文件描述开发机器，可以通过虚拟机提供程序创建整套客户操作系统。
+答：Docker 將應用及其依賴封裝為鏡像，並在容器中執行。Vagrant 用組態檔描述開發機器，可以通過虛擬機器提供程式建立整套客戶作業系統。
 
-### 开发环境中 Docker 和 Vagrant 该如何选择？
+### 開發環境中 Docker 和 Vagrant 該如何選擇？
 
-答：若要让团队复用同一套应用服务，可用 Docker Compose 描述服务，并在 macOS 或 Windows 上用 [Docker Desktop](https://docs.docker.com/desktop/) 运行 Linux 容器。若需要测试特定内核、系统启动过程或整台虚拟机的配置，可用 Vagrant 管理相应的虚拟机。
+答：若要讓團隊複用同一套應用服務，可用 Docker Compose 描述服務，並在 macOS 或 Windows 上用 [Docker Desktop](https://docs.docker.com/desktop/) 執行 Linux 容器。若需要測試特定內核、系統啟動過程或整台虛擬機器的組態，可用 Vagrant 管理相應的虛擬機器。
 
 ## 其他
 
-### Docker 能在非 Linux 平台上运行么？比如 Windows 或 macOS
+### Docker 能在非 Linux 平台上執行麼？比如 Windows 或 macOS
 
-答：可以。Docker Desktop 在 Windows 和 macOS 上通过轻量级虚拟机运行 Linux 容器，安装方法见[安装 Docker](../../03_install/README.md)。
+答：可以。Docker Desktop 在 Windows 和 macOS 上通過輕量級虛擬機器執行 Linux 容器，安裝方法見[安裝 Docker](../../03_install/README.md)。
 
-### 如何将一台宿主机的 Docker 环境迁移到另一台宿主机？
+### 如何將一台宿主機的 Docker 環境遷移到另一台宿主機？
 
-答：在新主机上用原部署配置重新创建服务，重新拉取镜像，并备份、恢复数据卷和绑定挂载中的应用数据。对运行中的数据库，先制作一致性备份。仅复制 `/var/lib/docker` 会遗漏绑定挂载和独立 containerd 数据目录中的内容。
+答：在新主機上用原部署組態重新建立服務，重新拉取鏡像，並備份、恢復資料卷和繫結掛載中的應用資料。對執行中的資料庫，先製作一致性備份。僅複製 `/var/lib/docker` 會遺漏繫結掛載和獨立 containerd 資料目錄中的內容。
 
-### 如何进入 Docker 容器的网络命名空间？
+### 如何進入 Docker 容器的網路命名空間？
 
-答：在运行 Docker Engine 的 Linux 主机上，可以通过容器主进程的 PID 找到其网络命名空间。下例为它注册一个临时名称，查看网络接口后移除名称。先将 `container_id` 设为运行中容器的名称或 ID。
+答：在執行 Docker Engine 的 Linux 主機上，可以通過容器主行程的 PID 找到其網路命名空間。下例為它註冊一個臨時名稱，查看網路介面後移除名稱。先將 `container_id` 設為執行中容器的名稱或 ID。
 
 ```bash
 $ pid=$(docker inspect --format='{{.State.Pid}}' "$container_id")
@@ -175,19 +175,19 @@ $ sudo ip netns exec "docker-$pid" ip address show
 $ sudo ip netns delete "docker-$pid"
 ```
 
-### 如何获取容器绑定到本地哪个 veth 接口上？
+### 如何獲取容器綁定到本地哪個 veth 介面上？
 
-答：连接到网桥的容器通过一对 veth 接口与宿主机相连，宿主机一侧的接口名与容器名无关，但可以通过接口索引号找到。容器内的 `/sys/class/net/eth0/iflink` 文件记录了对端接口的索引号：
+答：連線到網橋的容器通過一對 veth 介面與宿主機相連，宿主機一側的介面名與容器名無關，但可以透過介面索引號找到。容器內的 `/sys/class/net/eth0/iflink` 文件記錄了對端介面的索引號：
 
 ```bash
 $ docker exec <CONTAINER ID or NAME> cat /sys/class/net/eth0/iflink
 206
 ```
 
-然后在运行 Docker Engine 的 Linux 主机上查找该索引号对应的接口：
+然後在執行 Docker Engine 的 Linux 主機上查找該索引號對應的介面：
 
 ```bash
 $ ip -o link | grep '^206:'
 ```
 
-两端接口的索引号不一定相邻，不能用容器内接口的索引号加 1 来推算。
+兩端介面的索引號不一定相鄰，不能用容器內介面的索引號加 1 來推算。

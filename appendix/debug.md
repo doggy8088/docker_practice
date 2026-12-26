@@ -1,56 +1,56 @@
-## 附录五：如何调试 Docker
+## 附錄五：如何除錯 Docker
 
-### 开启 Debug 模式
+### 開啟 Debug 模式
 
-在 Linux 上，将以下内容写入守护进程的配置文件 `/etc/docker/daemon.json`。文件已有其他配置时，只添加 `debug` 一项。
+在 Linux 上，將以下內容寫入守護行程的組態檔 `/etc/docker/daemon.json`。文件已有其他組態時，只新增 `debug` 一項。
 
 ```json
 {
   "debug": true
 }
 ```
-向守护进程发送 `SIGHUP` 信号，使其重新加载配置，无须重启。
+向守護行程發送 `SIGHUP` 信號，使其重新載入組態，無須重啟。
 
 ```bash
 $ sudo kill -SIGHUP $(pidof dockerd)
 ```
-此后 dockerd 会输出更详细的日志。使用 systemd 的发行版可以这样查看：
+此後 dockerd 會輸出更詳細的記錄。使用 systemd 的發行版可以這樣查看：
 
 ```bash
 $ sudo journalctl -u docker.service -f
 ```
-Docker Desktop 用户应在设置的 Docker Engine 页面中修改配置。
+Docker Desktop 使用者應在設定的 Docker Engine 頁面中修改組態。
 
-### 检查内核日志
+### 檢查內核記錄
 
-容器进程因内存不足被终止，或网桥、存储驱动出现异常时，内核日志中通常有相应记录。
+容器行程因記憶體不足被終止，或網橋、儲存驅動出現例外時，內核記錄中通常有相應記錄。
 
 ```bash
 $ sudo dmesg -T | grep -i 'out of memory'
 $ sudo dmesg -T | grep -i -E 'docker|veth|overlay'
 ```
 
-### Docker 不响应时处理
+### Docker 不回應時處理
 
-向 dockerd 发送 `SIGUSR1` 信号，它会把所有 goroutine 的堆栈写入文件，并在日志中给出文件路径。该信号不会终止守护进程。
+向 dockerd 發送 `SIGUSR1` 信號，它會把所有 goroutine 的堆棧寫入檔案，並在記錄中給出檔案路徑。該信號不會終止守護行程。
 
 ```bash
 $ sudo kill -SIGUSR1 $(pidof dockerd)
 $ sudo journalctl -u docker.service | grep -i 'goroutine stacks'
 ```
 
-### 重置 Docker 本地数据
+### 重置 Docker 本地資料
 
-如果只是需要释放空间，应优先使用以下命令。它会删除已停止的容器、未使用的网络、虚悬镜像和未使用的构建缓存，默认不删除数据卷。
+如果只是需要釋放空間，應優先使用以下命令。它會刪除已停止的容器、未使用的網路、虛懸鏡像和未使用的建構快取，預設不刪除資料卷。
 
 ```bash
 $ docker system prune
 ```
-Docker Desktop 用户可以在 Troubleshoot 页面中恢复出厂设置。
+Docker Desktop 使用者可以在 Troubleshoot 頁面中恢復出廠設定。
 
-> ⚠️ 以下操作会删除本机全部镜像、容器、数据卷和构建缓存。执行前应确认这些数据可以丢弃，并备份仍需保留的内容。
+> ⚠️ 以下操作會刪除本機全部鏡像、容器、資料卷和建構快取。執行前應確認這些資料可以丟棄，並備份仍需保留的內容。
 
-在 Linux 上，Docker 的数据目录是 `/var/lib/docker`；使用 containerd 镜像存储时，镜像和容器快照保存在 `/var/lib/containerd`。如果同一台主机上的 Kubernetes 等程序也在使用这个 containerd，不要删除后一个目录。
+在 Linux 上，Docker 的資料目錄是 `/var/lib/docker`；使用 containerd 鏡像儲存時，鏡像和容器快照保存在 `/var/lib/containerd`。如果同一台主機上的 Kubernetes 等程式也在使用這個 containerd，不要刪除後一個目錄。
 
 ```bash
 $ sudo systemctl stop docker.socket docker containerd
@@ -60,36 +60,36 @@ $ sudo rm -rf /var/lib/docker /var/lib/containerd
 $ sudo systemctl start containerd docker
 ```
 
-### 常见故障排查
+### 常見故障排查
 
-#### 容器启动失败
+#### 容器啟動失敗
 
-如果容器启动后立即退出，先用 `docker logs <容器>` 查看输出，再根据 `docker ps -a` 显示的退出码判断原因。
+如果容器啟動後立即退出，先用 `docker logs <容器>` 查看輸出，再根據 `docker ps -a` 顯示的退出碼判斷原因。
 
-* **退出码 1**：应用程序报错退出，常见原因是配置错误或依赖缺失。
-* **退出码 126**：命令存在但无法执行，通常是文件缺少执行权限。
-* **退出码 127**：找不到命令，应检查 `ENTRYPOINT` 和 `CMD` 指定的程序是否存在。
-* **退出码 137**：主进程被 `SIGKILL` 终止，可能是内存不足，也可能是执行了 `docker kill` 或停止超时。运行以下命令，输出 `true` 说明发生过内存不足，应检查应用的内存用量，并调整 `--memory` 限制。
+* **退出碼 1**：應用程式報錯退出，常見原因是組態錯誤或依賴缺失。
+* **退出碼 126**：命令存在但無法執行，通常是文件缺少執行權限。
+* **退出碼 127**：找不到命令，應檢查 `ENTRYPOINT` 和 `CMD` 指定的程式是否存在。
+* **退出碼 137**：主行程被 `SIGKILL` 終止，可能是記憶體不足，也可能是執行了 `docker kill` 或停止超時。執行以下命令，輸出 `true` 說明發生過記憶體不足，應檢查應用的記憶體用量，並調整 `--memory` 限制。
 
   ```bash
   $ docker inspect --format '{{.State.OOMKilled}}' <容器>
   ```
 
-#### 网络连接问题
+#### 網路連線問題
 
-##### 容器内部无法联网
+##### 容器內部無法聯網
 
-1. 在容器内用 `ping 8.8.8.8` 测试连通性，用 `nslookup docker.com` 测试域名解析。精简镜像可能没有这些工具。
-2. 只有域名解析失败时，检查 `/etc/docker/daemon.json` 中的 DNS 配置。
-3. 两项都失败时，检查宿主机防火墙（iptables、nftables 或 firewalld）是否拦截了转发。
+1. 在容器內用 `ping 8.8.8.8` 測試連通性，用 `nslookup docker.com` 測試域名解析。精簡鏡像可能沒有這些工具。
+2. 只有域名解析失敗時，檢查 `/etc/docker/daemon.json` 中的 DNS 組態。
+3. 兩項都失敗時，檢查宿主機防火牆（iptables、nftables 或 firewalld）是否攔截了轉發。
 
-##### 端口映射不通
+##### 連接埠對應不通
 
-1. 用 `docker port <容器>` 确认映射关系，用 `sudo ss -tnlp` 确认宿主机端口正在监听。
-2. 确认应用在容器内监听 `0.0.0.0`，而不是 `127.0.0.1`。监听 `127.0.0.1` 时，只有同一网络命名空间内的进程才能访问，端口映射不会生效。
+1. 用 `docker port <容器>` 確認對應關係，用 `sudo ss -tnlp` 確認宿主機連接埠正在監聽。
+2. 確認應用在容器內監聽 `0.0.0.0`，而不是 `127.0.0.1`。監聽 `127.0.0.1` 時，只有同一網路命名空間內的行程才能訪問，連接埠對應不會生效。
 
-#### 镜像拉取失败
+#### 鏡像拉取失敗
 
-* **connection refused**：检查网络和代理设置。
-* **not found**：检查镜像名称和标签的拼写。
-* **EOF 或 timeout**：网络不稳定，可以重试或配置[镜像加速器](../03_install/3.9_mirror.md)。
+* **connection refused**：檢查網路和代理設定。
+* **not found**：檢查鏡像名稱和標記的拼寫。
+* **EOF 或 timeout**：網路不穩定，可以重試或組態[鏡像加速器](../03_install/3.9_mirror.md)。
