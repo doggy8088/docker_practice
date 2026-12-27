@@ -1,20 +1,20 @@
 ## MongoDB
 
-### 基本信息
+### 基本資訊
 
-[MongoDB](https://en.wikipedia.org/wiki/MongoDB) 是文档型 NoSQL 数据库，社区版采用 [SSPL 许可证](https://www.mongodb.com/legal/licensing/community-edition)发布。
+[MongoDB](https://en.wikipedia.org/wiki/MongoDB) 是文件型 NoSQL 資料庫，社群版採用 [SSPL 許可證](https://www.mongodb.com/legal/licensing/community-edition)發布。
 
-该仓库位于 [Docker Hub 的 MongoDB 官方镜像页](https://hub.docker.com/_/mongo/)。具体可用版本以 Docker Hub 上的 tags 列表为准。
+該倉庫位於 [Docker Hub 的 MongoDB 官方鏡像頁](https://hub.docker.com/_/mongo/)。具體可用版本以 Docker Hub 上的 tags 列表為準。
 
 ### 使用方法
 
-数据库监听 `27017` 端口，数据保存在 `/data/db`。镜像默认不启用身份验证，首次启动时设置 `MONGO_INITDB_ROOT_USERNAME` 和 `MONGO_INITDB_ROOT_PASSWORD` 后，会创建管理员用户并启用验证。
+資料庫監聽 `27017` 連接埠，資料保存在 `/data/db`。鏡像預設不啟用身份驗證，首次啟動時設定 `MONGO_INITDB_ROOT_USERNAME` 和 `MONGO_INITDB_ROOT_PASSWORD` 後，會建立管理員使用者並啟用驗證。
 
-首先创建网络：
+首先建立網路：
 ```bash
 $ docker network create my-mongo-net
 ```
-然后启动 MongoDB 容器：
+然後啟動 MongoDB 容器：
 ```bash
 $ docker run --name some-mongo -d --network my-mongo-net \
     -v mongo-data:/data/db \
@@ -22,11 +22,11 @@ $ docker run --name some-mongo -d --network my-mongo-net \
     -e MONGO_INITDB_ROOT_PASSWORD=mysecretpassword \
     mongo:8.0
 ```
-最后启动应用容器，应用以 `some-mongo` 为主机名连接数据库：
+最後啟動應用容器，應用以 `some-mongo` 為主機名連線資料庫：
 ```bash
 $ docker run --name some-app -d --network my-mongo-net application-that-uses-mongo
 ```
-也可以用 `mongosh` 连接（MongoDB 6.0 起已移除旧版 `mongo` 命令行工具）：
+也可以用 `mongosh` 連線（MongoDB 6.0 起已移除舊版 `mongo` 命令列工具）：
 
 ```bash
 $ docker run -it --rm \
@@ -37,4 +37,4 @@ $ docker run -it --rm \
 
 ### Dockerfile
 
-请到 [MongoDB 官方镜像文档目录](https://github.com/docker-library/docs/tree/master/mongo) 查看。
+請到 [MongoDB 官方鏡像文件目錄](https://github.com/docker-library/docs/tree/master/mongo) 查看。

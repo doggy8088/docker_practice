@@ -33,4 +33,4 @@ In Docker, dockerd receives requests, and containerd and the shim call runc to c
 - [Building Images](../04_image/4.5_build.md): How Dockerfile instructions create layers
 ---
 
-> 📝 **Found an error or have a suggestion?** Open an [issue](https://github.com/yeasy/docker_practice/issues) or submit a [PR](https://github.com/yeasy/docker_practice/pulls).
+> 📝 **Found an error or have a suggestion?** Open an [issue](https://github.com/doggy8088/docker_practice/issues) or submit a [PR](https://github.com/doggy8088/docker_practice/pulls).

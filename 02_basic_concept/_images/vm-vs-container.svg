@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="316" viewBox="0 0 720 316" id="vm-vs-container" role="img" aria-labelledby="vm-vs-container-title vm-vs-container-desc">
-  <title id="vm-vs-container-title">虚拟机与容器：系统调用由哪个内核处理</title>
-  <desc id="vm-vs-container-desc">虚拟机中，应用 A 和应用 B 的系统调用分别由各自的客户机内核处理，再经过 Hypervisor 和宿主机系统到达硬件。容器中，应用 A 和应用 B 的系统调用都由同一个宿主机内核处理，直接到达硬件。</desc>
+  <title id="vm-vs-container-title">虛擬機器與容器：系統呼叫由哪個內核處理</title>
+  <desc id="vm-vs-container-desc">虛擬機器中，應用 A 和應用 B 的系統呼叫分別由各自的客戶機內核處理，再經過 Hypervisor 和宿主機系統到達硬體。容器中，應用 A 和應用 B 的系統呼叫都由同一個宿主機內核處理，直接到達硬體。</desc>
   <style>
     #vm-vs-container { max-width: 100%; height: auto }
     #vm-vs-container text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,48 +31,48 @@
   </defs>
   <rect width="720" height="316" fill="#FFFFFF"/>
   <rect class="p" x="8" y="8" width="344" height="300" rx="6"/>
-  <text class="c t" x="180" y="31">虚拟机</text>
+  <text class="c t" x="180" y="31">虛擬機器</text>
   <rect class="p" x="368" y="8" width="344" height="300" rx="6"/>
   <text class="c t" x="540" y="31">容器</text>
   <rect class="n d" x="20" y="42" width="154" height="126" rx="5"/>
   <rect class="n" x="30" y="49" width="134" height="30" rx="4"/>
-  <text class="c" x="97" y="69">应用 A</text>
+  <text class="c" x="97" y="69">應用 A</text>
   <path class="e" d="M97 79L97 114" marker-end="url(#vm-vs-container-a)"/>
   <rect x="67" y="85.5" width="60" height="19" fill="#FFFFFF"/>
-  <text class="c g" x="97" y="99.5">系统调用</text>
+  <text class="c g" x="97" y="99.5">系統呼叫</text>
   <rect class="b" x="30" y="115" width="134" height="46" rx="4"/>
-  <text class="c t" x="97" y="143">客户机内核 A</text>
+  <text class="c t" x="97" y="143">客戶機內核 A</text>
   <path class="e" d="M97 168L97 196" marker-end="url(#vm-vs-container-a)"/>
   <rect class="n d" x="186" y="42" width="154" height="126" rx="5"/>
   <rect class="n" x="196" y="49" width="134" height="30" rx="4"/>
-  <text class="c" x="263" y="69">应用 B</text>
+  <text class="c" x="263" y="69">應用 B</text>
   <path class="e" d="M263 79L263 114" marker-end="url(#vm-vs-container-a)"/>
   <rect x="233" y="85.5" width="60" height="19" fill="#FFFFFF"/>
-  <text class="c g" x="263" y="99.5">系统调用</text>
+  <text class="c g" x="263" y="99.5">系統呼叫</text>
   <rect class="b" x="196" y="115" width="134" height="46" rx="4"/>
-  <text class="c t" x="263" y="143">客户机内核 B</text>
+  <text class="c t" x="263" y="143">客戶機內核 B</text>
   <path class="e" d="M263 168L263 196" marker-end="url(#vm-vs-container-a)"/>
   <rect class="n" x="20" y="197" width="320" height="46" rx="4"/>
-  <text class="c" x="180" y="225">Hypervisor 和宿主机系统</text>
+  <text class="c" x="180" y="225">Hypervisor 和宿主機系統</text>
   <path class="e" d="M180 243L180 262" marker-end="url(#vm-vs-container-a)"/>
   <rect class="n" x="20" y="263" width="320" height="34" rx="4"/>
-  <text class="c" x="180" y="285">硬件</text>
+  <text class="c" x="180" y="285">硬體</text>
   <rect class="n d" x="380" y="42" width="154" height="44" rx="5"/>
   <rect class="n" x="390" y="49" width="134" height="30" rx="4"/>
-  <text class="c" x="457" y="69">应用 A</text>
+  <text class="c" x="457" y="69">應用 A</text>
   <path class="e" d="M457 86L457 178" marker-end="url(#vm-vs-container-a)"/>
   <rect x="427" y="122.5" width="60" height="19" fill="#F7F8FA"/>
-  <text class="c g" x="457" y="136.5">系统调用</text>
+  <text class="c g" x="457" y="136.5">系統呼叫</text>
   <rect class="n d" x="546" y="42" width="154" height="44" rx="5"/>
   <rect class="n" x="556" y="49" width="134" height="30" rx="4"/>
-  <text class="c" x="623" y="69">应用 B</text>
+  <text class="c" x="623" y="69">應用 B</text>
   <path class="e" d="M623 86L623 178" marker-end="url(#vm-vs-container-a)"/>
   <rect x="593" y="122.5" width="60" height="19" fill="#F7F8FA"/>
-  <text class="c g" x="623" y="136.5">系统调用</text>
+  <text class="c g" x="623" y="136.5">系統呼叫</text>
   <rect class="b" x="380" y="180" width="320" height="60" rx="4"/>
-  <text class="c t" x="540" y="205.5">宿主机内核</text>
-  <text class="c s" x="540" y="224.5">两个容器共用</text>
+  <text class="c t" x="540" y="205.5">宿主機內核</text>
+  <text class="c s" x="540" y="224.5">兩個容器共用</text>
   <path class="e" d="M540 240L540 262" marker-end="url(#vm-vs-container-a)"/>
   <rect class="n" x="380" y="263" width="320" height="34" rx="4"/>
-  <text class="c" x="540" y="285">硬件</text>
+  <text class="c" x="540" y="285">硬體</text>
 </svg>

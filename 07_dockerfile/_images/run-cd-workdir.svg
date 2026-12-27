@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="296" viewBox="0 0 720 296" id="f-run-cd-workdir" role="img" aria-labelledby="f-run-cd-workdir-title f-run-cd-workdir-desc">
-  <title id="f-run-cd-workdir-title">cd 只影响当前 RUN 的 Shell 进程</title>
-  <desc id="f-run-cd-workdir-desc">第一条 RUN 启动 Shell，切换到 /app 后进程结束，提交的镜像层没有文件变化。第二条 RUN 启动新的 Shell，工作目录仍是 /，因此文件写到 /world.txt。</desc>
+  <title id="f-run-cd-workdir-title">cd 只影響當前 RUN 的 Shell 行程</title>
+  <desc id="f-run-cd-workdir-desc">第一條 RUN 啟動 Shell，切換到 /app 後行程結束，提交的鏡像層沒有檔案變化。第二條 RUN 啟動新的 Shell，工作目錄仍是 /，因此文件寫到 /world.txt。</desc>
   <style>
     #f-run-cd-workdir { max-width: 100%; height: auto }
     #f-run-cd-workdir text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,35 +31,35 @@
     <marker id="f-run-cd-workdir-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
   <rect width="720" height="296" fill="#FFFFFF"/>
-  <text class="c t" x="276" y="28">Shell 进程</text>
-  <text class="c t" x="606" y="28">提交的镜像层</text>
+  <text class="c t" x="276" y="28">Shell 行程</text>
+  <text class="c t" x="606" y="28">提交的鏡像層</text>
   <rect class="p" x="14" y="42" width="692" height="114" rx="7"/>
   <rect class="p" x="14" y="170" width="692" height="114" rx="7"/>
   <text class="t mo" x="28" y="66">RUN cd /app</text>
   <text class="t mo" x="28" y="194">RUN echo "hello" &gt; world.txt</text>
   <rect class="n" x="28" y="82" width="140" height="48" rx="5"/>
-  <text class="c s" x="98" y="101.5">启动 Shell</text>
-  <text class="c g" x="98" y="120.5">工作目录 /</text>
+  <text class="c s" x="98" y="101.5">啟動 Shell</text>
+  <text class="c g" x="98" y="120.5">工作目錄 /</text>
   <rect class="n" x="198" y="82" width="140" height="48" rx="5"/>
   <text class="c s" x="268" y="101.5">cd /app</text>
-  <text class="c g" x="268" y="120.5">工作目录 /app</text>
+  <text class="c g" x="268" y="120.5">工作目錄 /app</text>
   <path class="e" d="M168 106L198 106" marker-end="url(#f-run-cd-workdir-a)"/>
   <rect class="n d" x="368" y="82" width="108" height="48" rx="5"/>
-  <text class="c s" x="422" y="101.5">进程结束</text>
-  <text class="c g" x="422" y="120.5">工作目录丢弃</text>
+  <text class="c s" x="422" y="101.5">行程結束</text>
+  <text class="c g" x="422" y="120.5">工作目錄丟棄</text>
   <path class="e" d="M338 106L368 106" marker-end="url(#f-run-cd-workdir-a)"/>
   <rect class="n" x="520" y="82" width="172" height="48" rx="5"/>
-  <text class="c s" x="606" y="111">没有文件变化</text>
+  <text class="c s" x="606" y="111">沒有檔案變化</text>
   <path class="e" d="M476 106L520 106" marker-end="url(#f-run-cd-workdir-a)"/>
   <rect class="b" x="28" y="210" width="140" height="48" rx="5"/>
-  <text class="c s" x="98" y="229.5">启动新的 Shell</text>
-  <text class="c g" x="98" y="248.5">工作目录仍为 /</text>
+  <text class="c s" x="98" y="229.5">啟動新的 Shell</text>
+  <text class="c g" x="98" y="248.5">工作目錄仍為 /</text>
   <rect class="n" x="198" y="210" width="140" height="48" rx="5"/>
-  <text class="c s" x="268" y="229.5">写入 world.txt</text>
-  <text class="c g" x="268" y="248.5">写到当前目录 /</text>
+  <text class="c s" x="268" y="229.5">寫入 world.txt</text>
+  <text class="c g" x="268" y="248.5">寫到當前目錄 /</text>
   <path class="e" d="M168 234L198 234" marker-end="url(#f-run-cd-workdir-a)"/>
   <rect class="n d" x="368" y="210" width="108" height="48" rx="5"/>
-  <text class="c s" x="422" y="239">进程结束</text>
+  <text class="c s" x="422" y="239">行程結束</text>
   <path class="e" d="M338 234L368 234" marker-end="url(#f-run-cd-workdir-a)"/>
   <rect class="x" x="520" y="210" width="172" height="48" rx="5"/>
   <text class="c t mo" x="606" y="229.5">/world.txt</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" id="f-entrypoint-args" role="img" aria-labelledby="f-entrypoint-args-title f-entrypoint-args-desc">
-  <title id="f-entrypoint-args-title">docker run 的参数追加到 ENTRYPOINT 之后</title>
-  <desc id="f-entrypoint-args-desc">镜像的 ENTRYPOINT 是 curl -s http://myip.ipip.net，docker run myip -i 的 -i 追加在它之后，合成容器主进程的命令行。</desc>
+  <title id="f-entrypoint-args-title">docker run 的參數追加到 ENTRYPOINT 之後</title>
+  <desc id="f-entrypoint-args-desc">鏡像的 ENTRYPOINT 是 curl -s http://myip.ipip.net，docker run myip -i 的 -i 追加在它之後，合成容器主行程的命令列。</desc>
   <style>
     #f-entrypoint-args { max-width: 100%; height: auto }
     #f-entrypoint-args text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,9 +32,9 @@
   </defs>
   <rect width="720" height="262" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="404" height="104" rx="7"/>
-  <text class="t" x="28" y="36">镜像：ENTRYPOINT</text>
+  <text class="t" x="28" y="36">鏡像：ENTRYPOINT</text>
   <rect class="p" x="432" y="12" width="274" height="104" rx="7"/>
-  <text class="t" x="446" y="36">docker run：镜像名之后的内容</text>
+  <text class="t" x="446" y="36">docker run：鏡像名之後的內容</text>
   <rect class="n" x="30" y="48" width="48.4" height="28" rx="4"/>
   <text class="c s mo" x="54.2" y="67">curl</text>
   <rect class="n" x="84.4" y="48" width="33.2" height="28" rx="4"/>
@@ -43,10 +43,10 @@
   <text class="c s mo" x="208.6" y="67">http://myip.ipip.net</text>
   <rect class="b" x="448" y="48" width="33.2" height="28" rx="4"/>
   <text class="c s mo" x="464.6" y="67">-i</text>
-  <text class="g" x="30" y="102">固定的入口程序和参数</text>
+  <text class="g" x="30" y="102">固定的入口程式和參數</text>
   <text class="g" x="448" y="102">docker run myip -i</text>
   <rect class="p" x="14" y="168" width="692" height="84" rx="7"/>
-  <text class="t" x="30" y="238">容器的主进程</text>
+  <text class="t" x="30" y="238">容器的主行程</text>
   <rect class="n" x="30" y="186" width="48.4" height="28" rx="4"/>
   <text class="c s mo" x="54.2" y="205">curl</text>
   <rect class="n" x="84.4" y="186" width="33.2" height="28" rx="4"/>

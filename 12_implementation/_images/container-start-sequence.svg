@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="498" viewBox="0 0 720 498" id="f-container-start-sequence" role="img" aria-labelledby="f-container-start-sequence-title f-container-start-sequence-desc">
-  <title id="f-container-start-sequence-title">容器启动时各组件的动作顺序</title>
-  <desc id="f-container-start-sequence-desc">以 docker run -d nginx:1.30-alpine 为例，自上而下为时间顺序。CLI、dockerd 和 containerd 已在运行；shim、runc 和 nginx 进程依次创建。runc 启动 nginx 后退出，shim 继续维持 I/O 并监控退出。</desc>
+  <title id="f-container-start-sequence-title">容器啟動時各元件的動作順序</title>
+  <desc id="f-container-start-sequence-desc">以 docker run -d nginx:1.30-alpine 為例，自上而下為時間順序。CLI、dockerd 和 containerd 已在執行；shim、runc 和 nginx 行程依次建立。runc 啟動 nginx 後退出，shim 繼續維持 I/O 並監控退出。</desc>
   <style>
     #f-container-start-sequence { max-width: 100%; height: auto }
     #f-container-start-sequence text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -52,31 +52,31 @@
   <path class="e" d="M60 82L186 82" marker-end="url(#f-container-start-sequence-a)"/>
   <circle class="n" cx="93.96" cy="68" r="10"/>
   <text class="c g" x="93.96" y="72.5">1</text>
-  <text class="s" x="108.96" y="73">API 请求</text>
+  <text class="s" x="108.96" y="73">API 請求</text>
   <rect class="n" x="104" y="98" width="164" height="48" rx="4"/>
   <circle class="n" cx="120" cy="122" r="10"/>
   <text class="c g" x="120" y="126.5">2</text>
-  <text class="s" x="136" y="126.5">准备文件系统和网络</text>
+  <text class="s" x="136" y="126.5">準備檔案系統和網路</text>
   <path class="e" d="M186 180L320 180" marker-end="url(#f-container-start-sequence-a)"/>
-  <text class="c s" x="253" y="172">OCI 配置（gRPC）</text>
+  <text class="c s" x="253" y="172">OCI 組態（gRPC）</text>
   <rect class="n" x="245" y="192" width="150" height="30" rx="4"/>
   <circle class="n" cx="261" cy="207" r="10"/>
   <text class="c g" x="261" y="211.5">3</text>
-  <text class="s" x="277" y="212">创建 OCI Bundle</text>
+  <text class="s" x="277" y="212">建立 OCI Bundle</text>
   <path class="e" d="M320 248L400 248" marker-end="url(#f-container-start-sequence-a)"/>
   <circle class="n" cx="347" cy="235" r="10"/>
   <text class="c g" x="347" y="239.5">4</text>
-  <text class="s" x="362" y="240">启动</text>
+  <text class="s" x="362" y="240">啟動</text>
   <path class="e" d="M446 296L514 296" marker-end="url(#f-container-start-sequence-a)"/>
   <circle class="n" cx="466" cy="283" r="10"/>
   <text class="c g" x="466" y="287.5">5</text>
-  <text class="s" x="481" y="288">调用</text>
+  <text class="s" x="481" y="288">呼叫</text>
   <rect class="n" x="460" y="330" width="192" height="30" rx="4"/>
   <circle class="n" cx="476" cy="345" r="10"/>
   <text class="c g" x="476" y="349.5">6</text>
-  <text class="s" x="492" y="350">创建命名空间和 cgroup</text>
+  <text class="s" x="492" y="350">建立命名空間和 cgroup</text>
   <path class="e" d="M556 390L614 390" marker-end="url(#f-container-start-sequence-a)"/>
-  <text class="c s" x="586" y="383">启动</text>
+  <text class="c s" x="586" y="383">啟動</text>
   <path d="M550 418L562 430M550 430L562 418" style="stroke:#8D8D8D;stroke-width:2;fill:none"/>
   <circle class="n" cx="488" cy="424" r="10"/>
   <text class="c g" x="488" y="428.5">7</text>
@@ -84,5 +84,5 @@
   <path class="e" d="M446 464L660 464" marker-start="url(#f-container-start-sequence-a)" marker-end="url(#f-container-start-sequence-a)"/>
   <circle class="n" cx="494.46" cy="450" r="10"/>
   <text class="c g" x="494.46" y="454.5">8</text>
-  <text class="s" x="509.46" y="455">维持 I/O，监控退出</text>
+  <text class="s" x="509.46" y="455">維持 I/O，監控退出</text>
 </svg>

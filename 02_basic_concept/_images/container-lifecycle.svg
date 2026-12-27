@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" id="container-lifecycle" role="img" aria-labelledby="container-lifecycle-title container-lifecycle-desc">
-  <title id="container-lifecycle-title">容器生命周期状态流转图</title>
-  <desc id="container-lifecycle-desc">docker create 创建容器，docker start 使其运行，docker run 一次完成这两步。运行中的容器可以用 docker pause 暂停、用 docker unpause 恢复；执行 docker stop、docker kill 或主进程退出后停止，可用 docker start 再次启动。已创建和已停止的容器用 docker rm 删除，运行中和已暂停的容器需要 docker rm -f。</desc>
+  <title id="container-lifecycle-title">容器生命週期狀態流轉圖</title>
+  <desc id="container-lifecycle-desc">docker create 建立容器，docker start 使其執行，docker run 一次完成這兩步。執行中的容器可以用 docker pause 暫停、用 docker unpause 恢復；執行 docker stop、docker kill 或主行程退出後停止，可用 docker start 再次啟動。已建立和已停止的容器用 docker rm 刪除，執行中和已暫停的容器需要 docker rm -f。</desc>
   <style>
     #container-lifecycle { max-width: 100%; height: auto }
     #container-lifecycle text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -38,22 +38,22 @@
   <text class="c mo" x="160" y="50.5">docker run</text>
   <path class="e" d="M278 164L278 52Q278 46 284 46L666 46Q672 46 672 52L672 164" marker-end="url(#container-lifecycle-a)"/>
   <rect x="350" y="36.5" width="250" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="475" y="50.5">docker stop、docker kill 或主进程退出</text>
+  <text class="c s" x="475" y="50.5">docker stop、docker kill 或主行程退出</text>
   <path class="e" d="M636 164L636 106Q636 100 630 100L328 100Q322 100 322 106L322 164" marker-end="url(#container-lifecycle-a)"/>
   <rect x="427" y="90.5" width="104" height="19" fill="#FFFFFF"/>
   <text class="c mo" x="479" y="104.5">docker start</text>
   <rect class="n" x="8" y="164" width="112" height="52" rx="8"/>
-  <text class="c t" x="64" y="185.5">已创建</text>
+  <text class="c t" x="64" y="185.5">已建立</text>
   <text class="c g" x="64" y="204.5">Created</text>
   <rect class="k" x="232" y="164" width="116" height="52" rx="8"/>
-  <text class="c t" x="290" y="185.5">运行中</text>
+  <text class="c t" x="290" y="185.5">執行中</text>
   <text class="c g" x="290" y="204.5">Running</text>
   <rect class="n" x="474" y="164" width="100" height="52" rx="8"/>
-  <text class="c t" x="524" y="185.5">已暂停</text>
+  <text class="c t" x="524" y="185.5">已暫停</text>
   <text class="c g" x="524" y="204.5">Paused</text>
   <rect class="n" x="596" y="164" width="116" height="52" rx="8"/>
   <text class="c t" x="654" y="185.5">已停止</text>
-  <text class="c g" x="654" y="204.5">显示为 Exited</text>
+  <text class="c g" x="654" y="204.5">顯示為 Exited</text>
   <path class="e" d="M120 190L231 190" marker-end="url(#container-lifecycle-a)"/>
   <text class="c mo" x="176" y="182">docker start</text>
   <path class="e" d="M348 179L473 179" marker-end="url(#container-lifecycle-a)"/>
@@ -73,5 +73,5 @@
   <rect x="614" y="248.5" width="80" height="19" fill="#FFFFFF"/>
   <text class="c mo" x="654" y="262.5">docker rm</text>
   <rect class="m" x="8" y="304" width="704" height="38" rx="8"/>
-  <text class="c t" x="360" y="328">已删除</text>
+  <text class="c t" x="360" y="328">已刪除</text>
 </svg>

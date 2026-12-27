@@ -1,28 +1,28 @@
-## 本章小结
+## 本章小結
 
-| 平台 | 推荐方式 | 说明 |
+| 平台 | 推薦方式 | 說明 |
 |------|---------|------|
-| **Ubuntu/Debian** | Docker 官方 APT 仓库 | 先卸载发行版自带的冲突软件包 |
-| **Fedora、CentOS Stream、Rocky Linux、AlmaLinux** | Docker 官方 RPM 仓库 | 各发行版使用不同的仓库地址，安装后需手动启动服务 |
-| **Raspberry Pi** | Docker 的 Debian 仓库 | 64 位系统使用 `arm64`，ARMv7 的 32 位系统使用 `armhf` |
-| **离线环境** | 本地 RPM 包或本地仓库 | 联网机器与目标机的发行版、版本和架构须一致 |
-| **macOS** | Docker Desktop | 规模较大的企业和政府机构需付费订阅 |
-| **Windows 10/11** | Docker Desktop（默认使用 WSL 2） | 许可条件与 macOS 版相同 |
+| **Ubuntu/Debian** | Docker 官方 APT 倉庫 | 先卸載發行版自帶的衝突軟體套件 |
+| **Fedora、CentOS Stream、Rocky Linux、AlmaLinux** | Docker 官方 RPM 倉庫 | 各發行版使用不同的倉庫地址，安裝後需手動啟動服務 |
+| **Raspberry Pi** | Docker 的 Debian 倉庫 | 64 位系統使用 `arm64`，ARMv7 的 32 位系統使用 `armhf` |
+| **離線環境** | 本地 RPM 包或本地倉庫 | 聯網機器與目標機的發行版、版本和架構須一致 |
+| **macOS** | Docker Desktop | 規模較大的企業和政府機構需付費訂閱 |
+| **Windows 10/11** | Docker Desktop（預設使用 WSL 2） | 許可條件與 macOS 版相同 |
 
-Linux 上发布的容器端口会绕过 `ufw` 和 `firewalld` 的规则，`docker` 用户组的权限等同于 `root`，在服务器上安装时都要加以限制。
+Linux 上發布的容器連接埠會繞過 `ufw` 和 `firewalld` 的規則，`docker` 使用者組的權限等同於 `root`，在伺服器上安裝時都要加以限制。
 
-### 安装后验证
+### 安裝後驗證
 
 ```bash
 $ docker version
 $ docker run --rm hello-world
 ```
 
-### 延伸阅读
+### 延伸閱讀
 
-- [镜像加速器](3.9_mirror.md)：解决国内拉取镜像慢的问题
-- [开启实验特性](3.10_experimental.md)：启用守护进程的实验特性
-- [Docker Hub](../06_repository/6.1_dockerhub.md)：官方镜像仓库
+- [鏡像加速器](3.9_mirror.md)：解決國內拉取鏡像慢的問題
+- [開啟實驗特性](3.10_experimental.md)：啟用守護行程的實驗特性
+- [Docker Hub](../06_repository/6.1_dockerhub.md)：官方鏡像倉庫
 ---
 
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。
+> 📝 **發現錯誤或有改進建議？** 歡迎提交 [Issue](https://github.com/doggy8088/docker_practice/issues) 或 [PR](https://github.com/doggy8088/docker_practice/pulls)。

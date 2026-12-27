@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="f-network-isolation" role="img" aria-labelledby="f-network-isolation-title f-network-isolation-desc">
-  <title id="f-network-isolation-title">用两个网络隔离前端与数据库</title>
-  <desc id="f-network-isolation-desc">负载均衡器和两台 Web 服务器只在 frontend 网络，数据库和 Redis 只在 backend 网络，API 服务器同时连接两个网络，是唯一的通路。Web 服务器无法直接访问数据库。</desc>
+  <title id="f-network-isolation-title">用兩個網路隔離前端與資料庫</title>
+  <desc id="f-network-isolation-desc">負載平衡器和兩台 Web 伺服器只在 frontend 網路，資料庫和 Redis 只在 backend 網路，API 伺服器同時連線兩個網路，是唯一的通路。Web 伺服器無法直接存取資料庫。</desc>
   <style>
     #f-network-isolation { max-width: 100%; height: auto }
     #f-network-isolation text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,22 +32,22 @@
   </defs>
   <rect width="720" height="276" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="400" height="198" rx="7"/>
-  <text class="t" x="28" y="36">frontend 网络</text>
+  <text class="t" x="28" y="36">frontend 網路</text>
   <rect class="p" x="442" y="12" width="264" height="198" rx="7"/>
-  <text class="r t" x="692" y="36">backend 网络</text>
+  <text class="r t" x="692" y="36">backend 網路</text>
   <rect class="n" x="28" y="100" width="112" height="48" rx="5"/>
-  <text class="c t" x="84" y="129">负载均衡器</text>
+  <text class="c t" x="84" y="129">負載平衡器</text>
   <rect class="n" x="192" y="60" width="106" height="46" rx="5"/>
-  <text class="c t" x="245" y="88">Web 服务器 1</text>
+  <text class="c t" x="245" y="88">Web 伺服器 1</text>
   <rect class="n" x="192" y="142" width="106" height="46" rx="5"/>
-  <text class="c t" x="245" y="170">Web 服务器 2</text>
+  <text class="c t" x="245" y="170">Web 伺服器 2</text>
   <rect class="k" x="352" y="86" width="152" height="76" rx="5"/>
-  <text class="c t" x="428" y="119.5">API 服务器</text>
-  <text class="c g" x="428" y="138.5">同时连接两个网络</text>
+  <text class="c t" x="428" y="119.5">API 伺服器</text>
+  <text class="c g" x="428" y="138.5">同時連線兩個網路</text>
   <rect class="n" x="572" y="142" width="120" height="46" rx="5"/>
-  <text class="c t" x="632" y="170">数据库</text>
+  <text class="c t" x="632" y="170">資料庫</text>
   <rect class="n" x="572" y="60" width="120" height="46" rx="5"/>
-  <text class="c t" x="632" y="88">Redis 缓存</text>
+  <text class="c t" x="632" y="88">Redis 快取</text>
   <path class="e" d="M140 124L160 124Q166 124 166 118L166 89Q166 83 172 83L192 83" marker-end="url(#f-network-isolation-a)"/>
   <path class="e" d="M298 83L319 83Q325 83 325 89L325 118Q325 124 331 124L352 124" marker-end="url(#f-network-isolation-a)"/>
   <path class="e" d="M140 124L160 124Q166 124 166 130L166 159Q166 165 172 165L192 165" marker-end="url(#f-network-isolation-a)"/>
@@ -56,5 +56,5 @@
   <path class="e" d="M504 124L532 124Q538 124 538 118L538 89Q538 83 544 83L572 83" marker-end="url(#f-network-isolation-a)"/>
   <path class="e er d" d="M245 188L245 236Q245 242 251 242L626 242Q632 242 632 236L632 188" marker-end="url(#f-network-isolation-ar)"/>
   <rect x="333" y="232.5" width="210" height="19" fill="#FFFFFF"/>
-  <text class="c rd" x="438" y="246.5">没有共同的网络，不能直接访问</text>
+  <text class="c rd" x="438" y="246.5">沒有共同的網路，不能直接訪問</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" id="f-user-namespace" role="img" aria-labelledby="f-user-namespace-title f-user-namespace-desc">
-  <title id="f-user-namespace-title">用户命名空间把容器内的 UID 映射为宿主机上的另一组 UID</title>
-  <desc id="f-user-namespace-desc">容器内的 root（UID 0）映射为宿主机的 UID 100000，是非特权用户；daemon（UID 1）映射为 UID 100001。宿主机自己的 root 与容器内的 root 不是同一个用户。</desc>
+  <title id="f-user-namespace-title">使用者命名空間把容器內的 UID 對應為宿主機上的另一組 UID</title>
+  <desc id="f-user-namespace-desc">容器內的 root（UID 0）對應為宿主機的 UID 100000，是非特權使用者；daemon（UID 1）對應為 UID 100001。宿主機自己的 root 與容器內的 root 不是同一個使用者。</desc>
   <style>
     #f-user-namespace { max-width: 100%; height: auto }
     #f-user-namespace text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,28 +32,28 @@
   </defs>
   <rect width="720" height="236" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="276" height="212" rx="7"/>
-  <text class="t" x="28" y="36">容器内</text>
+  <text class="t" x="28" y="36">容器內</text>
   <rect class="p" x="430" y="12" width="276" height="212" rx="7"/>
-  <text class="t" x="444" y="36">宿主机</text>
+  <text class="t" x="444" y="36">宿主機</text>
   <rect class="n d" x="444" y="48" width="248" height="46" rx="5"/>
   <text class="c t" x="568" y="66.5">UID 0</text>
-  <text class="c g" x="568" y="85.5">宿主机的 root，不在映射范围内</text>
+  <text class="c g" x="568" y="85.5">宿主機的 root，不在對應範圍內</text>
   <rect class="b" x="28" y="106" width="248" height="46" rx="5"/>
   <text class="c t" x="152" y="124.5">UID 0</text>
   <text class="c g" x="152" y="143.5">root</text>
   <rect class="b" x="444" y="106" width="248" height="46" rx="5"/>
   <text class="c t" x="568" y="124.5">UID 100000</text>
-  <text class="c g" x="568" y="143.5">非特权用户</text>
+  <text class="c g" x="568" y="143.5">非特權使用者</text>
   <path class="e eb" d="M276 129L444 129" marker-end="url(#f-user-namespace-ab)"/>
   <rect x="342" y="119.5" width="36" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="360" y="133.5">映射</text>
+  <text class="c s" x="360" y="133.5">對應</text>
   <rect class="n" x="28" y="164" width="248" height="46" rx="5"/>
   <text class="c t" x="152" y="182.5">UID 1</text>
   <text class="c g" x="152" y="201.5">daemon</text>
   <rect class="n" x="444" y="164" width="248" height="46" rx="5"/>
   <text class="c t" x="568" y="182.5">UID 100001</text>
-  <text class="c g" x="568" y="201.5">非特权用户</text>
+  <text class="c g" x="568" y="201.5">非特權使用者</text>
   <path class="e" d="M276 187L444 187" marker-end="url(#f-user-namespace-a)"/>
   <rect x="342" y="177.5" width="36" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="360" y="191.5">映射</text>
+  <text class="c s" x="360" y="191.5">對應</text>
 </svg>

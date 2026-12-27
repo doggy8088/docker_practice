@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="302" viewBox="0 0 720 302" id="f-copy-on-write" role="img" aria-labelledby="f-copy-on-write-title f-copy-on-write-desc">
-  <title id="f-copy-on-write-title">修改只读层中的文件时，先复制到容器层</title>
-  <desc id="f-copy-on-write-desc">修改前，容器读取的是镜像层中的 nginx.conf。修改时，整个文件先复制到容器层，再在容器层修改，之后读取的都是容器层的版本。镜像层的原文件仍在，但被遮蔽。</desc>
+  <title id="f-copy-on-write-title">修改唯讀層中的文件時，先複製到容器層</title>
+  <desc id="f-copy-on-write-desc">修改前，容器讀取的是鏡像層中的 nginx.conf。修改時，整個文件先複製到容器層，再在容器層修改，之後讀取的都是容器層的版本。鏡像層的原文件仍在，但被遮蔽。</desc>
   <style>
     #f-copy-on-write { max-width: 100%; height: auto }
     #f-copy-on-write text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -34,24 +34,24 @@
   <rect class="p" x="14" y="12" width="300" height="278" rx="7"/>
   <text class="t" x="28" y="36">修改前</text>
   <rect class="p" x="326" y="12" width="380" height="278" rx="7"/>
-  <text class="t" x="340" y="36">修改时和修改后</text>
+  <text class="t" x="340" y="36">修改時和修改後</text>
   <rect class="n" x="114" y="48" width="184" height="32" rx="16"/>
-  <text class="c s" x="206" y="69">容器读取</text>
+  <text class="c s" x="206" y="69">容器讀取</text>
   <rect class="n d" x="114" y="116" width="184" height="54" rx="5"/>
-  <text class="c g" x="206" y="148">没有这个文件</text>
+  <text class="c g" x="206" y="148">沒有這個文件</text>
   <rect class="n" x="114" y="220" width="184" height="54" rx="5"/>
   <text class="c t mo" x="206" y="242.5">/etc/nginx/nginx.conf</text>
   <text class="c g" x="206" y="261.5">原文件</text>
-  <text class="t" x="28" y="139">容器层</text>
-  <text class="g" x="28" y="157">读写</text>
-  <text class="t" x="28" y="243">镜像层</text>
-  <text class="g" x="28" y="261">只读</text>
+  <text class="t" x="28" y="139">容器層</text>
+  <text class="g" x="28" y="157">讀寫</text>
+  <text class="t" x="28" y="243">鏡像層</text>
+  <text class="g" x="28" y="261">唯讀</text>
   <path class="e" d="M276 220L276 80" marker-end="url(#f-copy-on-write-a)"/>
   <rect class="n" x="500" y="48" width="184" height="32" rx="16"/>
-  <text class="c s" x="592" y="69">容器读取</text>
+  <text class="c s" x="592" y="69">容器讀取</text>
   <rect class="b" x="500" y="116" width="184" height="54" rx="5"/>
   <text class="c t mo" x="592" y="138.5">/etc/nginx/nginx.conf</text>
-  <text class="c g" x="592" y="157.5">修改后的版本</text>
+  <text class="c g" x="592" y="157.5">修改後的版本</text>
   <rect class="n d" x="500" y="220" width="184" height="54" rx="5"/>
   <text class="c t mo" x="592" y="242.5">/etc/nginx/nginx.conf</text>
   <text class="c g" x="592" y="261.5">原文件仍在，但被遮蔽</text>
@@ -59,11 +59,11 @@
   <path class="e eb" d="M592 116L592 80" marker-end="url(#f-copy-on-write-ab)"/>
   <circle class="n" cx="352" cy="195" r="10"/>
   <text class="c g" x="352" y="199.5">1</text>
-  <text class="s" x="370" y="200">复制整个文件</text>
+  <text class="s" x="370" y="200">複製整個文件</text>
   <circle class="n" cx="352" cy="143" r="10"/>
   <text class="c g" x="352" y="147.5">2</text>
-  <text class="s" x="370" y="148">在容器层修改</text>
+  <text class="s" x="370" y="148">在容器層修改</text>
   <circle class="n" cx="352" cy="98" r="10"/>
   <text class="c g" x="352" y="102.5">3</text>
-  <text class="s" x="370" y="103">读取修改后的版本</text>
+  <text class="s" x="370" y="103">讀取修改後的版本</text>
 </svg>

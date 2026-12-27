@@ -1,21 +1,21 @@
-## 本章小结
+## 本章小結
 
-本章介绍了 Docker Hub 的使用、用 Registry 搭建私有仓库，以及用 Nexus 3 统一管理镜像和软件包。
+本章介紹了 Docker Hub 的使用、用 Registry 搭建私有倉庫，以及用 Nexus 3 統一管理鏡像和軟體套件。
 
-| 主题 | 要点 |
+| 主題 | 要點 |
 |------|------|
-| **选择镜像** | 优先使用官方镜像 |
-| **拉取限制** | 匿名用户每 6 小时 100 次，Personal 账户每 6 小时 200 次 |
-| **账户安全** | 启用 2FA，用访问令牌登录，令牌通过标准输入传入 |
-| **自动化** | 可以使用 Webhooks；自动构建已弃用，改用 CI 构建并推送镜像 |
-| **本机实验** | `registry:3` 默认没有认证和 TLS，只绑定到 `127.0.0.1` |
-| **多机访问** | 为 Registry 配置 TLS 和 `htpasswd` 认证，客户端信任自建 CA |
-| **Nexus 3** | 启用 Docker Bearer Token Realm，按仓库授权，经 NGINX 提供 HTTPS |
+| **選擇鏡像** | 優先使用官方鏡像 |
+| **拉取限制** | 匿名使用者每 6 小時 100 次，Personal 帳戶每 6 小時 200 次 |
+| **帳戶安全** | 啟用 2FA，用訪問令牌登入，令牌通過標準輸入傳入 |
+| **自動化** | 可以使用 Webhooks；自動建構已棄用，改用 CI 建構並推送鏡像 |
+| **本機實驗** | `registry:3` 預設沒有認證和 TLS，只綁定到 `127.0.0.1` |
+| **多機訪問** | 為 Registry 組態 TLS 和 `htpasswd` 認證，客戶端信任自建 CA |
+| **Nexus 3** | 啟用 Docker Bearer Token Realm，按倉庫授權，經 NGINX 提供 HTTPS |
 
-### 延伸阅读
+### 延伸閱讀
 
-- [镜像加速器](../03_install/3.9_mirror.md)：加速下载
-- [获取镜像](../04_image/4.1_pull.md)：标签与摘要的用法
+- [鏡像加速器](../03_install/3.9_mirror.md)：加速下載
+- [獲取鏡像](../04_image/4.1_pull.md)：標記與摘要的用法
 ---
 
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。
+> 📝 **發現錯誤或有改進建議？** 歡迎提交 [Issue](https://github.com/doggy8088/docker_practice/issues) 或 [PR](https://github.com/doggy8088/docker_practice/pulls)。
