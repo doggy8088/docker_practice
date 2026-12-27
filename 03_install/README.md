@@ -1,36 +1,36 @@
-# 第三章 安装 Docker
+# 第三章 安裝 Docker
 
-本章介绍如何在 Linux、macOS 和 Windows 10/11 上安装 Docker。各平台的完整说明见 Docker 官方[安装指南](https://docs.docker.com/get-started/get-docker/)。
+本章介紹如何在 Linux、macOS 和 Windows 10/11 上安裝 Docker。各平台的完整說明見 Docker 官方[安裝指南](https://docs.docker.com/get-started/get-docker/)。
 
-Docker Engine 有 `stable` 和 `test` 两个更新频道。`test` 频道包含预发布版本，`test.docker.com` 脚本默认使用该频道，只应在测试环境中使用。
+Docker Engine 有 `stable` 和 `test` 兩個更新頻道。`test` 頻道包含預發布版本，`test.docker.com` 指令碼預設使用該頻道，只應在測試環境中使用。
 
-## 安装方式选择指南
+## 安裝方式選擇指南
 
-### 生产环境 vs 开发环境
+### 正式環境 vs 開發環境
 
-**生产服务器**从 Docker 官方 APT 或 RPM 仓库安装，便于固定版本，并通过包管理器获取安全更新。升级前先在测试环境验证。Docker Engine 由 Moby 项目维护者和社区支持，Docker 公司[不为它提供技术支持](https://docs.docker.com/engine/install/#support)。
+**生產伺服器**從 Docker 官方 APT 或 RPM 倉庫安裝，便於固定版本，並通過套件管理器獲取安全更新。升級前先在測試環境驗證。Docker Engine 由 Moby 專案維護者和社群支援，Docker 公司[不為它提供技術支援](https://docs.docker.com/engine/install/#support)。
 
-**开发环境**按操作系统选择：
+**開發環境**按作業系統選擇：
 
-- Linux 同样优先使用官方仓库，一次性测试环境可以使用 `get.docker.com` 脚本；
-- macOS 和 Windows 使用 Docker Desktop，规模较大的企业和政府机构需要付费订阅。
+- Linux 同樣優先使用官方倉庫，一次性測試環境可以使用 `get.docker.com` 指令碼；
+- macOS 和 Windows 使用 Docker Desktop，規模較大的企業和政府機構需要付費訂閱。
 
-### 国内用户的网络优化建议
+### 國內使用者的網路最佳化建議
 
-安装软件包和拉取镜像使用不同的服务器，需要分别配置：
+安裝軟體套件和拉取鏡像使用不同的伺服器，需要分別組態：
 
-- **安装软件包**：访问 `download.docker.com` 较慢时，可以改用[清华大学](https://mirrors.tuna.tsinghua.edu.cn/help/docker-ce/)、腾讯云（`https://mirrors.cloud.tencent.com/docker-ce`）等软件源镜像，把后文命令中的 `https://download.docker.com` 换成镜像地址。使用 RPM 仓库时，还要替换 `/etc/yum.repos.d/docker-ce.repo` 中的地址。各镜像覆盖的发行版和同步进度不同，安装前先确认其中有所需版本。
-- **拉取镜像**：安装完成后，按 [3.9 镜像加速器](3.9_mirror.md)配置。
+- **安裝軟體套件**：訪問 `download.docker.com` 較慢時，可以改用[清華大學](https://mirrors.tuna.tsinghua.edu.cn/help/docker-ce/)、騰訊雲（`https://mirrors.cloud.tencent.com/docker-ce`）等軟體源鏡像，把後文命令中的 `https://download.docker.com` 換成鏡像地址。使用 RPM 倉庫時，還要替換 `/etc/yum.repos.d/docker-ce.repo` 中的地址。各鏡像覆蓋的發行版和同步進度不同，安裝前先確認其中有所需版本。
+- **拉取鏡像**：安裝完成後，按 [3.9 鏡像加速器](3.9_mirror.md)組態。
 
-## 详细安装指南
+## 詳細安裝指南
 
 * [Ubuntu](3.1_ubuntu.md)
 * [Debian](3.2_debian.md)
 * [Fedora](3.3_fedora.md)
 * [CentOS](3.4_centos.md)（含 Rocky Linux、AlmaLinux）
 * [Raspberry Pi](3.5_raspberry-pi.md)
-* [Linux 离线安装](3.6_offline.md)
+* [Linux 離線安裝](3.6_offline.md)
 * [macOS](3.7_mac.md)
 * [Windows 10/11](3.8_windows.md)
-* [镜像加速器](3.9_mirror.md)
-* [开启实验特性](3.10_experimental.md)
+* [鏡像加速器](3.9_mirror.md)
+* [開啟實驗特性](3.10_experimental.md)

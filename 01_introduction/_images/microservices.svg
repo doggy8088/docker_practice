@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" id="microservices" role="img" aria-labelledby="microservices-title microservices-desc">
-  <title id="microservices-title">微服务架构示例</title>
-  <desc id="microservices-desc">前端容器（Node.js）调用 API 容器（Python）。API 容器和 Worker 容器（Go）都访问 Redis 容器和 PostgreSQL 容器。API 负载高时可以单独增加实例。</desc>
+  <title id="microservices-title">微服務架構範例</title>
+  <desc id="microservices-desc">前端容器（Node.js）呼叫 API 容器（Python）。API 容器和 Worker 容器（Go）都訪問 Redis 容器和 PostgreSQL 容器。API 負載高時可以單獨增加實例。</desc>
   <style>
     #microservices { max-width: 100%; height: auto }
     #microservices text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -50,6 +50,6 @@
   <path class="e" d="M350 116L382 116Q388 116 388 122L388 160Q388 166 394 166L418 166" marker-end="url(#microservices-a)"/>
   <path class="e" d="M648 78L648 48Q648 42 642 42L558 42" marker-end="url(#microservices-a)"/>
   <path class="e" d="M648 130L648 160Q648 166 642 166L558 166" marker-end="url(#microservices-a)"/>
-  <text class="c g" x="280" y="154">负载高时单独增加实例</text>
-  <text class="c g" x="360" y="222">每个服务运行在自己的容器中，语言、依赖和发布时间互不影响</text>
+  <text class="c g" x="280" y="154">負載高時單獨增加實例</text>
+  <text class="c g" x="360" y="222">每個服務執行在自己的容器中，語言、依賴和發布時間互不影響</text>
 </svg>

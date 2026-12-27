@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" id="image-push-pull" role="img" aria-labelledby="image-push-pull-title image-push-pull-desc">
-  <title id="image-push-pull-title">镜像构建、推送与拉取流程</title>
-  <desc id="image-push-pull-desc">开发者机器用 docker build 构建镜像，用 docker push 推送到 Registry，只上传 Registry 中没有的层。Registry 存储镜像。生产服务器用 docker pull 请求镜像，Registry 返回本地缺少的层，生产服务器再用 docker run 运行容器。</desc>
+  <title id="image-push-pull-title">鏡像建構、推送與拉取流程</title>
+  <desc id="image-push-pull-desc">開發者機器用 docker build 建構鏡像，用 docker push 推送到 Registry，只上傳 Registry 中沒有的層。Registry 儲存鏡像。生產伺服器用 docker pull 請求鏡像，Registry 返回本地缺少的層，生產伺服器再用 docker run 執行容器。</desc>
   <style>
     #image-push-pull { max-width: 100%; height: auto }
     #image-push-pull text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,26 +32,26 @@
   <rect width="720" height="330" fill="#FFFFFF"/>
   <path d="M110 44V322" style="stroke:#C6C6C6;fill:none"/>
   <rect class="m" x="22" y="8" width="176" height="36" rx="5"/>
-  <text class="c t" x="110" y="31">开发者机器</text>
+  <text class="c t" x="110" y="31">開發者機器</text>
   <path d="M360 44V322" style="stroke:#C6C6C6;fill:none"/>
   <rect class="m" x="272" y="8" width="176" height="36" rx="5"/>
   <text class="c t" x="360" y="31">Registry</text>
   <path d="M610 44V322" style="stroke:#C6C6C6;fill:none"/>
   <rect class="m" x="522" y="8" width="176" height="36" rx="5"/>
-  <text class="c t" x="610" y="31">生产服务器</text>
+  <text class="c t" x="610" y="31">生產伺服器</text>
   <rect class="n" x="22" y="61" width="176" height="46" rx="5"/>
   <text class="c mo" x="110" y="81">docker build</text>
-  <text class="c g" x="110" y="99">构建镜像</text>
+  <text class="c g" x="110" y="99">建構鏡像</text>
   <path class="e" d="M110 146L358 146" marker-end="url(#image-push-pull-a)"/>
   <text class="c mo" x="235" y="138">docker push</text>
-  <text class="c g" x="235" y="163">上传 Registry 中没有的层</text>
+  <text class="c g" x="235" y="163">上傳 Registry 中沒有的層</text>
   <rect class="b" x="272" y="170" width="176" height="32" rx="5"/>
-  <text class="c" x="360" y="191">存储镜像</text>
+  <text class="c" x="360" y="191">儲存鏡像</text>
   <path class="e" d="M610 226L362 226" marker-end="url(#image-push-pull-a)"/>
   <text class="c mo" x="485" y="218">docker pull</text>
   <path class="e e d" d="M360 258L608 258" marker-end="url(#image-push-pull-a)"/>
-  <text class="c g" x="485" y="250">返回本地缺少的层</text>
+  <text class="c g" x="485" y="250">返回本地缺少的層</text>
   <rect class="n" x="522" y="271" width="176" height="46" rx="5"/>
   <text class="c mo" x="610" y="291">docker run</text>
-  <text class="c g" x="610" y="309">运行容器</text>
+  <text class="c g" x="610" y="309">執行容器</text>
 </svg>

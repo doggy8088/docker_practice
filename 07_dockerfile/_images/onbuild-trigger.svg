@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" id="f-onbuild-trigger" role="img" aria-labelledby="f-onbuild-trigger-title f-onbuild-trigger-desc">
-  <title id="f-onbuild-trigger-title">ONBUILD 指令只在直接子镜像中触发一次</title>
-  <desc id="f-onbuild-trigger-desc">构建镜像 A 时，ONBUILD 指令只登记为触发器，不执行；构建 FROM A 的镜像 B 时，先执行这些触发器，再执行 B 自己的指令；构建 FROM B 的镜像 C 时不再触发。</desc>
+  <title id="f-onbuild-trigger-title">ONBUILD 指令只在直接子鏡像中觸發一次</title>
+  <desc id="f-onbuild-trigger-desc">建構鏡像 A 時，ONBUILD 指令只登記為觸發器，不執行；建構 FROM A 的鏡像 B 時，先執行這些觸發器，再執行 B 自己的指令；建構 FROM B 的鏡像 C 時不再觸發。</desc>
   <style>
     #f-onbuild-trigger { max-width: 100%; height: auto }
     #f-onbuild-trigger text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,11 +32,11 @@
   </defs>
   <rect width="720" height="320" fill="#FFFFFF"/>
   <rect class="p" x="14" y="10" width="212" height="298" rx="7"/>
-  <text class="t" x="28" y="31">镜像 A</text>
+  <text class="t" x="28" y="31">鏡像 A</text>
   <rect class="p" x="254" y="10" width="212" height="298" rx="7"/>
-  <text class="t" x="268" y="31">镜像 B</text>
+  <text class="t" x="268" y="31">鏡像 B</text>
   <rect class="p" x="494" y="10" width="212" height="298" rx="7"/>
-  <text class="t" x="508" y="31">镜像 C</text>
+  <text class="t" x="508" y="31">鏡像 C</text>
   <rect class="n" x="26" y="40" width="188" height="92" rx="5"/>
   <text class="s mo" x="38" y="62">FROM node:24-alpine</text>
   <text class="s mo" x="38" y="82">ONBUILD COPY …</text>
@@ -44,25 +44,25 @@
   <text class="s mo" x="38" y="122">ONBUILD COPY …</text>
   <rect class="n" x="266" y="40" width="188" height="92" rx="5"/>
   <text class="s mo" x="278" y="62">FROM A</text>
-  <text class="g" x="278" y="82">不必重复 COPY 和 RUN</text>
+  <text class="g" x="278" y="82">不必重複 COPY 和 RUN</text>
   <rect class="n" x="506" y="40" width="188" height="92" rx="5"/>
   <text class="s mo" x="518" y="62">FROM B</text>
   <rect class="n" x="26" y="162" width="188" height="72" rx="5"/>
-  <text class="c g" x="120" y="193.5">构建时</text>
-  <text class="c s" x="120" y="212.5">只登记，不执行</text>
+  <text class="c g" x="120" y="193.5">建構時</text>
+  <text class="c s" x="120" y="212.5">只登記，不執行</text>
   <rect class="b" x="266" y="162" width="188" height="72" rx="5"/>
-  <text class="c g" x="360" y="184">构建时</text>
-  <text class="c t" x="360" y="203">先执行 3 条触发器</text>
-  <text class="c s" x="360" y="222">再执行自己的指令</text>
+  <text class="c g" x="360" y="184">建構時</text>
+  <text class="c t" x="360" y="203">先執行 3 條觸發器</text>
+  <text class="c s" x="360" y="222">再執行自己的指令</text>
   <rect class="n" x="506" y="162" width="188" height="72" rx="5"/>
-  <text class="c g" x="600" y="193.5">构建时</text>
-  <text class="c s" x="600" y="212.5">不再触发</text>
+  <text class="c g" x="600" y="193.5">建構時</text>
+  <text class="c s" x="600" y="212.5">不再觸發</text>
   <rect class="n" x="26" y="262" width="188" height="32" rx="5"/>
-  <text class="c s" x="120" y="283">镜像带有 3 条触发器</text>
+  <text class="c s" x="120" y="283">鏡像帶有 3 條觸發器</text>
   <rect class="n" x="266" y="262" width="188" height="32" rx="5"/>
-  <text class="c s" x="360" y="283">镜像不带触发器</text>
+  <text class="c s" x="360" y="283">鏡像不帶觸發器</text>
   <rect class="n" x="506" y="262" width="188" height="32" rx="5"/>
-  <text class="c s" x="600" y="283">镜像不带触发器</text>
+  <text class="c s" x="600" y="283">鏡像不帶觸發器</text>
   <path class="e" d="M120 132L120 162" marker-end="url(#f-onbuild-trigger-a)"/>
   <path class="e" d="M120 234L120 262" marker-end="url(#f-onbuild-trigger-a)"/>
   <path class="e" d="M360 132L360 162" marker-end="url(#f-onbuild-trigger-a)"/>

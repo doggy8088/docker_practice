@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="276" viewBox="0 0 720 276" id="dockerfile-layers" role="img" aria-labelledby="dockerfile-layers-title dockerfile-layers-desc">
-  <title id="dockerfile-layers-title">Dockerfile 与镜像层的对应关系</title>
-  <desc id="dockerfile-layers-desc">从下往上，第 1 层是 FROM 引入的 Ubuntu 基础系统，第 2 层是 RUN 安装的 nginx 文件和包索引，第 3 层是 COPY 复制的 app.conf，三层都只读。只修改 app.conf 时，重新构建第 3 层，前两层使用缓存；修改 RUN 指令时，第 2、3 层都要重新构建。</desc>
+  <title id="dockerfile-layers-title">Dockerfile 與鏡像層的對應關係</title>
+  <desc id="dockerfile-layers-desc">從下往上，第 1 層是 FROM 引入的 Ubuntu 基礎系統，第 2 層是 RUN 安裝的 nginx 文件和包索引，第 3 層是 COPY 複製的 app.conf，三層都唯讀。只修改 app.conf 時，重新建構第 3 層，前兩層使用快取；修改 RUN 指令時，第 2、3 層都要重新建構。</desc>
   <style>
     #dockerfile-layers { max-width: 100%; height: auto }
     #dockerfile-layers text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -30,32 +30,32 @@
     <marker id="dockerfile-layers-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
   </defs>
   <rect width="720" height="276" fill="#FFFFFF"/>
-  <text class="c t" x="212" y="46">镜像（各层只读）</text>
+  <text class="c t" x="212" y="46">鏡像（各層唯讀）</text>
   <text class="c t" x="500" y="39">只修改 app.conf</text>
   <text class="c t" x="638" y="39">修改 RUN 指令</text>
   <rect class="n" x="8" y="62" width="408" height="54" rx="4"/>
-  <text class="t" x="22" y="94">第 3 层</text>
+  <text class="t" x="22" y="94">第 3 層</text>
   <text class="mo" x="88" y="85">COPY app.conf /etc/nginx/</text>
-  <text class="s" x="88" y="104">新增的配置文件</text>
+  <text class="s" x="88" y="104">新增的組態檔</text>
   <rect class="b" x="437" y="62" width="126" height="54" rx="4"/>
-  <text class="c" x="500" y="94">重新构建</text>
+  <text class="c" x="500" y="94">重新建構</text>
   <rect class="b" x="575" y="62" width="126" height="54" rx="4"/>
-  <text class="c" x="638" y="94">重新构建</text>
+  <text class="c" x="638" y="94">重新建構</text>
   <rect class="n" x="8" y="124" width="408" height="54" rx="4"/>
-  <text class="t" x="22" y="156">第 2 层</text>
+  <text class="t" x="22" y="156">第 2 層</text>
   <text class="mo" x="88" y="147">RUN apt-get … install -y nginx</text>
-  <text class="s" x="88" y="166">nginx 安装文件和包索引</text>
+  <text class="s" x="88" y="166">nginx 安裝文件和包索引</text>
   <rect class="n" x="437" y="124" width="126" height="54" rx="4"/>
-  <text class="c" x="500" y="156">使用缓存</text>
+  <text class="c" x="500" y="156">使用快取</text>
   <rect class="b" x="575" y="124" width="126" height="54" rx="4"/>
-  <text class="c" x="638" y="156">重新构建</text>
+  <text class="c" x="638" y="156">重新建構</text>
   <rect class="n" x="8" y="186" width="408" height="54" rx="4"/>
-  <text class="t" x="22" y="218">第 1 层</text>
+  <text class="t" x="22" y="218">第 1 層</text>
   <text class="mo" x="88" y="209">FROM ubuntu:24.04</text>
-  <text class="s" x="88" y="228">Ubuntu 基础系统</text>
+  <text class="s" x="88" y="228">Ubuntu 基礎系統</text>
   <rect class="n" x="437" y="186" width="126" height="54" rx="4"/>
-  <text class="c" x="500" y="218">使用缓存</text>
+  <text class="c" x="500" y="218">使用快取</text>
   <rect class="n" x="575" y="186" width="126" height="54" rx="4"/>
-  <text class="c" x="638" y="218">使用缓存</text>
-  <text class="g" x="8" y="268">构建时从下往上逐层添加，某一层变化后，它上面的各层都要重新构建</text>
+  <text class="c" x="638" y="218">使用快取</text>
+  <text class="g" x="8" y="268">建構時從下往上逐層新增，某一層變化後，它上面的各層都要重新建構</text>
 </svg>

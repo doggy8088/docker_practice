@@ -1,30 +1,30 @@
-## 本章小结
+## 本章小結
 
-本章介绍了容器网络的类型、名称解析、对外发布和隔离：
+本章介紹了容器網路的型別、名稱解析、對外發布和隔離：
 
-| 概念 | 要点 |
+| 概念 | 要點 |
 |------|------|
-| **DNS 配置** | 自定义网络使用内嵌 DNS 解析容器名；默认 bridge 网络不支持 |
-| **网络类型** | bridge（默认）、host、none、overlay、macvlan、ipvlan |
-| **自定义网络** | 推荐使用，可单独设置参数，可随时连接或断开容器 |
-| **容器互联** | 同一自定义网络内用容器名直接访问，不需要发布端口 |
-| **端口映射** | `-p 宿主机端口:容器端口` 默认对所有地址开放，本机服务绑定 `127.0.0.1` |
-| **防火墙** | ufw 不限制已发布的端口；用 `DOCKER-USER` 链限制来源 |
-| **网络隔离** | 不同 bridge 网络之间默认隔离，容器可以同时接入多个网络 |
-| **Overlay 网络** | 基于 VXLAN 跨主机通信，依赖 Swarm，数据默认不加密 |
-| **--link** | 在默认 bridge 网络上已弃用，使用自定义网络替代 |
+| **DNS 組態** | 自訂網路使用內嵌 DNS 解析容器名；預設 bridge 網路不支援 |
+| **網路型別** | bridge（預設）、host、none、overlay、macvlan、ipvlan |
+| **自訂網路** | 推薦使用，可單獨設定參數，可隨時連線或斷開容器 |
+| **容器互聯** | 同一自訂網路內用容器名直接訪問，不需要發布連接埠 |
+| **連接埠對應** | `-p 宿主機連接埠:容器連接埠` 預設對所有地址開放，本機服務綁定 `127.0.0.1` |
+| **防火牆** | ufw 不限制已發布的連接埠；用 `DOCKER-USER` 鏈限制來源 |
+| **網路隔離** | 不同 bridge 網路之間預設隔離，容器可以同時接入多個網路 |
+| **Overlay 網路** | 基於 VXLAN 跨主機通信，依賴 Swarm，資料預設不加密 |
+| **--link** | 在預設 bridge 網路上已棄用，使用自訂網路替代 |
 
-### 延伸阅读
+### 延伸閱讀
 
-- [配置 DNS](9.1_dns.md)：自定义 DNS 设置
-- [网络类型](9.2_network_types.md)：Bridge、Host、None 等网络模式
-- [自定义网络](9.3_custom_network.md)：创建和管理自定义网络
-- [容器互联](9.4_container_linking.md)：容器间通信方式
-- [外部访问容器](9.5_port_mapping.md)：端口发布与防火墙
-- [网络隔离](9.6_network_isolation.md)：网络划分与跨网络通信
-- [高级网络配置](9.7_advanced_networking.md)：Overlay 网络与 Compose 服务发现
-- [EXPOSE 指令](../07_dockerfile/7.9_expose.md)：在 Dockerfile 中声明端口
-- [Compose 网络](../11_compose/11.5_compose_file.md)：Compose 中的网络配置
+- [組態 DNS](9.1_dns.md)：自訂 DNS 設定
+- [網路型別](9.2_network_types.md)：Bridge、Host、None 等網路模式
+- [自訂網路](9.3_custom_network.md)：建立和管理自訂網路
+- [容器互聯](9.4_container_linking.md)：容器間通信方式
+- [外部訪問容器](9.5_port_mapping.md)：連接埠發布與防火牆
+- [網路隔離](9.6_network_isolation.md)：網路劃分與跨網路通信
+- [進階網路組態](9.7_advanced_networking.md)：Overlay 網路與 Compose 服務發現
+- [EXPOSE 指令](../07_dockerfile/7.9_expose.md)：在 Dockerfile 中宣告連接埠
+- [Compose 網路](../11_compose/11.5_compose_file.md)：Compose 中的網路組態
 ---
 
-> 📝 **发现错误或有改进建议？** 欢迎提交 [Issue](https://github.com/yeasy/docker_practice/issues) 或 [PR](https://github.com/yeasy/docker_practice/pulls)。
+> 📝 **發現錯誤或有改進建議？** 歡迎提交 [Issue](https://github.com/doggy8088/docker_practice/issues) 或 [PR](https://github.com/doggy8088/docker_practice/pulls)。

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="exec-vs-attach" role="img" aria-labelledby="exec-vs-attach-title exec-vs-attach-desc">
-  <title id="exec-vs-attach-title">docker exec 与 docker attach 的区别</title>
-  <desc id="exec-vs-attach-desc">docker exec 在容器内启动新进程，例如 PID 50 的 bash，主进程 nginx 不受影响；输入 exit 只结束 bash，容器继续运行。docker attach 连接主进程 PID 1 的标准输入输出；输入 exit 或按 Ctrl+D 会使主进程退出、容器停止；容器以 -it 启动时，依次按 Ctrl+P、Ctrl+Q 只断开连接，容器继续运行。</desc>
+  <title id="exec-vs-attach-title">docker exec 與 docker attach 的區別</title>
+  <desc id="exec-vs-attach-desc">docker exec 在容器內啟動新行程，例如 PID 50 的 bash，主行程 nginx 不受影響；輸入 exit 只結束 bash，容器繼續執行。docker attach 連線主行程 PID 1 的標準輸入輸出；輸入 exit 或按 Ctrl+D 會使主行程退出、容器停止；容器以 -it 啟動時，依次按 Ctrl+P、Ctrl+Q 只斷開連線，容器繼續執行。</desc>
   <style>
     #exec-vs-attach { max-width: 100%; height: auto }
     #exec-vs-attach text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -35,9 +35,9 @@
   <rect class="p" x="368" y="8" width="344" height="356" rx="6"/>
   <text class="c t" x="540" y="32">docker attach</text>
   <rect class="n" x="46" y="49" width="132" height="34" rx="5"/>
-  <text class="c" x="112" y="71">终端</text>
+  <text class="c" x="112" y="71">終端</text>
   <rect class="n" x="474" y="49" width="132" height="34" rx="5"/>
-  <text class="c" x="540" y="71">终端</text>
+  <text class="c" x="540" y="71">終端</text>
   <rect class="n" x="20" y="136" width="320" height="100" rx="6"/>
   <text class="t" x="32" y="156">容器</text>
   <rect class="n" x="380" y="136" width="320" height="100" rx="6"/>
@@ -46,29 +46,29 @@
   <text class="c s" x="112" y="191.5">PID 50</text>
   <text class="c mo" x="112" y="210.5">bash</text>
   <rect class="m" x="198" y="171" width="132" height="50" rx="5"/>
-  <text class="c s" x="264" y="191.5">PID 1（主进程）</text>
+  <text class="c s" x="264" y="191.5">PID 1（主行程）</text>
   <text class="c mo" x="264" y="210.5">nginx</text>
   <path class="e eb" d="M112 83L112 169" marker-end="url(#exec-vs-attach-ab)"/>
-  <text class="s" x="122" y="112">启动新进程</text>
+  <text class="s" x="122" y="112">啟動新行程</text>
   <rect class="b" x="450" y="171" width="180" height="50" rx="5"/>
-  <text class="c s" x="540" y="191.5">PID 1（主进程）</text>
+  <text class="c s" x="540" y="191.5">PID 1（主行程）</text>
   <text class="c mo" x="540" y="210.5">bash</text>
   <path class="e eb" d="M540 83L540 169" marker-start="url(#exec-vs-attach-ab)" marker-end="url(#exec-vs-attach-ab)"/>
-  <text class="s" x="550" y="112">连接标准输入输出</text>
+  <text class="s" x="550" y="112">連線標準輸入輸出</text>
   <path class="e" d="M112 221L112 278" marker-end="url(#exec-vs-attach-a)"/>
   <rect x="92" y="248.5" width="40" height="19" fill="#F7F8FA"/>
   <text class="c mo" x="112" y="262.5">exit</text>
   <rect class="n" x="20" y="280" width="320" height="64" rx="5"/>
-  <text class="c t" x="180" y="307.5">只结束 bash</text>
-  <text class="c s" x="180" y="326.5">主进程 nginx 和容器继续运行</text>
+  <text class="c t" x="180" y="307.5">只結束 bash</text>
+  <text class="c s" x="180" y="326.5">主行程 nginx 和容器繼續執行</text>
   <path class="e er" d="M490 221L490 278" marker-end="url(#exec-vs-attach-ar)"/>
   <path class="e" d="M590 221L590 278" marker-end="url(#exec-vs-attach-a)"/>
   <text class="r g" x="482" y="264">exit、Ctrl+D</text>
   <text class="g" x="598" y="264">Ctrl+P、Ctrl+Q</text>
   <rect class="x" x="380" y="280" width="156" height="64" rx="5"/>
-  <text class="c t" x="458" y="307.5">主进程退出</text>
+  <text class="c t" x="458" y="307.5">主行程退出</text>
   <text class="c s" x="458" y="326.5">容器停止</text>
   <rect class="n" x="544" y="280" width="156" height="64" rx="5"/>
-  <text class="c t" x="622" y="307.5">只断开连接</text>
-  <text class="c s" x="622" y="326.5">以 -it 启动时有效</text>
+  <text class="c t" x="622" y="307.5">只斷開連線</text>
+  <text class="c s" x="622" y="326.5">以 -it 啟動時有效</text>
 </svg>
