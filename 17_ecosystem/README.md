@@ -1,38 +1,38 @@
-# 第十七章 容器其他生态
+# 第十七章 容器其他生態
 
-本章介绍 Docker 之外的常用容器工具与运行时。各项目更新较快，使用前应查阅官方发布说明，确认版本兼容性。
+本章介紹 Docker 之外的常用容器工具與執行時期。各項目更新較快，使用前應查閱官方發布說明，確認版本相容性。
 
-## 本章内容
+## 本章內容
 
-* [Fedora CoreOS 简介](17.1_coreos_intro.md)
-  * 自动更新的最小化容器操作系统。
+* [Fedora CoreOS 簡介](17.1_coreos_intro.md)
+  * 自動更新的最小化容器作業系統。
 
-* [Fedora CoreOS 安装](17.2_coreos_install.md)
-  * 编写 Butane 配置，并用它完成安装。
+* [Fedora CoreOS 安裝](17.2_coreos_install.md)
+  * 編寫 Butane 組態，並用它完成安裝。
 
 * [Podman](17.3_podman.md)
-  * 无守护进程、命令行与 Docker 兼容的容器引擎。
+  * 無守護行程、命令列與 Docker 相容的容器引擎。
 
 * [Buildah](17.4_buildah.md)
-  * 可用 Dockerfile 或 Shell 脚本构建镜像的工具。
+  * 可用 Dockerfile 或 Shell 指令碼建構鏡像的工具。
 
 * [Skopeo](17.5_skopeo.md)
-  * 在镜像仓库之间检查和复制镜像的工具。
+  * 在鏡像倉庫之間檢查和複製鏡像的工具。
 
 * [containerd](17.6_containerd.md)
-  * Docker 和许多 Kubernetes 集群使用的容器运行时。
+  * Docker 和許多 Kubernetes 叢集使用的容器執行時期。
 
-* [安全容器运行时](17.7_secure_runtime.md)
-  * 用虚拟机或用户态内核加强隔离的方案，包括 Kata Containers 和 gVisor。
+* [安全容器執行時期](17.7_secure_runtime.md)
+  * 用虛擬機器或使用者態內核加強隔離的方案，包括 Kata Containers 和 gVisor。
 
 * [WebAssembly](17.8_wasm.md)
-  * Wasm 与容器的区别，以及通过 containerd 运行 Wasm 的方法。
+  * Wasm 與容器的區別，以及通過 containerd 執行 Wasm 的方法。
 
-## Docker 的相关产品
+## Docker 的相關產品
 
-除本书介绍的 Engine、Buildx 和 Compose 外，Docker 公司还提供以下功能与服务，本章不展开：
+除本書介紹的 Engine、Buildx 和 Compose 外，Docker 公司還提供以下功能與服務，本章不展開：
 
-* [Docker Model Runner](https://docs.docker.com/ai/model-runner/)：在 Docker Desktop 或 Docker Engine 中运行本地 AI 模型，提供与 OpenAI、Ollama 兼容的 API。
-* [Docker Build Cloud](https://docs.docker.com/build-cloud/)：在云端 BuildKit 上构建镜像，并在团队内共享构建缓存。
-* [Docker Offload](https://docs.docker.com/offload/)：把容器的构建和运行转移到云端，适合无法使用嵌套虚拟化的开发环境。
-* [Enhanced Container Isolation](https://docs.docker.com/desktop/enterprise/hardened-desktop/enhanced-container-isolation/)：Docker Desktop 企业功能，通过用户命名空间、限制敏感挂载和拦截系统调用加强容器隔离。
+* [Docker Model Runner](https://docs.docker.com/ai/model-runner/)：在 Docker Desktop 或 Docker Engine 中執行本地 AI 模型，提供與 OpenAI、Ollama 相容的 API。
+* [Docker Build Cloud](https://docs.docker.com/build-cloud/)：在雲端 BuildKit 上建構鏡像，並在團隊內共享建構快取。
+* [Docker Offload](https://docs.docker.com/offload/)：把容器的建構和執行轉移到雲端，適合無法使用巢狀虛擬化的開發環境。
+* [Enhanced Container Isolation](https://docs.docker.com/desktop/enterprise/hardened-desktop/enhanced-container-isolation/)：Docker Desktop 企業功能，通過使用者命名空間、限制敏感掛載和攔截系統呼叫加強容器隔離。

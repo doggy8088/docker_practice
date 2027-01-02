@@ -1,31 +1,31 @@
-# 第二十章 实战案例 - 操作系统
+# 第二十章 實戰案例 - 作業系統
 
-操作系统镜像多用作构建其他镜像的基础。选定哪一个，就决定了可用的软件包、镜像体积和安全更新的期限。本章依次介绍 BusyBox、Alpine、Debian、Ubuntu、CentOS 和 Fedora 镜像，并说明 CentOS Linux 停止维护后可用的替代镜像。
+作業系統鏡像多用作建構其他鏡像的基礎。選定哪一個，就決定了可用的軟體套件、鏡像體積和安全更新的期限。本章依次介紹 BusyBox、Alpine、Debian、Ubuntu、CentOS 和 Fedora 鏡像，並說明 CentOS Linux 停止維護後可用的替代鏡像。
 
-## 版本说明
+## 版本說明
 
-- 示例使用主版本或次版本标签，如 `alpine:3.24`、`ubuntu:26.04`。不使用 `latest`，因为它会随新版本发布指向另一个系统版本。
-- 标签固定后，镜像内容仍会随安全更新变化。生产环境应固定到具体版本和摘要 (digest)，并定期更新。
+- 範例使用主版本或次版本標記，如 `alpine:3.24`、`ubuntu:26.04`。不使用 `latest`，因為它會隨新版本發布指向另一個系統版本。
+- 標記固定後，鏡像內容仍會隨安全更新變化。正式環境應固定到具體版本和摘要 (digest)，並定期更新。
 
-## 常用操作系统镜像对比
+## 常用作業系統鏡像對比
 
-表中大小是 linux/amd64 镜像压缩后的下载量，取自 Docker Hub，解压后占用的磁盘空间更大。
+表中大小是 linux/amd64 鏡像壓縮後的下載量，取自 Docker Hub，解壓後佔用的磁盤空間更大。
 
-| 镜像 | 压缩后大小 | C 库 | 包管理器 | 适用场景 |
+| 鏡像 | 壓縮後大小 | C 庫 | 套件管理器 | 適用場景 |
 |------|------|------|--------|------|
-| `busybox:1.38` | 2.2 MB | glibc | 无 | 临时调试、运行静态编译的程序 |
-| `alpine:3.24` | 3.9 MB | musl | `apk` | 对体积敏感、依赖支持 musl 的应用 |
-| `debian:13-slim` | 29.9 MB | glibc | `apt` | 通用应用 |
-| `ubuntu:26.04` | 42.2 MB | glibc | `apt` | 通用应用，需要较长维护期 |
-| `almalinux:10` | 69.4 MB | glibc | `dnf` | 需要与 RHEL 兼容的应用 |
-| `fedora:45` | 71.9 MB | glibc | `dnf` | 需要较新软件版本的开发和测试 |
+| `busybox:1.38` | 2.2 MB | glibc | 無 | 臨時除錯、執行靜態編譯的程式 |
+| `alpine:3.24` | 3.9 MB | musl | `apk` | 對體積敏感、依賴支援 musl 的應用 |
+| `debian:13-slim` | 29.9 MB | glibc | `apt` | 通用應用 |
+| `ubuntu:26.04` | 42.2 MB | glibc | `apt` | 通用應用，需要較長維護期 |
+| `almalinux:10` | 69.4 MB | glibc | `dnf` | 需要與 RHEL 相容的應用 |
+| `fedora:45` | 71.9 MB | glibc | `dnf` | 需要較新軟體版本的開發和測試 |
 
-选择时先看依赖：应用或其依赖只提供 glibc 二进制时，不要选 Alpine。依赖满足后，选预装软件较少的镜像，下载更快，需要修补的漏洞也更少。最后核对维护期，在基础镜像停止维护之前完成升级。
+選擇時先看依賴：應用或其依賴只提供 glibc 二進制時，不要選 Alpine。依賴滿足後，選預裝軟體較少的鏡像，下載更快，需要修補的漏洞也更少。最後核對維護期，在基礎鏡像停止維護之前完成升級。
 
-## 章节内容导航
+## 章節內容導覽
 
-* [Busybox](20.1_busybox.md) — 集成常用命令的精简工具箱
-* [Alpine](20.2_alpine.md) — 使用 musl libc 的轻量级发行版
-* [Debian Ubuntu](20.3_debian.md) — 使用 glibc 和 `apt` 的通用发行版
-* [CentOS Fedora](20.4_centos.md) — RHEL 系发行版，以及 CentOS Linux 的替代镜像
-* [本章小结](summary.md)
+* [Busybox](20.1_busybox.md) — 整合常用命令的精簡工具箱
+* [Alpine](20.2_alpine.md) — 使用 musl libc 的輕量級發行版
+* [Debian Ubuntu](20.3_debian.md) — 使用 glibc 和 `apt` 的通用發行版
+* [CentOS Fedora](20.4_centos.md) — RHEL 系發行版，以及 CentOS Linux 的替代鏡像
+* [本章小結](summary.md)

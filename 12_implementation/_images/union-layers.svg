@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="f-union-layers" role="img" aria-labelledby="f-union-layers-title f-union-layers-desc">
-  <title id="f-union-layers-title">联合挂载把各层文件合并为一个文件系统</title>
-  <desc id="f-union-layers-desc">镜像层 1 提供 /bin、/etc 和 /lib，镜像层 2 提供 /usr/local/bin/python，镜像层 3 提供 /app/app.py，三层都只读。容器新写入的 /app/data/log.txt 位于可写的容器层。容器看到的是四层合并后的结果。</desc>
+  <title id="f-union-layers-title">聯合掛載把各層文件合併為一個檔案系統</title>
+  <desc id="f-union-layers-desc">鏡像層 1 提供 /bin、/etc 和 /lib，鏡像層 2 提供 /usr/local/bin/python，鏡像層 3 提供 /app/app.py，三層都唯讀。容器新寫入的 /app/data/log.txt 位於可寫的容器層。容器看到的是四層合併後的結果。</desc>
   <style>
     #f-union-layers { max-width: 100%; height: auto }
     #f-union-layers text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -33,19 +33,19 @@
   <rect width="720" height="372" fill="#FFFFFF"/>
   <rect class="k" x="14" y="12" width="692" height="60" rx="7"/>
   <text class="t" x="26" y="37.5">容器看到的</text>
-  <text class="t" x="26" y="56.5">文件系统</text>
+  <text class="t" x="26" y="56.5">檔案系統</text>
   <rect class="n" x="14" y="108" width="692" height="54" rx="7"/>
-  <text class="t" x="26" y="130.5">容器层</text>
-  <text class="g" x="26" y="149.5">读写</text>
+  <text class="t" x="26" y="130.5">容器層</text>
+  <text class="g" x="26" y="149.5">讀寫</text>
   <rect class="p" x="14" y="174" width="692" height="54" rx="7"/>
-  <text class="t" x="26" y="196.5">镜像层 3</text>
-  <text class="g" x="26" y="215.5">只读</text>
+  <text class="t" x="26" y="196.5">鏡像層 3</text>
+  <text class="g" x="26" y="215.5">唯讀</text>
   <rect class="p" x="14" y="240" width="692" height="54" rx="7"/>
-  <text class="t" x="26" y="262.5">镜像层 2</text>
-  <text class="g" x="26" y="281.5">只读</text>
+  <text class="t" x="26" y="262.5">鏡像層 2</text>
+  <text class="g" x="26" y="281.5">唯讀</text>
   <rect class="p" x="14" y="306" width="692" height="54" rx="7"/>
-  <text class="t" x="26" y="328.5">镜像层 1</text>
-  <text class="g" x="26" y="347.5">只读</text>
+  <text class="t" x="26" y="328.5">鏡像層 1</text>
+  <text class="g" x="26" y="347.5">唯讀</text>
   <path class="e" d="M625 119L625 58" marker-end="url(#f-union-layers-a)"/>
   <rect class="b" x="554" y="119" width="142" height="32" rx="4"/>
   <text class="c s mo" x="625" y="140">/app/data/log.txt</text>

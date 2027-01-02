@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="286" viewBox="0 0 720 286" id="f-docker-desktop" role="img" aria-labelledby="f-docker-desktop-title f-docker-desktop-desc">
-  <title id="f-docker-desktop-title">Docker Desktop 在虚拟机中运行 Docker Engine</title>
-  <desc id="f-docker-desktop-desc">Docker CLI、访问容器端口的程序和项目目录都在 macOS 或 Windows 上，dockerd、containerd、runc 和容器运行在 Linux 虚拟机中。套接字映射、端口转发和绑定挂载三条通路跨越虚拟机边界，绑定挂载的文件 I/O 因此通常较慢。</desc>
+  <title id="f-docker-desktop-title">Docker Desktop 在虛擬機器中執行 Docker Engine</title>
+  <desc id="f-docker-desktop-desc">Docker CLI、訪問容器連接埠的程式和專案目錄都在 macOS 或 Windows 上，dockerd、containerd、runc 和容器執行在 Linux 虛擬機器中。套接字對應、連接埠轉發和繫結掛載三條通路跨越虛擬機器邊界，繫結掛載的文件 I/O 因此通常較慢。</desc>
   <style>
     #f-docker-desktop { max-width: 100%; height: auto }
     #f-docker-desktop text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -34,33 +34,33 @@
   <rect class="p" x="14" y="12" width="692" height="262" rx="7"/>
   <text class="t" x="28" y="36">macOS / Windows</text>
   <rect class="n" x="322" y="28" width="370" height="232" rx="7"/>
-  <text class="t" x="336" y="52">Linux 虚拟机</text>
+  <text class="t" x="336" y="52">Linux 虛擬機器</text>
   <rect class="n" x="28" y="62" width="136" height="48" rx="5"/>
   <text class="c t" x="96" y="91">Docker CLI</text>
   <rect class="n" x="28" y="136" width="136" height="48" rx="5"/>
-  <text class="c t" x="96" y="155.5">浏览器等程序</text>
-  <text class="c g" x="96" y="174.5">访问容器端口</text>
+  <text class="c t" x="96" y="155.5">瀏覽器等程式</text>
+  <text class="c g" x="96" y="174.5">訪問容器連接埠</text>
   <rect class="n" x="28" y="200" width="136" height="48" rx="5"/>
-  <text class="c t" x="96" y="219.5">项目目录</text>
-  <text class="c g" x="96" y="238.5">本机文件</text>
+  <text class="c t" x="96" y="219.5">專案目錄</text>
+  <text class="c g" x="96" y="238.5">本機文件</text>
   <rect class="n" x="338" y="62" width="338" height="48" rx="5"/>
   <text class="c t" x="507" y="81.5">dockerd → containerd → runc</text>
   <text class="c g" x="507" y="100.5">Docker Engine</text>
   <rect class="b" x="338" y="130" width="338" height="120" rx="5"/>
   <text class="r t" x="662" y="195">容器</text>
   <rect class="n" x="352" y="143" width="170" height="34" rx="5"/>
-  <text class="c s" x="437" y="165">端口</text>
+  <text class="c s" x="437" y="165">連接埠</text>
   <rect class="n" x="352" y="207" width="170" height="34" rx="5"/>
-  <text class="c s" x="437" y="229">挂载点</text>
+  <text class="c s" x="437" y="229">掛載點</text>
   <path class="e" d="M164 86L338 86" marker-end="url(#f-docker-desktop-a)"/>
   <rect x="205.5" y="76.5" width="75" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="243" y="90.5">套接字映射</text>
+  <text class="c s" x="243" y="90.5">套接字對應</text>
   <path class="e" d="M164 160L352 160" marker-end="url(#f-docker-desktop-a)"/>
   <rect x="212" y="150.5" width="62" height="19" fill="#F7F8FA"/>
-  <text class="c s" x="243" y="164.5">端口转发</text>
+  <text class="c s" x="243" y="164.5">連接埠轉發</text>
   <path class="e" d="M164 224L352 224" marker-end="url(#f-docker-desktop-a)"/>
   <rect x="212" y="206" width="62" height="36" fill="#F7F8FA"/>
-  <text class="c s" x="243" y="220">绑定挂载</text>
-  <text class="c g" x="243" y="237">I/O 较慢</text>
+  <text class="c s" x="243" y="220">繫結掛載</text>
+  <text class="c g" x="243" y="237">I/O 較慢</text>
   <path class="e" d="M507 110L507 130" marker-end="url(#f-docker-desktop-a)"/>
 </svg>

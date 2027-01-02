@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="344" viewBox="0 0 720 344" id="f-docker-architecture" role="img" aria-labelledby="f-docker-architecture-title f-docker-architecture-desc">
-  <title id="f-docker-architecture-title">Docker 的组件与调用关系</title>
-  <desc id="f-docker-architecture-desc">Docker CLI 通过 API 请求 dockerd，dockerd 通过 gRPC 调用 containerd，containerd 为每个容器启动一个 shim。shim 调用 runc 创建容器进程，runc 随即退出，shim 继续维持容器的输入输出并汇报退出状态。</desc>
+  <title id="f-docker-architecture-title">Docker 的元件與呼叫關係</title>
+  <desc id="f-docker-architecture-desc">Docker CLI 通過 API 請求 dockerd，dockerd 通過 gRPC 呼叫 containerd，containerd 為每個容器啟動一個 shim。shim 呼叫 runc 建立容器行程，runc 隨即退出，shim 繼續維持容器的輸入輸出並彙報退出狀態。</desc>
   <style>
     #f-docker-architecture { max-width: 100%; height: auto }
     #f-docker-architecture text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -33,57 +33,57 @@
   <rect width="720" height="344" fill="#FFFFFF"/>
   <rect class="n" x="14" y="12" width="190" height="58" rx="5"/>
   <text class="c t" x="109" y="36.5">Docker CLI</text>
-  <text class="c g" x="109" y="55.5">客户端</text>
+  <text class="c g" x="109" y="55.5">客戶端</text>
   <rect class="n" x="14" y="128" width="190" height="72" rx="5"/>
   <text class="c t" x="109" y="151">dockerd</text>
-  <text class="c g" x="109" y="169">守护进程，管理镜像、</text>
-  <text class="c g" x="109" y="187">容器、网络和卷</text>
+  <text class="c g" x="109" y="169">守護行程，管理鏡像、</text>
+  <text class="c g" x="109" y="187">容器、網路和卷</text>
   <rect class="n" x="14" y="262" width="190" height="70" rx="5"/>
   <text class="c t" x="109" y="284">containerd</text>
-  <text class="c g" x="109" y="302">高级运行时，管理容器</text>
-  <text class="c g" x="109" y="320">的生命周期和镜像存储</text>
+  <text class="c g" x="109" y="302">進階執行時期，管理容器</text>
+  <text class="c g" x="109" y="320">的生命週期和鏡像儲存</text>
   <path class="e" d="M109 70L109 128" marker-end="url(#f-docker-architecture-a)"/>
   <rect x="76.96" y="89.5" width="64.08" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="109" y="103.5">API 请求</text>
+  <text class="c s" x="109" y="103.5">API 請求</text>
   <path class="e" d="M109 200L109 262" marker-end="url(#f-docker-architecture-a)"/>
   <rect x="73.45" y="221.5" width="71.1" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="109" y="235.5">gRPC 调用</text>
+  <text class="c s" x="109" y="235.5">gRPC 呼叫</text>
   <rect class="p" x="268" y="12" width="438" height="320" rx="7"/>
-  <text class="t" x="282" y="36">每个容器各有一个 shim</text>
+  <text class="t" x="282" y="36">每個容器各有一個 shim</text>
   <rect class="n" x="306" y="52" width="386" height="124" rx="5"/>
   <rect class="n" x="320" y="72" width="104" height="52" rx="5"/>
   <text class="c t" x="372" y="103">shim</text>
   <rect class="n d" x="460" y="72" width="88" height="52" rx="5"/>
   <text class="c t" x="504" y="93.5">runc</text>
-  <text class="c g" x="504" y="112.5">创建后退出</text>
+  <text class="c g" x="504" y="112.5">建立後退出</text>
   <rect class="b" x="584" y="72" width="94" height="52" rx="5"/>
   <text class="c t" x="631" y="93.5">容器 1</text>
-  <text class="c g" x="631" y="112.5">进程</text>
+  <text class="c g" x="631" y="112.5">行程</text>
   <path class="e" d="M424 98L460 98" marker-end="url(#f-docker-architecture-a)"/>
   <path class="e" d="M548 98L584 98" marker-end="url(#f-docker-architecture-a)"/>
-  <text class="c g" x="442" y="90">调用</text>
-  <text class="c g" x="566" y="90">创建</text>
+  <text class="c g" x="442" y="90">呼叫</text>
+  <text class="c g" x="566" y="90">建立</text>
   <path class="e" d="M372 124L372 144Q372 150 378 150L625 150Q631 150 631 144L631 124" marker-start="url(#f-docker-architecture-a)" marker-end="url(#f-docker-architecture-a)"/>
   <rect x="436.46" y="140.5" width="129.08" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="501" y="154.5">维持 I/O，监控退出</text>
+  <text class="c s" x="501" y="154.5">維持 I/O，監控退出</text>
   <path class="e" d="M204 297L232 297Q238 297 238 291L238 104Q238 98 244 98L320 98" marker-end="url(#f-docker-architecture-a)"/>
   <rect class="n" x="306" y="196" width="386" height="124" rx="5"/>
   <rect class="n" x="320" y="216" width="104" height="52" rx="5"/>
   <text class="c t" x="372" y="247">shim</text>
   <rect class="n d" x="460" y="216" width="88" height="52" rx="5"/>
   <text class="c t" x="504" y="237.5">runc</text>
-  <text class="c g" x="504" y="256.5">创建后退出</text>
+  <text class="c g" x="504" y="256.5">建立後退出</text>
   <rect class="b" x="584" y="216" width="94" height="52" rx="5"/>
   <text class="c t" x="631" y="237.5">容器 2</text>
-  <text class="c g" x="631" y="256.5">进程</text>
+  <text class="c g" x="631" y="256.5">行程</text>
   <path class="e" d="M424 242L460 242" marker-end="url(#f-docker-architecture-a)"/>
   <path class="e" d="M548 242L584 242" marker-end="url(#f-docker-architecture-a)"/>
-  <text class="c g" x="442" y="234">调用</text>
-  <text class="c g" x="566" y="234">创建</text>
+  <text class="c g" x="442" y="234">呼叫</text>
+  <text class="c g" x="566" y="234">建立</text>
   <path class="e" d="M372 268L372 288Q372 294 378 294L625 294Q631 294 631 288L631 268" marker-start="url(#f-docker-architecture-a)" marker-end="url(#f-docker-architecture-a)"/>
   <rect x="436.46" y="284.5" width="129.08" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="501" y="298.5">维持 I/O，监控退出</text>
+  <text class="c s" x="501" y="298.5">維持 I/O，監控退出</text>
   <path class="e" d="M204 297L232 297Q238 297 238 291L238 248Q238 242 244 242L320 242" marker-end="url(#f-docker-architecture-a)"/>
   <rect x="217" y="160.5" width="42" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="238" y="174.5">启动</text>
+  <text class="c s" x="238" y="174.5">啟動</text>
 </svg>

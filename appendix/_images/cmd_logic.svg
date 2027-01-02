@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="544" viewBox="0 0 720 544" id="cmd_logic" role="img" aria-labelledby="cmd_logic-title cmd_logic-desc">
-  <title id="cmd_logic-title">Docker 命令与镜像、容器状态和 Registry 的关系</title>
-  <desc id="cmd_logic-desc">上半部分以镜像为中心：build 由 Dockerfile 构建镜像，pull 和 push 与 Registry 交换镜像，save、load 和 import 在镜像与 tar 包之间转换。下半部分是容器状态：create 得到已创建的容器，run 创建并启动，start、stop、kill、pause、unpause 改变状态，rm 删除已创建或已停止的容器；commit 把容器的修改保存为镜像，export 导出容器的文件系统。</desc>
+  <title id="cmd_logic-title">Docker 命令與鏡像、容器狀態和 Registry 的關係</title>
+  <desc id="cmd_logic-desc">上半部分以鏡像為中心：build 由 Dockerfile 建構鏡像，pull 和 push 與 Registry 交換鏡像，save、load 和 import 在鏡像與 tar 包之間轉換。下半部分是容器狀態：create 得到已建立的容器，run 建立並啟動，start、stop、kill、pause、unpause 改變狀態，rm 刪除已建立或已停止的容器；commit 把容器的修改保存為鏡像，export 匯出容器的檔案系統。</desc>
   <style>
     #cmd_logic { max-width: 100%; height: auto }
     #cmd_logic text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -30,10 +30,10 @@
   <rect width="720" height="544" fill="#FFFFFF"/>
   <rect class="n" x="14" y="23" width="144" height="46" rx="5"/>
   <text class="c t" x="86" y="42.5">Dockerfile</text>
-  <text class="c g" x="86" y="59.5">构建说明</text>
+  <text class="c g" x="86" y="59.5">建構說明</text>
   <rect class="n" x="285" y="25" width="150" height="130" rx="5"/>
-  <text class="c t" x="360" y="86.5">镜像</text>
-  <text class="c g" x="360" y="103.5">保存在本机</text>
+  <text class="c t" x="360" y="86.5">鏡像</text>
+  <text class="c g" x="360" y="103.5">保存在本機</text>
   <rect class="n" x="562" y="25" width="144" height="130" rx="5"/>
   <text class="c t" x="634" y="58.5">Registry</text>
   <text class="c g" x="634" y="75.5">如 Docker Hub</text>
@@ -41,7 +41,7 @@
   <text class="c mo" x="634" y="130">search</text>
   <rect class="n" x="14" y="101" width="144" height="54" rx="5"/>
   <text class="c t" x="86" y="124.5">tar 包</text>
-  <text class="c g" x="86" y="141.5">离线传输</text>
+  <text class="c g" x="86" y="141.5">離線傳輸</text>
   <path class="e" d="M158 46L285 46" marker-end="url(#cmd_logic-a)"/>
   <rect x="201" y="36.5" width="40" height="19" fill="#FFFFFF"/>
   <text class="c mo" x="221" y="50.5">build</text>
@@ -60,19 +60,19 @@
   <rect class="p" x="14" y="216" width="692" height="314" rx="6"/>
   <text class="t" x="28" y="238">容器</text>
   <rect class="n" x="45" y="305" width="130" height="50" rx="25"/>
-  <text class="c t" x="110" y="326.5">已创建</text>
+  <text class="c t" x="110" y="326.5">已建立</text>
   <text class="c mo" x="110" y="343.5">created</text>
   <rect class="b" x="295" y="305" width="130" height="50" rx="25"/>
-  <text class="c t" x="360" y="326.5">运行中</text>
+  <text class="c t" x="360" y="326.5">執行中</text>
   <text class="c mo" x="360" y="343.5">running</text>
   <rect class="n" x="547" y="305" width="130" height="50" rx="25"/>
-  <text class="c t" x="612" y="326.5">已暂停</text>
+  <text class="c t" x="612" y="326.5">已暫停</text>
   <text class="c mo" x="612" y="343.5">paused</text>
   <rect class="n" x="295" y="455" width="130" height="50" rx="25"/>
   <text class="c t" x="360" y="476.5">已停止</text>
   <text class="c mo" x="360" y="493.5">exited</text>
   <rect class="n d" x="45" y="455" width="130" height="50" rx="25"/>
-  <text class="c t" x="110" y="485">已删除</text>
+  <text class="c t" x="110" y="485">已刪除</text>
   <path class="e" d="M320 155L320 180Q320 186 314 186L136 186Q130 186 130 192L130 305" marker-end="url(#cmd_logic-a)"/>
   <rect x="201.8" y="176.5" width="46.4" height="19" fill="#FFFFFF"/>
   <text class="c mo" x="225" y="190.5">create</text>
@@ -94,18 +94,18 @@
   <text class="c mo" x="486" y="356">unpause</text>
   <path class="e" d="M335 355L335 455" marker-end="url(#cmd_logic-a)"/>
   <text class="r mo" x="326" y="393">stop / kill</text>
-  <text class="r g" x="326" y="411">或主进程退出</text>
+  <text class="r g" x="326" y="411">或主行程退出</text>
   <path class="e" d="M385 455L385 355" marker-end="url(#cmd_logic-a)"/>
   <text class="mo" x="394" y="393">start / restart</text>
-  <text class="g" x="394" y="411">或按重启策略启动</text>
+  <text class="g" x="394" y="411">或按重啟策略啟動</text>
   <path class="e" d="M295 480L175 480" marker-end="url(#cmd_logic-a)"/>
   <rect x="224.6" y="470.5" width="20.8" height="19" fill="#F7F8FA"/>
   <text class="c mo" x="235" y="484.5">rm</text>
   <path class="e" d="M110 355L110 455" marker-end="url(#cmd_logic-a)"/>
   <rect x="99.6" y="395.5" width="20.8" height="19" fill="#F7F8FA"/>
   <text class="c mo" x="110" y="409.5">rm</text>
-  <text class="g" x="476" y="452">run 等于 create 加 start</text>
-  <text class="g" x="476" y="472">stop 先发停止信号，超时后强制终止</text>
-  <text class="g" x="476" y="492">kill 默认立即强制终止</text>
-  <text class="g" x="476" y="512">删除运行中的容器须用 rm -f</text>
+  <text class="g" x="476" y="452">run 等於 create 加 start</text>
+  <text class="g" x="476" y="472">stop 先發停止信號，超時後強制終止</text>
+  <text class="g" x="476" y="492">kill 預設立即強制終止</text>
+  <text class="g" x="476" y="512">刪除執行中的容器須用 rm -f</text>
 </svg>

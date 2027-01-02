@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" id="f-cmd-override" role="img" aria-labelledby="f-cmd-override-title f-cmd-override-desc">
-  <title id="f-cmd-override-title">docker run 指定的命令替换镜像的 CMD</title>
-  <desc id="f-cmd-override-desc">镜像的 CMD 是 /bin/bash。docker run 在镜像名之后写了 cat /etc/os-release，容器主进程就是 cat，CMD 整体不再使用。</desc>
+  <title id="f-cmd-override-title">docker run 指定的命令替換鏡像的 CMD</title>
+  <desc id="f-cmd-override-desc">鏡像的 CMD 是 /bin/bash。docker run 在鏡像名之後寫了 cat /etc/os-release，容器主行程就是 cat，CMD 整體不再使用。</desc>
   <style>
     #f-cmd-override { max-width: 100%; height: auto }
     #f-cmd-override text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,19 +32,19 @@
   </defs>
   <rect width="720" height="262" fill="#FFFFFF"/>
   <rect class="p" x="14" y="12" width="324" height="104" rx="7"/>
-  <text class="t" x="28" y="36">镜像：CMD</text>
+  <text class="t" x="28" y="36">鏡像：CMD</text>
   <rect class="p" x="382" y="12" width="324" height="104" rx="7"/>
-  <text class="t" x="396" y="36">docker run：镜像名之后的内容</text>
+  <text class="t" x="396" y="36">docker run：鏡像名之後的內容</text>
   <rect class="n d" x="30" y="48" width="86.4" height="28" rx="4"/>
   <text class="c g mo" x="73.2" y="67">/bin/bash</text>
-  <text class="g" x="30" y="102">没有指定命令时使用</text>
+  <text class="g" x="30" y="102">沒有指定命令時使用</text>
   <rect class="b" x="398" y="48" width="40.8" height="28" rx="4"/>
   <text class="c s mo" x="418.4" y="67">cat</text>
   <rect class="b" x="444.8" y="48" width="132" height="28" rx="4"/>
   <text class="c s mo" x="510.8" y="67">/etc/os-release</text>
-  <text class="g" x="398" y="102">镜像为 ubuntu:24.04</text>
+  <text class="g" x="398" y="102">鏡像為 ubuntu:24.04</text>
   <rect class="p" x="14" y="168" width="692" height="84" rx="7"/>
-  <text class="t" x="30" y="238">容器的主进程</text>
+  <text class="t" x="30" y="238">容器的主行程</text>
   <rect class="b" x="398" y="186" width="40.8" height="28" rx="4"/>
   <text class="c s mo" x="418.4" y="205">cat</text>
   <rect class="b" x="444.8" y="186" width="132" height="28" rx="4"/>
@@ -53,5 +53,5 @@
   <path class="e eb" d="M510.8 116L510.8 186" marker-end="url(#f-cmd-override-ab)"/>
   <path class="e er d" d="M80 116L80 146"/>
   <path d="M74 147L86 159M74 159L86 147" style="stroke:#FA4D56;stroke-width:2;fill:none"/>
-  <text class="rd" x="98" y="150">整体被替换，不再执行</text>
+  <text class="rd" x="98" y="150">整體被替換，不再執行</text>
 </svg>

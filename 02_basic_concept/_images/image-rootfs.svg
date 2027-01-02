@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356" id="image-rootfs" role="img" aria-labelledby="image-rootfs-title image-rootfs-desc">
-  <title id="image-rootfs-title">镜像提供用户空间，内核由宿主机提供</title>
-  <desc id="image-rootfs-desc">镜像 ubuntu:24.04 和 nginx:1.30 分别为容器 A 和容器 B 提供 root 文件系统，其中有应用程序、工具、库和配置文件。两个容器和宿主机自己的程序都使用同一个宿主机内核，镜像中不包含内核。</desc>
+  <title id="image-rootfs-title">鏡像提供使用者空間，內核由宿主機提供</title>
+  <desc id="image-rootfs-desc">鏡像 ubuntu:24.04 和 nginx:1.30 分別為容器 A 和容器 B 提供 root 檔案系統，其中有應用程式、工具、庫和組態檔。兩個容器和宿主機自己的程式都使用同一個宿主機內核，鏡像中不包含內核。</desc>
   <style>
     #image-rootfs { max-width: 100%; height: auto }
     #image-rootfs text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -31,38 +31,38 @@
   </defs>
   <rect width="720" height="356" fill="#FFFFFF"/>
   <rect class="b" x="302" y="8" width="176" height="44" rx="5"/>
-  <text class="c t" x="390" y="27">镜像</text>
+  <text class="c t" x="390" y="27">鏡像</text>
   <text class="c mo" x="390" y="44">ubuntu:24.04</text>
   <path class="e eb" d="M390 52L390 102"/>
   <rect class="b" x="512" y="8" width="176" height="44" rx="5"/>
-  <text class="c t" x="600" y="27">镜像</text>
+  <text class="c t" x="600" y="27">鏡像</text>
   <text class="c mo" x="600" y="44">nginx:1.30</text>
   <path class="e eb" d="M600 52L600 102"/>
   <rect x="432.8" y="70.5" width="124.4" height="19" fill="#FFFFFF"/>
-  <text class="c s" x="495" y="84.5">提供 root 文件系统</text>
+  <text class="c s" x="495" y="84.5">提供 root 檔案系統</text>
   <rect class="p" x="8" y="102" width="704" height="138" rx="6"/>
-  <text class="t" x="22" y="126">用户空间</text>
+  <text class="t" x="22" y="126">使用者空間</text>
   <path class="e eb" d="M390 100L390 133" marker-end="url(#image-rootfs-ab)"/>
   <path class="e eb" d="M600 100L600 133" marker-end="url(#image-rootfs-ab)"/>
   <rect class="n" x="108" y="134" width="164" height="96" rx="5"/>
-  <text class="c t" x="190" y="168">宿主机的程序</text>
-  <text class="c s" x="190" y="187">宿主机自己的</text>
-  <text class="c s" x="190" y="206">root 文件系统</text>
+  <text class="c t" x="190" y="168">宿主機的程式</text>
+  <text class="c s" x="190" y="187">宿主機自己的</text>
+  <text class="c s" x="190" y="206">root 檔案系統</text>
   <rect class="b" x="295" y="134" width="190" height="96" rx="5"/>
   <text class="c t" x="390" y="168">容器 A</text>
-  <text class="c s" x="390" y="187">应用程序、工具</text>
-  <text class="c s" x="390" y="206">库、配置文件</text>
+  <text class="c s" x="390" y="187">應用程式、工具</text>
+  <text class="c s" x="390" y="206">庫、組態檔</text>
   <rect class="b" x="505" y="134" width="190" height="96" rx="5"/>
   <text class="c t" x="600" y="168">容器 B</text>
-  <text class="c s" x="600" y="187">应用程序、工具</text>
-  <text class="c s" x="600" y="206">库、配置文件</text>
+  <text class="c s" x="600" y="187">應用程式、工具</text>
+  <text class="c s" x="600" y="206">庫、組態檔</text>
   <path class="e" d="M190 240L190 278" marker-end="url(#image-rootfs-a)"/>
   <path class="e" d="M390 240L390 278" marker-end="url(#image-rootfs-a)"/>
   <path class="e" d="M600 240L600 278" marker-end="url(#image-rootfs-a)"/>
-  <text class="c g" x="290" y="264">系统调用</text>
+  <text class="c g" x="290" y="264">系統呼叫</text>
   <rect class="p" x="8" y="280" width="704" height="68" rx="6"/>
-  <text class="t" x="22" y="319">内核空间</text>
+  <text class="t" x="22" y="319">內核空間</text>
   <rect class="n" x="129" y="292" width="566" height="44" rx="5"/>
-  <text class="c t" x="412" y="309.5">宿主机的 Linux 内核</text>
-  <text class="c s" x="412" y="328.5">所有容器共用，镜像中不包含</text>
+  <text class="c t" x="412" y="309.5">宿主機的 Linux 內核</text>
+  <text class="c s" x="412" y="328.5">所有容器共用，鏡像中不包含</text>
 </svg>

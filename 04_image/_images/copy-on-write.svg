@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 720 372" id="copy-on-write" role="img" aria-labelledby="copy-on-write-title copy-on-write-desc">
-  <title id="copy-on-write-title">读取、修改和删除文件时各层的变化</title>
-  <desc id="copy-on-write-desc">读取文件时，从容器层开始逐层向下查找，在镜像层 1 找到 a。修改文件时，把 b 从镜像层 2 复制到容器层后修改，镜像层中的原文件不变。删除文件时，在容器层创建 whiteout 文件，镜像层 1 中的 c 仍然存在，但容器中看不到。</desc>
+  <title id="copy-on-write-title">讀取、修改和刪除檔案時各層的變化</title>
+  <desc id="copy-on-write-desc">讀取檔案時，從容器層開始逐層向下查找，在鏡像層 1 找到 a。修改文件時，把 b 從鏡像層 2 複製到容器層後修改，鏡像層中的原文件不變。刪除檔案時，在容器層建立 whiteout 文件，鏡像層 1 中的 c 仍然存在，但容器中看不到。</desc>
   <style>
     #copy-on-write { max-width: 100%; height: auto }
     #copy-on-write text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
@@ -32,34 +32,34 @@
   <rect width="720" height="372" fill="#FFFFFF"/>
   <text class="t" x="8" y="83">容器中看到</text>
   <rect class="b" x="8" y="113" width="704" height="54" rx="5"/>
-  <text class="t" x="20" y="145">容器层（可写）</text>
+  <text class="t" x="20" y="145">容器層（可寫）</text>
   <rect class="p" x="8" y="203" width="704" height="54" rx="5"/>
-  <text class="t" x="20" y="235">镜像层 2（只读）</text>
+  <text class="t" x="20" y="235">鏡像層 2（唯讀）</text>
   <rect class="p" x="8" y="269" width="704" height="54" rx="5"/>
-  <text class="t" x="20" y="301">镜像层 1（只读）</text>
-  <text class="c t" x="246" y="28">读取 a</text>
+  <text class="t" x="20" y="301">鏡像層 1（唯讀）</text>
+  <text class="c t" x="246" y="28">讀取 a</text>
   <rect class="n" x="172" y="61" width="148" height="34" rx="17"/>
   <text class="c s" x="246" y="83">a</text>
   <text class="c t" x="420" y="28">修改 b</text>
   <rect class="n" x="346" y="61" width="148" height="34" rx="17"/>
-  <text class="c s" x="420" y="83">修改后的 b</text>
-  <text class="c t" x="594" y="28">删除 c</text>
+  <text class="c s" x="420" y="83">修改後的 b</text>
+  <text class="c t" x="594" y="28">刪除 c</text>
   <rect class="n" x="520" y="61" width="148" height="34" rx="17"/>
-  <text class="c s" x="594" y="83">没有 c</text>
+  <text class="c s" x="594" y="83">沒有 c</text>
   <path class="e" d="M158 44L712 44"/>
   <rect class="n" x="191" y="279" width="110" height="34" rx="5"/>
   <text class="c" x="246" y="301">a</text>
   <path class="e eb" d="M246 95L246 277" marker-end="url(#copy-on-write-ab)"/>
   <rect x="203" y="130.5" width="86" height="19" fill="#EDF5FF"/>
-  <text class="c g" x="246" y="144.5">没有，向下找</text>
+  <text class="c g" x="246" y="144.5">沒有，向下找</text>
   <rect x="203" y="220.5" width="86" height="19" fill="#F7F8FA"/>
-  <text class="c g" x="246" y="234.5">没有，向下找</text>
+  <text class="c g" x="246" y="234.5">沒有，向下找</text>
   <rect class="n" x="365" y="213" width="110" height="34" rx="5"/>
   <text class="c" x="420" y="235">b</text>
   <rect class="k" x="365" y="123" width="110" height="34" rx="5"/>
   <text class="c" x="420" y="145">b（副本）</text>
   <path class="e eb" d="M420 213L420 159" marker-end="url(#copy-on-write-ab)"/>
-  <text class="g" x="428" y="190">复制后修改</text>
+  <text class="g" x="428" y="190">複製後修改</text>
   <path class="e" d="M420 123L420 97" marker-end="url(#copy-on-write-a)"/>
   <rect class="n" x="539" y="279" width="110" height="34" rx="5"/>
   <text class="c" x="594" y="301">c</text>
@@ -67,8 +67,8 @@
   <text class="c" x="594" y="145">whiteout 文件</text>
   <path class="e er d" d="M594 157L594 277" marker-end="url(#copy-on-write-ar)"/>
   <rect x="551.1" y="220.5" width="85.8" height="19" fill="#F7F8FA"/>
-  <text class="c g" x="594" y="234.5">遮住下层的 c</text>
-  <text class="c g" x="246" y="346">在最先找到的层停止</text>
-  <text class="c g" x="420" y="346">镜像层中的 b 不变</text>
-  <text class="c g" x="594" y="346">镜像层中的 c 仍占空间</text>
+  <text class="c g" x="594" y="234.5">遮住下層的 c</text>
+  <text class="c g" x="246" y="346">在最先找到的層停止</text>
+  <text class="c g" x="420" y="346">鏡像層中的 b 不變</text>
+  <text class="c g" x="594" y="346">鏡像層中的 c 仍佔空間</text>
 </svg>
